@@ -177,35 +177,35 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NB=' ';
 /* sw — цена свапа С этого мотора, pm — множитель цен запчастей на этом моторе */
 const ST=[
-  {n:'R1 0.2',c:1,b:1,m:1,rl:4200,pm:1,sw:3500},
-  {n:'R2 0.7',c:2,b:1,m:2,rl:5500,pm:6,sw:1e6},
-  {n:'R3 1.0',c:3,b:1,m:4,rl:6000,pm:7,sw:8e6},
-  {n:'R4 1.6 16V',c:4,b:1,m:8,rl:6800,pm:25,sw:2.5e8},
-  {n:'R6 3.0',c:6,b:1,m:20,rl:7200,pm:250,sw:3e10},
-  {n:'V8 4.4',c:8,b:2,m:50,rl:7600,pm:2500,sw:3.5e12},
-  {n:'V10 5.2',c:10,b:2,m:120,rl:8700,pm:25000,sw:5e14},
-  {n:'V12 6.5',c:12,b:2,m:320,rl:9000,pm:1e5,sw:1e16},
-  {n:'W16 8.0',c:16,b:2,m:1000,rl:7000,pm:2e5,sw:0}
+  {n:'R1 0.2',c:1,b:1,m:1,rl:4200,pm:1,sw:600},
+  {n:'R2 0.7',c:2,b:1,m:2,rl:5500,pm:2,sw:3000},
+  {n:'R3 1.0',c:3,b:1,m:4,rl:6000,pm:10,sw:7e4},
+  {n:'R4 1.6 16V',c:4,b:1,m:8,rl:6800,pm:350,sw:4e6},
+  {n:'R6 3.0',c:6,b:1,m:20,rl:7200,pm:9500,sw:1e8},
+  {n:'V8 4.4',c:8,b:2,m:50,rl:7600,pm:85000,sw:1e9},
+  {n:'V10 5.2',c:10,b:2,m:120,rl:8700,pm:6.5e5,sw:7.5e9},
+  {n:'V12 6.5',c:12,b:2,m:320,rl:9000,pm:5.5e6,sw:6.5e10},
+  {n:'W16 8.0',c:16,b:2,m:1000,rl:7000,pm:4.5e7,sw:0}
 ];
 const COVER=['#3a3f45','#8a6a3f','#5b6168','#2f62c9','#e2261c','#f08a1c','#e2261c','#d4a63c','#c4c9cf'];
 /* u — на каком моторе открывается, per — уровней на каждый мотор, mx — абсолютный потолок */
 const PARTS=[
-  {id:'plugs',b:15,g:1.15,k:'click',u:0,per:5},
+  {id:'plugs',b:40,g:1.15,k:'click',u:0,per:5},
   {id:'intake',b:50,g:1.15,k:'hp',v:4,u:0,per:10},
-  {id:'rad',b:100,g:1.45,k:'cool',u:0,per:5,mx:25},
-  {id:'exhaust',b:600,g:1.15,k:'hp',v:40,u:1,per:10},
-  {id:'inj',b:7000,g:1.15,k:'hp',v:400,u:1,per:10},
-  {id:'turbo',b:15000,g:1.4,k:'mult',v:.25,u:2,per:5},
-  {id:'nitro',b:30000,g:2.5,k:'nitro',u:2,per:2,mx:10},
-  {id:'cams',b:9e4,g:1.15,k:'hp',v:4000,u:3,per:10},
-  {id:'ic',b:2e5,g:1.45,k:'mult',v:.1,u:3,per:5},
-  {id:'forged',b:1.2e6,g:1.15,k:'hp',v:4e4,u:4,per:10},
-  {id:'ecu',b:3e6,g:2.2,k:'ecu',u:4,per:3},
-  {id:'stroker',b:2.5e7,g:1.15,k:'hp',v:5e5,u:5,per:10},
-  {id:'rods',b:5e8,g:1.15,k:'hp',v:7e6,u:6,per:10}
+  {id:'rad',b:80,g:1.45,k:'cool',u:0,per:5,mx:25},
+  {id:'exhaust',b:90,g:1.15,k:'hp',v:6,u:1,per:10},
+  {id:'inj',b:140,g:1.15,k:'hp',v:8,u:1,per:10},
+  {id:'turbo',b:700,g:1.35,k:'mult',v:.25,u:2,per:5},
+  {id:'nitro',b:900,g:2.2,k:'nitro',u:2,per:2,mx:10},
+  {id:'cams',b:200,g:1.15,k:'hp',v:10,u:3,per:10},
+  {id:'ic',b:600,g:1.3,k:'mult',v:.1,u:3,per:5},
+  {id:'forged',b:280,g:1.15,k:'hp',v:12,u:4,per:10},
+  {id:'ecu',b:1500,g:1.6,k:'ecu',u:4,per:3},
+  {id:'stroker',b:400,g:1.15,k:'hp',v:15,u:5,per:10},
+  {id:'rods',b:600,g:1.15,k:'hp',v:20,u:6,per:10}
 ];
 const AUTO=[
-  {id:'auto',b:300,g:1.55,k:'auto',max:20},
+  {id:'auto',b:150,g:1.55,k:'auto',max:20},
   {id:'legs',b:2500,g:2,k:'legs',max:10},
   {id:'thermo',b:1.5e5,g:1,k:'thermo',max:1}
 ];
@@ -242,7 +242,7 @@ ru:{
   hot:s=>`Перегрев, остываю… ${s} с`,nosReady:'Закись N',nosOn:s=>`Закись ${s} с`,nosCd:s=>`Ждать ${s} с`,
   autoOn:'Авто вкл',autoOff:'Авто выкл',aOff:'выкл',aWait:'ждёт',aCool:'остывает',aSec:v=>`${v} с`,
   lvl:(l,c)=>`ур. ${l}/${c}`,capBtn:'Предел',capSub:'нужен свап',capLast:'Предел',maxed:'Максимум',installed:'Стоит',buyAria:n=>`Купить: ${n}`,
-  lockD:n=>`Откроется на моторе ${n}`,capHint:'Предел прокачки растёт с каждым свапом',
+  lockD:n=>`Откроется на моторе ${n}`,capHint:'Л.с. умножаются на мотор, турбину и ЭБУ',
   swapH:n=>`Свап на ${n}`,swapBtn:'свапнуть',
   swapP:(t,c,m,rl,news,pr)=>`${t}: ${c}, мощность ×${m}, отсечка ${rl} об/мин. Предел прокачки вырастет${news?`, откроется: ${news}`:''}.`+(pr?` Запчасти к нему дороже ×${pr}.`:''),
   swapNeed:(k,n)=>`Сначала прокачай все запчасти до предела: готово ${k} из ${n}.`,swapNeedSub:(k,n)=>`${k}/${n} на пределе`,
@@ -269,16 +269,16 @@ ru:{
     plugs:['Свечи зажигания','Клик приносит доход мотора за секунду. Свечи: +6% к клику за уровень','Новые свечи. Искра теперь толще.'],
     intake:['Нулевик','+4 л.с. за уровень','Штатный воздушник в утиль. Шипит как надо.'],
     rad:['Радиатор','Мотор остывает быстрее, можно газовать дольше','Алюминиевый радиатор и вентилятор помощнее.'],
-    exhaust:['Прямоток','+40 л.с. и огонь из трубы на отсечке','Глушитель на металлолом. Соседи в восторге.'],
-    inj:['Форсунки','+400 л.с. за уровень','Производительные форсунки. Льют щедро.'],
+    exhaust:['Прямоток','+6 л.с. за уровень и огонь из трубы на отсечке','Глушитель на металлолом. Соседи в восторге.'],
+    inj:['Форсунки','+8 л.с. за уровень','Производительные форсунки. Льют щедро.'],
     turbo:['Турбина','+25% мощности за уровень','Турбина встала. Слышишь свист?'],
     nitro:['Закись азота','Кнопка: ×3 к доходу на несколько секунд','Баллон закиси на месте. Жми N или кнопку под тахометром.'],
-    cams:['Распредвалы','+4'+NB+'000 л.с. за уровень','Злые валы. На холостых троит, но едет.'],
+    cams:['Распредвалы','+10 л.с. за уровень','Злые валы. На холостых троит, но едет.'],
     ic:['Интеркулер','+10% мощности и мотор меньше греется','Интеркулер: холодный воздух, больше мощи.'],
-    forged:['Кованая поршневая','+40'+NB+'000 л.с. за уровень','Кованые поршни. Теперь можно крутить.'],
+    forged:['Кованая поршневая','+12 л.с. за уровень','Кованые поршни. Теперь можно крутить.'],
     ecu:['Прошивка ЭБУ','×1,2 к мощности за уровень','Залили прошивку. Ограничения сняты.'],
-    stroker:['Коленвал stroker','+500'+NB+'000 л.с. за уровень','Длинноходный коленвал. Объём вырос.'],
-    rods:['Титановые шатуны','+7 млн л.с. за уровень','Титановые шатуны. Лёгкие и злые.'],
+    stroker:['Коленвал stroker','+15 л.с. за уровень','Длинноходный коленвал. Объём вырос.'],
+    rods:['Титановые шатуны','+20 л.с. за уровень','Титановые шатуны. Лёгкие и злые.'],
     auto:['Робот на педали','Сам жмёт газ. Каждый уровень на 15% быстрее, до 10 нажатий в секунду','Робот встал на педаль. Включается кнопкой «Авто» или клавишей A.'],
     legs:['Тяжёлая нога','Нажатие робота даёт 30% от клика, +7% за уровень','Робот давит в пол.'],
     thermo:['Термоконтроль','Робот следит за температурой и отпускает газ перед перегревом','Термоконтроль стоит. Робот больше не перегреет мотор.']
@@ -294,7 +294,7 @@ en:{
   hot:s=>`Overheated, cooling… ${s}s`,nosReady:'Nitrous N',nosOn:s=>`Nitrous ${s}s`,nosCd:s=>`Wait ${s}s`,
   autoOn:'Auto on',autoOff:'Auto off',aOff:'off',aWait:'waiting',aCool:'cooling',aSec:v=>`${v}s`,
   lvl:(l,c)=>`lv ${l}/${c}`,capBtn:'Maxed',capSub:'swap next',capLast:'Maxed',maxed:'Maxed',installed:'Installed',buyAria:n=>`Buy: ${n}`,
-  lockD:n=>`Unlocks on the ${n}`,capHint:'Level caps go up with every swap',
+  lockD:n=>`Unlocks on the ${n}`,capHint:'Hp is multiplied by the engine, turbo and ECU',
   swapH:n=>`Swap to ${n}`,swapBtn:'swap',
   swapP:(t,c,m,rl,news,pr)=>`${t}: ${c}, power ×${m}, redline ${rl} rpm. Level caps go up${news?`, unlocks: ${news}`:''}.`+(pr?` Parts for it cost ×${pr}.`:''),
   swapNeed:(k,n)=>`Max out every part first: ${k} of ${n} done.`,swapNeedSub:(k,n)=>`${k}/${n} maxed`,
@@ -321,16 +321,16 @@ en:{
     plugs:['Spark plugs','A click earns one second of engine income. Plugs: +6% click per level','New plugs. Fatter spark.'],
     intake:['Cold air intake','+4 hp per level','Stock airbox in the bin. Sounds right.'],
     rad:['Radiator','Cools faster, so you can rev longer','Aluminium radiator and a stronger fan.'],
-    exhaust:['Straight pipe','+40 hp and flames on the limiter','Muffler gone. The neighbours love it.'],
-    inj:['Injectors','+400 hp per level','Big injectors. They pour generously.'],
+    exhaust:['Straight pipe','+6 hp per level and flames on the limiter','Muffler gone. The neighbours love it.'],
+    inj:['Injectors','+8 hp per level','Big injectors. They pour generously.'],
     turbo:['Turbo','+25% power per level','Turbo fitted. Hear that whistle?'],
     nitro:['Nitrous','Button: ×3 income for a few seconds','Nitrous bottle in. Press N or the button under the tach.'],
-    cams:['Camshafts','+4,000 hp per level','Angry cams. Lumpy idle, but it pulls.'],
+    cams:['Camshafts','+10 hp per level','Angry cams. Lumpy idle, but it pulls.'],
     ic:['Intercooler','+10% power and less heat','Intercooler: colder air, more power.'],
-    forged:['Forged internals','+40,000 hp per level','Forged pistons. Now you can rev it.'],
+    forged:['Forged internals','+12 hp per level','Forged pistons. Now you can rev it.'],
     ecu:['ECU tune','×1.2 power per level','Tune flashed. Limits removed.'],
-    stroker:['Stroker crank','+500,000 hp per level','Long-stroke crank. More displacement.'],
-    rods:['Titanium rods','+7M hp per level','Titanium rods. Light and angry.'],
+    stroker:['Stroker crank','+15 hp per level','Long-stroke crank. More displacement.'],
+    rods:['Titanium rods','+20 hp per level','Titanium rods. Light and angry.'],
     auto:['Pedal robot','Presses the gas for you. Each level is 15% faster, up to 10 presses a second','Robot on the pedal. Toggle it with Auto or the A key.'],
     legs:['Heavy foot','A robot press gives 30% of a click, +7% per level','The robot floors it.'],
     thermo:['Thermo Control','The robot watches the temperature and lifts off before overheating','Thermo Control installed. The robot won’t overheat the engine any more.']
@@ -346,7 +346,7 @@ pl:{
   hot:s=>`Przegrzanie, stygnie… ${s} s`,nosReady:'N2O · N',nosOn:s=>`N2O ${s} s`,nosCd:s=>`Za ${s} s`,
   autoOn:'Auto wł.',autoOff:'Auto wył.',aOff:'wył.',aWait:'czeka',aCool:'stygnie',aSec:v=>`${v} s`,
   lvl:(l,c)=>`poz. ${l}/${c}`,capBtn:'Limit',capSub:'czas na swap',capLast:'Limit',maxed:'Maks.',installed:'Jest',buyAria:n=>`Kup: ${n}`,
-  lockD:n=>`Odblokuje się na ${n}`,capHint:'Limit poziomów rośnie z każdym swapem',
+  lockD:n=>`Odblokuje się na ${n}`,capHint:'KM mnożą się przez silnik, turbo i ECU',
   swapH:n=>`Swap na ${n}`,swapBtn:'swap',
   swapP:(t,c,m,rl,news,pr)=>`${t}: ${c}, moc ×${m}, odcięcie ${rl} obr/min. Limity poziomów rosną${news?`, odblokuje: ${news}`:''}.`+(pr?` Części do niego kosztują ×${pr}.`:''),
   swapNeed:(k,n)=>`Najpierw wymaksuj wszystkie części: gotowe ${k} z ${n}.`,swapNeedSub:(k,n)=>`${k}/${n} na limicie`,
@@ -373,16 +373,16 @@ pl:{
     plugs:['Świece zapłonowe','Klik daje sekundę dochodu silnika. Świece: +6% do kliku na poziom','Nowe świece. Grubsza iskra.'],
     intake:['Filtr stożkowy','+4 KM na poziom','Seryjny airbox do kosza. Syczy jak trzeba.'],
     rad:['Chłodnica','Silnik szybciej stygnie, możesz dłużej dawać gazu','Aluminiowa chłodnica i mocniejszy wentylator.'],
-    exhaust:['Prosty wydech','+40 KM i ogień z rury na odcięciu','Tłumik na złom. Sąsiedzi zachwyceni.'],
-    inj:['Wtryskiwacze','+400 KM na poziom','Wydajne wtryski. Leją hojnie.'],
+    exhaust:['Prosty wydech','+6 KM na poziom i ogień z rury na odcięciu','Tłumik na złom. Sąsiedzi zachwyceni.'],
+    inj:['Wtryskiwacze','+8 KM na poziom','Wydajne wtryski. Leją hojnie.'],
     turbo:['Turbosprężarka','+25% mocy na poziom','Turbo zamontowane. Słyszysz ten gwizd?'],
     nitro:['Podtlenek azotu','Przycisk: ×3 do dochodu na kilka sekund','Butla na miejscu. Wciśnij N albo przycisk pod obrotomierzem.'],
-    cams:['Wałki rozrządu','+4'+NB+'000 KM na poziom','Ostre wałki. Na wolnych trzęsie, ale jedzie.'],
+    cams:['Wałki rozrządu','+10 KM na poziom','Ostre wałki. Na wolnych trzęsie, ale jedzie.'],
     ic:['Intercooler','+10% mocy i mniej ciepła','Intercooler: zimne powietrze, więcej mocy.'],
-    forged:['Kute tłoki','+40'+NB+'000 KM na poziom','Kute tłoki. Teraz można kręcić.'],
+    forged:['Kute tłoki','+12 KM na poziom','Kute tłoki. Teraz można kręcić.'],
     ecu:['Chiptuning ECU','×1,2 mocy na poziom','Wgrany soft. Ograniczenia zdjęte.'],
-    stroker:['Wał stroker','+500'+NB+'000 KM na poziom','Wał z dłuższym skokiem. Pojemność w górę.'],
-    rods:['Tytanowe korbowody','+7 mln KM na poziom','Tytanowe korbowody. Lekkie i złe.'],
+    stroker:['Wał stroker','+15 KM na poziom','Wał z dłuższym skokiem. Pojemność w górę.'],
+    rods:['Tytanowe korbowody','+20 KM na poziom','Tytanowe korbowody. Lekkie i złe.'],
     auto:['Robot na pedale','Sam wciska gaz. Każdy poziom o 15% szybciej, do 10 wciśnięć na sekundę','Robot na pedale. Włączasz go przyciskiem Auto albo klawiszem A.'],
     legs:['Ciężka noga','Wciśnięcie robota daje 30% kliku, +7% na poziom','Robot wciska w podłogę.'],
     thermo:['Termokontrola','Robot pilnuje temperatury i puszcza gaz przed przegrzaniem','Termokontrola zamontowana. Robot już nie przegrzeje silnika.']
@@ -397,7 +397,7 @@ function pickLang(){
   return 'en';
 }
 
-const SAVE='krutival-v3';
+const SAVE='krutival-v4';
 const fresh=()=>({money:0,run:0,life:0,rep:0,stage:0,lv:Object.fromEntries(ALL.map(p=>[p.id,0])),clicks:0,best:0,t:Date.now(),snd:false,buy:1,autoOn:true,lang:null});
 let S=fresh();
 const R={rpm:850,prev:850,temp:88,stall:0,nitro:0,cd:0,A:0,spin:0,fan:0,flash:0,flame:0,lim:false,limT:0,led:0,t:0,acc:0,ui:0,sv:0,last:0,tmax:7000,prA:0,rsA:0,sig:'',aacc:0,hold:false,push:0,ohT:-1e9};
@@ -426,9 +426,12 @@ const legM=()=>.3+.07*lv('legs');
 const heatPC=()=>1.1*(1+.08*S.stage)*(nosOn()?1.6:1);
 const repGain=()=>Math.floor(Math.cbrt(S.run/1e6));
 const pmul=p=>isPart(p)?st().pm:1;
-const cost=(p,n)=>p.g===1?p.b*n:p.b*pmul(p)*p.g**lv(p.id)*(p.g**n-1)/(p.g-1);
+/* кривая цены начинается заново на каждом моторе: уровни, купленные на прошлых моторах, не дорожают */
+const lstart=p=>S.stage<=p.u?0:Math.min(p.per*(S.stage-p.u),p.mx||1e9);
+const jOf=p=>isPart(p)?Math.max(0,lv(p.id)-lstart(p)):lv(p.id);
+const cost=(p,n)=>p.g===1?p.b*n:p.b*pmul(p)*p.g**jOf(p)*(p.g**n-1)/(p.g-1);
 function room(p){return Math.max(0,capOf(p)-lv(p.id))}
-function maxN(p){const n=p.g===1?Math.floor(S.money/p.b):Math.floor(Math.log(S.money*(p.g-1)/(p.b*pmul(p)*p.g**lv(p.id))+1)/Math.log(p.g));return Math.max(0,Math.min(n,room(p)))}
+function maxN(p){const n=p.g===1?Math.floor(S.money/p.b):Math.floor(Math.log(S.money*(p.g-1)/(p.b*pmul(p)*p.g**jOf(p))+1)/Math.log(p.g));return Math.max(0,Math.min(n,room(p)))}
 function buyN(p){return Math.max(1,Math.min(S.buy==='max'?maxN(p):S.buy,room(p)))}
 
 function fmt(n){
