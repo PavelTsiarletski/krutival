@@ -195,42 +195,71 @@ const NB=' ';
 /* sw — цена свапа С этого мотора, pm — множитель цен запчастей на этом моторе */
 /* st — сток л.с., mx — потолок после полной прокачки, K — денег за л.с. в секунду, pm — множитель цен запчастей, sw — цена свапа С этого мотора */
 const ST=[
-  {n:'R1 0.2',c:1,b:1,st:6,mx:22,rl:4200,K:.2,pm:1,sw:450},
-  {n:'R2 0.7',c:2,b:1,st:24,mx:65,rl:5500,K:.75,pm:6.5,sw:1.5e4},
-  {n:'R3 1.0',c:3,b:1,st:70,mx:115,rl:6000,K:3.857,pm:2000,sw:6.5e6},
-  {n:'R4 1.6 16V',c:4,b:1,st:120,mx:270,rl:6800,K:33.75,pm:6.5e4,sw:2e8},
-  {n:'R4 2.0 Turbo',c:4,b:1,st:280,mx:390,rl:7000,K:217,pm:1e6,sw:4e9},
-  {n:'R5 2.5 Turbo',c:5,b:1,st:400,mx:470,rl:6800,K:2278,pm:2e7,sw:8e10},
-  {n:'R6 3.0 Biturbo',c:6,b:1,st:480,mx:610,rl:7200,K:28480,pm:3e8,sw:2.5e12},
-  {n:'V10 5.2',c:10,b:2,st:640,mx:770,rl:8500,K:3.204e5,pm:5.5e9,sw:4.5e13},
-  {n:'V12 6.5',c:12,b:2,st:780,mx:1000,rl:9000,K:3.943e6,pm:1e11,sw:8e14},
-  {n:'V8 6.2 SC',c:8,b:2,st:1025,mx:1250,rl:6500,K:4.501e7,pm:2e12,sw:1.5e16},
-  {n:'V8 5.0 TT',c:8,b:2,st:1280,mx:1480,rl:8500,K:5.406e8,pm:2.5e13,sw:2e17},
-  {n:'W16 8.0',c:16,b:2,st:1500,mx:2000,rl:7000,K:6.92e9,pm:5e14,sw:4e18},
-  {n:'V8 8.2 Top Fuel',c:8,b:2,st:8000,mx:11000,rl:8000,K:1.946e10,pm:8e15,sw:0}
+  {n:'R1 0.04',c:1,b:1,st:2.5,mx:3.3,rl:12000,K:0.48,pm:1,sw:400},
+  {n:'R1 0.05',c:1,b:1,st:3.5,mx:5.5,rl:7500,K:2.743,pm:3.5,sw:2000},
+  {n:'R1 0.2',c:1,b:1,st:6,mx:8.5,rl:4200,K:12.8,pm:400,sw:200000},
+  {n:'R1 0.27',c:1,b:1,st:9,mx:12,rl:6500,K:68.27,pm:10000,sw:7e06},
+  {n:'R1 0.125',c:1,b:1,st:13,mx:22,rl:10500,K:378.1,pm:150000,sw:1e08},
+  {n:'R2 0.7',c:2,b:1,st:24,mx:34,rl:5500,K:1638,pm:1e06,sw:8e08},
+  {n:'R2 0.25',c:2,b:1,st:35,mx:55,rl:13000,K:8988,pm:1e07,sw:8e09},
+  {n:'R3 1.0',c:3,b:1,st:60,mx:77,rl:6000,K:41940,pm:5.5e07,sw:9.5e10},
+  {n:'R4 1.3',c:4,b:1,st:80,mx:105,rl:6300,K:251700,pm:4e08,sw:7e11},
+  {n:'R4 1.6 16V',c:4,b:1,st:110,mx:125,rl:6800,K:1.464e06,pm:2.5e09,sw:4.5e12},
+  {n:'R4 1.9 TDI',c:4,b:1,st:130,mx:145,rl:4500,K:9.911e06,pm:2e10,sw:5e13,d:1},
+  {n:'R4 1.8 Turbo',c:4,b:1,st:150,mx:195,rl:6800,K:6.872e07,pm:2e11,sw:5e14},
+  {n:'R4 1.0 SBK',c:4,b:1,st:200,mx:232,rl:14000,K:4.123e08,pm:1.5e12,sw:3.5e15},
+  {n:'R4 2.0 VTEC',c:4,b:1,st:240,mx:272,rl:9000,K:2.749e09,pm:1.5e13,sw:3.5e16},
+  {n:'R4 2.0 Turbo',c:4,b:1,st:280,mx:350,rl:7000,K:1.885e10,pm:1.5e14,sw:3.5e17},
+  {n:'R5 2.5 Turbo',c:5,b:1,st:360,mx:395,rl:6800,K:1.173e11,pm:1e15,sw:3.5e18},
+  {n:'R6 6.7 TD',c:6,b:1,st:400,mx:450,rl:3500,K:8.444e11,pm:9.5e15,sw:3.5e19,d:1},
+  {n:'V8 5.0',c:8,b:2,st:460,mx:500,rl:7500,K:5.874e12,pm:8e16,sw:3e20},
+  {n:'R6 3.0 Biturbo',c:6,b:1,st:510,mx:555,rl:7200,K:4.239e13,pm:7e17,sw:2.5e21},
+  {n:'V6 3.8 TT',c:6,b:2,st:565,mx:620,rl:7100,K:3.061e14,pm:6e18,sw:2e22},
+  {n:'V10 5.2',c:10,b:2,st:640,mx:705,rl:8500,K:2.162e15,pm:4.5e19,sw:3e23},
+  {n:'V8 3.9 TT',c:8,b:2,st:720,mx:775,rl:8000,K:1.537e16,pm:3.5e20,sw:2.5e24},
+  {n:'V12 6.5',c:12,b:2,st:790,mx:830,rl:9000,K:1.121e17,pm:3e21,sw:2e25},
+  {n:'V8 6.2 SC',c:8,b:2,st:840,mx:1060,rl:6500,K:8.433e17,pm:2.5e22,sw:1.5e26},
+  {n:'V8 5.0 TT',c:8,b:2,st:1100,mx:1280,rl:8250,K:5.152e18,pm:2.5e23,sw:1.5e27},
+  {n:'V8 8.2 Pro Stock',c:8,b:2,st:1300,mx:1480,rl:10500,K:3.487e19,pm:2e24,sw:1.5e28},
+  {n:'W16 8.0',c:16,b:2,st:1500,mx:1720,rl:7000,K:2.418e20,pm:2e25,sw:1.5e29},
+  {n:'V8 5.9 TT',c:8,b:2,st:1750,mx:1980,rl:8800,K:1.658e21,pm:1.5e26,sw:1e30},
+  {n:'V16 12.3',c:16,b:2,st:2000,mx:2900,rl:7500,K:1.161e22,pm:1.5e27,sw:1e31},
+  {n:'V8 10.5 Pro Mod',c:8,b:2,st:3000,mx:3700,rl:8000,K:6.19e22,pm:1e28,sw:7e31},
+  {n:'V8 8.2 Top Alcohol',c:8,b:2,st:3800,mx:4600,rl:8500,K:3.909e23,pm:1e29,sw:7e32},
+  {n:'R6 Pulling Diesel',c:6,b:1,st:4700,mx:7600,rl:5000,K:2.529e24,pm:1e30,sw:7e33,d:1},
+  {n:'V8 8.2 Top Fuel',c:8,b:2,st:8000,mx:11000,rl:8000,K:1.188e25,pm:8.5e30,sw:0}
 ];
-const COVER=['#3a3f45','#8a6a3f','#5b6168','#2f62c9','#c4241b','#d9dde1','#1f6fd0','#7fb83a','#e2261c','#2c2f35','#f08a1c','#1f3f8a','#d4a63c'];
+const COVER=["#3a3f45", "#c4241b", "#5b6168", "#2f62c9", "#8a6a3f", "#e2261c", "#2c2f35", "#7fb83a", "#1f6fd0", "#f08a1c", "#d9dde1", "#c4241b", "#3a3f45", "#2f62c9", "#e2261c", "#d9dde1", "#2c2f35", "#1f3f8a", "#1f6fd0", "#c4241b", "#7fb83a", "#e2261c", "#e2261c", "#2c2f35", "#f08a1c", "#c4241b", "#1f3f8a", "#2c2f35", "#d4a63c", "#e2261c", "#2f62c9", "#7a8a3a", "#d4a63c"];
 /* u — на каком моторе открывается, per — уровней на каждый мотор, mx — абсолютный потолок, w — вес в прокачке мощности */
 const PARTS=[
-  {id:'plugs',b:40,g:1.12,k:'click',u:0,per:5},
-  {id:'intake',b:50,g:1.08,k:'hp',w:1,u:0,per:10},
-  {id:'rad',b:80,g:1.3,k:'cool',u:0,per:5,mx:30},
-  {id:'exhaust',b:90,g:1.08,k:'hp',w:1.2,u:1,per:10},
-  {id:'inj',b:140,g:1.08,k:'hp',w:1.4,u:1,per:10},
-  {id:'fly',b:300,g:1.2,k:'rev',u:1,per:4,mx:20},
-  {id:'turbo',b:700,g:1.12,k:'hp',w:3,u:2,per:5},
-  {id:'nitro',b:900,g:1.8,k:'nitro',u:2,per:2,mx:10},
-  {id:'fuel',b:500,g:1.08,k:'hp',w:1.2,u:2,per:8},
-  {id:'cams',b:200,g:1.08,k:'hp',w:1.6,u:3,per:10},
-  {id:'ic',b:600,g:1.1,k:'hp',w:1,u:3,per:5},
-  {id:'als',b:1200,g:1.4,k:'als',u:3,per:2,mx:12},
-  {id:'itb',b:400,g:1.08,k:'hp',w:1.3,u:4,per:8},
-  {id:'forged',b:280,g:1.08,k:'hp',w:1.4,u:4,per:10},
-  {id:'ecu',b:1500,g:1.15,k:'hp',w:2.5,u:4,per:3},
-  {id:'dry',b:500,g:1.08,k:'hp',w:1,u:5,per:6},
-  {id:'stroker',b:400,g:1.08,k:'hp',w:1.6,u:5,per:10},
-  {id:'blower',b:2500,g:1.12,k:'hp',w:3,u:6,per:5},
-  {id:'rods',b:600,g:1.08,k:'hp',w:1.3,u:6,per:10}
+  {id:'plugs',b:40,g:1.12,k:'click',u:0,per:2},
+  {id:'intake',b:50,g:1.08,k:'hp',w:1.0,u:0,per:4},
+  {id:'rad',b:80,g:1.3,k:'cool',u:0,per:2,mx:30},
+  {id:'exhaust',b:90,g:1.08,k:'hp',w:1.2,u:1,per:4},
+  {id:'inj',b:140,g:1.08,k:'hp',w:1.4,u:2,per:4},
+  {id:'fly',b:300,g:1.2,k:'rev',u:3,per:2,mx:20},
+  {id:'coils',b:160,g:1.08,k:'hp',w:1.1,u:4,per:3},
+  {id:'headers',b:220,g:1.08,k:'hp',w:1.3,u:5,per:3},
+  {id:'cams',b:200,g:1.08,k:'hp',w:1.6,u:6,per:4},
+  {id:'turbo',b:700,g:1.12,k:'hp',w:3.0,u:7,per:3},
+  {id:'nitro',b:900,g:1.8,k:'nitro',u:8,per:1,mx:10},
+  {id:'fuel',b:500,g:1.08,k:'hp',w:1.2,u:9,per:3},
+  {id:'ic',b:600,g:1.1,k:'hp',w:1.0,u:9,per:3},
+  {id:'als',b:1200,g:1.4,k:'als',u:10,per:1,mx:12},
+  {id:'port',b:450,g:1.08,k:'hp',w:1.4,u:11,per:3},
+  {id:'vvt',b:650,g:1.1,k:'hp',w:1.3,u:12,per:3},
+  {id:'valves',b:380,g:1.08,k:'hp',w:1.2,u:13,per:3},
+  {id:'itb',b:400,g:1.08,k:'hp',w:1.3,u:14,per:3},
+  {id:'forged',b:280,g:1.08,k:'hp',w:1.4,u:14,per:4},
+  {id:'ecu',b:1500,g:1.15,k:'hp',w:2.5,u:15,per:2},
+  {id:'oilc',b:300,g:1.25,k:'cool',u:16,per:2,mx:20},
+  {id:'dry',b:500,g:1.08,k:'hp',w:1.0,u:17,per:3},
+  {id:'stroker',b:400,g:1.08,k:'hp',w:1.6,u:18,per:4},
+  {id:'meth',b:800,g:1.1,k:'hp',w:1.5,u:19,per:3},
+  {id:'twin',b:3000,g:1.15,k:'hp',w:2.5,u:20,per:2},
+  {id:'blower',b:2500,g:1.12,k:'hp',w:3.0,u:21,per:2},
+  {id:'rods',b:600,g:1.08,k:'hp',w:1.3,u:22,per:4},
+  {id:'shine',b:1000,g:1.35,k:'shine',u:23,per:2,mx:20}
 ];
 const AUTO=[
   {id:'auto',b:150,g:1.55,k:'auto',max:20},
@@ -268,12 +297,22 @@ const ICON={
   dry:'<rect x="11" y="3" width="10" height="20" rx="5"/><path d="M16 23v5H6"/><path d="M14 3V1h4v2"/>',
   blower:'<rect x="4" y="9" width="24" height="14" rx="3"/><circle cx="12" cy="16" r="3.5"/><circle cx="20" cy="16" r="3.5"/><path d="M4 26h24"/>',
   mech:'<path d="M20 4a6 6 0 0 0-5 8L5 22a2.8 2.8 0 0 0 4 4l10-10a6 6 0 0 0 8-5l-4 1-3-3z"/>',
+  coils:'<rect x="10" y="3" width="12" height="9" rx="2"/><path d="M13 12v8h6v-8M16 20v6M14 26h4"/>',
+  headers:'<path d="M4 6c8 0 8 10 14 12M4 12c7 0 8 6 14 8M4 18c6 0 8 2 14 2"/><path d="M18 17h10v6H18"/>',
+  port:'<path d="M5 26V12a7 7 0 0 1 7-7h2M27 26V12a7 7 0 0 0-7-7h-2"/><path d="M11 26v-9M21 26v-9"/>',
+  vvt:'<circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="5"/><path d="M16 5v4M27 16h-4M16 27v-4M5 16h4"/>',
+  valves:'<path d="M16 3v20M9 27c2-3 5-4 7-4s5 1 7 4z"/><path d="M12 8h8"/>',
+  oilc:'<rect x="5" y="8" width="22" height="14" rx="2"/><path d="M5 12h22M5 16h22M5 20h22M9 22v5M23 22v5"/>',
+  meth:'<rect x="9" y="7" width="14" height="21" rx="3"/><path d="M13 7V3h6v4M13 15h6"/>',
+  twin:'<circle cx="10" cy="17" r="7"/><circle cx="22" cy="17" r="7"/><circle cx="10" cy="17" r="2.5"/><circle cx="22" cy="17" r="2.5"/>',
+  shine:'<path d="M16 3l3 9 9 4-9 3-3 10-3-10-9-3 9-4z"/>',
   lock:'<rect x="8" y="14" width="16" height="12" rx="2"/><path d="M11 14v-4a5 5 0 0 1 10 0v4"/>'
 };
 
 /* ---------- локализация ---------- */
 const L={
 ru:{
+  effShine:p=>`Доход +${p}%`,effShine0:'Пока всё в стоке',
   helpers:'Помощники',dynoCap:'потолок',
   effHp:(h,per,i)=>`Сейчас +${h} л.с. · уровень: +${per} л.с., +$${i}/сек`,effHp0:(per,i)=>`Уровень: +${per} л.с., +$${i}/сек и к клику`,
   effRev:p=>`Обороты за клик +${p}%`,effRev0:'Штатный, тяжёлый',effAls:x=>`Бонус на отсечке ×${x}`,effAls0:'Без антилага отсечка даёт ×2',effMech:(p,h)=>`Офлайн: ${p}% дохода, до ${h} ч`,
@@ -283,12 +322,12 @@ ru:{
   dynoDelta:d=>`<b>+${d} л.с.</b> за последнюю покупку · пунктир — как было, точки — сток, сверху — потолок мотора`,
   dyno:'Диностенд',dynoPeak:(h,r)=>`пик ${h} л.с. на ${r} об/мин`,dynoIdle:'Купи запчасть на мощность, и кривая подрастёт',
   title:'Крути вал',loc:'ru-RU',dec:',',suf:['','тыс','млн','млрд','трлн','квдр','квнт','скст','сптл','октл','нонл','дцлн'],
-  hint:'Жми на мотор или Пробел\nN — закись, A — автоклик',aria:'Двигатель в разрезе. Нажимай, чтобы газовать',
-  temp:'Температура',boost:'Наддув',autoL:'Автоклик',power:'Мощность',click:'Клик',xp:'Опыт',gas:'ГАЗ',parts:'Запчасти',maxBtn:'Макс',
+  hint:'Жми на мотор или Пробел\nN — закись, A — педаль',aria:'Двигатель в разрезе. Нажимай, чтобы газовать',
+  temp:'Температура',boost:'Наддув',autoL:'Педаль',power:'Мощность',click:'Клик',xp:'Опыт',gas:'ГАЗ',parts:'Запчасти',maxBtn:'Макс',
   autoHint:'Клавиша A или кнопка «Авто»',engine:'Мотор',rebuild:'Капиталка',rebuildBtn:'Разобрать',sndOn:'Звук: вкл',sndOff:'Звук: выкл',reset:'Сбросить прогресс',
   perSec:v=>`${v} / сек`,nosX3:' · закись ×3',hp:'л.с.',bar:'бар',atmo:'атмо',
   hot:s=>`Перегрев, остываю… ${s} с`,nosReady:'Закись N',nosOn:s=>`Закись ${s} с`,nosCd:s=>`Ждать ${s} с`,
-  autoOn:'Авто вкл',autoOff:'Авто выкл',aOff:'выкл',aWait:'ждёт',aCool:'остывает',aSec:v=>`${v} с`,
+  autoOn:'Авто вкл',autoOff:'Авто выкл',aOff:'выкл',aWait:'ждёт',aCool:'сбрасывает',aSec:v=>`${v}%`,
   lvl:(l,c)=>`ур. ${l}/${c}`,capBtn:'Предел',capSub:'нужен свап',capLast:'Предел',maxed:'Максимум',installed:'Стоит',buyAria:n=>`Купить: ${n}`,
   lockD:n=>`Откроется на моторе ${n}`,
   swapH:n=>`Свап на ${n}`,swapBtn:'свапнуть',
@@ -299,7 +338,7 @@ ru:{
   start:'Жми на мотор или «ГАЗ» и копи на запчасти. Только не перегрей.',
   away:(d,v)=>`Пока тебя не было ${d}, мотор намотал $${v}`,dur:(h,m)=>h?`${h} ч ${m} мин`:`${m} мин`,
   hotT:'Перегрев! Мотор заглох на 4 секунды. Прокачай радиатор, чтобы газовать дольше.',
-  hotAuto:'Робот перегрел мотор, тот заглох на 4 секунды. Это лечит «Термоконтроль», а пока робота можно выключить кнопкой «Авто».',
+  hotAuto:'Педаль перегрела мотор, он заглох на 4 секунды. Это лечит «Термоконтроль», а пока педаль можно отпустить кнопкой «Авто».',
   started:'Завёлся',nosT:s=>`Закись пошла! ×3 к доходу на ${s} с`,
   swapT:(n,news)=>`Свап! Теперь ${n}.`+(news?` Открылось: ${news}.`:''),
   prestT:(g,m)=>`Капиталка! +${g} опыта. Доход теперь ×${m} навсегда.`,
@@ -307,12 +346,21 @@ ru:{
   resetConfirm:'Сотрёт вообще всё, включая опыт. Нажми ещё раз, если уверен.',resetDone:'Прогресс сброшен. Снова косилка.',
   effClick:v=>`Клик сейчас $${v}`,
   effCool:x=>`Остывает в ${x} раза быстрее`,effCool0:'Штатный, греется быстро',effNos:s=>`${s} с закиси, перезарядка 45 с`,effNos0:'Откроет кнопку закиси',
-  effAuto:s=>`Сейчас раз в ${s} с`,effAuto0:'На старте раз в 2 с',effAutoMax:'Максимум: 10 нажатий в секунду',effLegs:p=>`Сейчас ${p}% от клика`,
-  needRobot:'Сначала поставь робота',effThermo:'Робот отпускает газ перед перегревом и ждёт, пока остынет до 108°C',effThermo0:'Без него робот рано или поздно перегреет мотор',
+  effAuto:(p,r)=>`Педаль ${p}% · держит ~${r} об/мин`,effAuto0:'Начнёт с 5% газа',effAutoMax:'Педаль в пол: мотор висит в отсечке',effLegs:p=>`Сейчас ${p}% от клика`,
+  needRobot:'Сначала поставь робота',effThermo:'Сбрасывает газ выше 112°C и не даёт перегреть',effThermo0:'Без него робот рано или поздно перегреет мотор',
   effCap:'В этот мотор больше не влезет',
   cyl:n=>{const a=n%10,b=n%100;return n+' '+(a===1&&b!==11?'цилиндр':a>=2&&a<=4&&(b<12||b>14)?'цилиндра':'цилиндров')},
-  st:["Газонокосилка", "Двухцилиндровый тарахтун", "Трёхцилиндровое ведро", "Рабочая лошадка", "Злая турбочетвёрка", "Пятицилиндровый рык", "Рядная шестёрка", "Атмосферный V10", "Двенадцать горшков", "Американский компрессор", "Шведский гиперкар", "Монстр W16", "Топ-фьюэл на нитрометане"],
+  st:["Бензопила", "Мопед", "Газонокосилка", "Картинг", "Мотоцикл 125", "Двухцилиндровый тарахтун", "Спортбайк 250", "Трёхцилиндровое ведро", "Семейный хэтч", "Рабочая лошадка", "Дизель-трудяга", "Турбо-хэтч", "Супербайк", "Атмо на 9000 оборотов", "Злая турбочетвёрка", "Пятицилиндровый рык", "Дизель от пикапа", "Американский атмо V8", "Рядная шестёрка", "Японский суперкар", "Атмосферный V10", "Итальянский турбо-V8", "Двенадцать горшков", "Американский компрессор", "Шведский гиперкар", "Pro Stock на атмо", "Монстр W16", "Американский гиперкар", "Шестнадцать котлов", "Pro Mod с турбинами", "Метанол и компрессор", "Тракторный пуллинг", "Топ-фьюэл на нитрометане"],
   p:{
+    coils:["Катушки зажигания", "Индивидуальные катушки: искра сильнее, смесь горит полнее", "Катушки на каждую свечу. Искра как сварка."],
+    headers:["Выпускной паук", "Равнодлинные трубы коллектора: выхлоп уходит быстрее", "Паук из нержавейки. Синеет от первого же прогрева."],
+    port:["Портинг ГБЦ", "Расточенные и отполированные каналы: больше потока", "Каналы ГБЦ отполированы до зеркала."],
+    vvt:["Изменяемые фазы", "Фазорегуляторы на валах: тяга и снизу, и наверху", "Фазы крутятся на ходу. Мотор тянет везде."],
+    valves:["Титановые клапаны", "Лёгкие клапаны не зависают на высоких оборотах", "Титановые клапаны. Пружины выдохнули."],
+    oilc:["Масляный радиатор", "Охлаждает масло: мотор меньше греется", "Масляный радиатор встал. Мотор дышит ровнее."],
+    meth:["Впрыск метанола", "Вода с метанолом во впуск: холоднее заряд, больше наддува", "Метанол в бак. Впуск дышит холодом."],
+    twin:["Твин-турбо", "Вторая турбина: наддув раньше и больше", "Вторая улитка на месте. Свистят в два голоса."],
+    shine:["Хром и карбон", "Красота продаётся: +4% к доходу за уровень", "Карбон и хром. Клиенты фотографируют мотор."],
     plugs:["Свечи зажигания", "Клик приносит доход мотора за секунду. Свечи: +6% к клику за уровень", "Новые свечи. Искра теперь толще."],
     intake:["Нулевик", "Больше воздуха — больше мощности", "Штатный воздушник в утиль. Шипит как надо."],
     rad:["Радиатор", "Мотор остывает быстрее, можно газовать дольше", "Алюминиевый радиатор и вентилятор помощнее."],
@@ -332,13 +380,14 @@ ru:{
     stroker:["Коленвал stroker", "Длиннее ход поршня — больше объём", "Длинноходный коленвал. Объём вырос."],
     blower:["Компрессор", "Объёмный нагнетатель на впуске: тяга с самых низов", "Компрессор встал. Воет на весь гараж."],
     rods:["Титановые шатуны", "Лёгкие шатуны держат обороты и наддув", "Титановые шатуны. Лёгкие и злые."],
-    auto:["Робот на педали", "Сам жмёт газ. Каждый уровень на 15% быстрее, до 10 нажатий в секунду", "Робот встал на педаль. Включается кнопкой «Авто» или клавишей A."],
-    legs:["Тяжёлая нога", "Нажатие робота стоит 100% клика, каждый уровень +30%, до 1000%", "Робот давит в пол."],
-    thermo:["Термоконтроль", "Робот следит за температурой и отпускает газ перед перегревом", "Термоконтроль стоит. Робот больше не перегреет мотор."],
+    auto:["Педаль газа", "Держит газ сама: каждый уровень +5% педали, на 20-м мотор висит в отсечке. Деньги идут от оборотов", "Педаль прижата. Включается кнопкой «Авто» или клавишей A."],
+    legs:["Тяжёлая нога", "Доход с педали: 100%, каждый уровень +30%, до 1000%", "Нога тяжелеет, педаль приносит больше."],
+    thermo:["Термоконтроль", "Педаль сама сбрасывает газ, когда мотор греется, и не даёт перегреть", "Термоконтроль стоит. Педаль больше не перегреет мотор."],
     mech:["Механик в гараже", "Мотор зарабатывает, пока тебя нет: больше процент и дольше", "Нанял механика. Теперь мотор крутится и без тебя."]
   }
 },
 en:{
+  effShine:p=>`Income +${p}%`,effShine0:'Still stock',
   helpers:'Helpers',dynoCap:'ceiling',
   effHp:(h,per,i)=>`Now +${h} hp · per level: +${per} hp, +$${i}/sec`,effHp0:(per,i)=>`Per level: +${per} hp, +$${i}/sec and to a click`,
   effRev:p=>`Rpm per click +${p}%`,effRev0:'Stock, heavy',effAls:x=>`Limiter bonus ×${x}`,effAls0:'Without anti-lag the limiter gives ×2',effMech:(p,h)=>`Offline: ${p}% of income, up to ${h}h`,
@@ -348,12 +397,12 @@ en:{
   dynoDelta:d=>`<b>+${d} hp</b> from the last upgrade · dashed is before, dotted is stock, the top line is the engine’s ceiling`,
   dyno:'Dyno',dynoPeak:(h,r)=>`peak ${h} hp at ${r} rpm`,dynoIdle:'Buy a power part and the curve goes up',
   title:'Crank It',loc:'en-US',dec:'.',suf:['','K','M','B','T','Qa','Qi','Sx','Sp','Oc','No','Dc'],
-  hint:'Click the engine or press Space\nN for nitrous, A for autoclick',aria:'Cutaway engine. Click it to rev',
-  temp:'Temperature',boost:'Boost',autoL:'Autoclick',power:'Power',click:'Click',xp:'XP',gas:'REV',parts:'Parts',maxBtn:'Max',
+  hint:'Click the engine or press Space\nN for nitrous, A for the pedal',aria:'Cutaway engine. Click it to rev',
+  temp:'Temperature',boost:'Boost',autoL:'Pedal',power:'Power',click:'Click',xp:'XP',gas:'REV',parts:'Parts',maxBtn:'Max',
   autoHint:'A key or the Auto button',engine:'Engine',rebuild:'Rebuild',rebuildBtn:'Rebuild',sndOn:'Sound: on',sndOff:'Sound: off',reset:'Reset progress',
   perSec:v=>`${v} / sec`,nosX3:' · nitrous ×3',hp:'hp',bar:'bar',atmo:'NA',
   hot:s=>`Overheated, cooling… ${s}s`,nosReady:'Nitrous N',nosOn:s=>`Nitrous ${s}s`,nosCd:s=>`Wait ${s}s`,
-  autoOn:'Auto on',autoOff:'Auto off',aOff:'off',aWait:'waiting',aCool:'cooling',aSec:v=>`${v}s`,
+  autoOn:'Auto on',autoOff:'Auto off',aOff:'off',aWait:'waiting',aCool:'easing off',aSec:v=>`${v}%`,
   lvl:(l,c)=>`lv ${l}/${c}`,capBtn:'Maxed',capSub:'swap next',capLast:'Maxed',maxed:'Maxed',installed:'Installed',buyAria:n=>`Buy: ${n}`,
   lockD:n=>`Unlocks on the ${n}`,
   swapH:n=>`Swap to ${n}`,swapBtn:'swap',
@@ -364,7 +413,7 @@ en:{
   start:'Click the engine or REV and save up for parts. Just don’t overheat it.',
   away:(d,v)=>`While you were away (${d}) the engine made $${v}`,dur:(h,m)=>h?`${h}h ${m}m`:`${m}m`,
   hotT:'Overheated! The engine stalled for 4 seconds. Upgrade the radiator to rev longer.',
-  hotAuto:'The robot overheated the engine and it stalled for 4 seconds. Thermo Control fixes that; until then you can switch the robot off with Auto.',
+  hotAuto:'The pedal overheated the engine and it stalled for 4 seconds. Thermo Control fixes that; until then you can release the pedal with Auto.',
   started:'Started',nosT:s=>`Nitrous on! ×3 income for ${s}s`,
   swapT:(n,news)=>`Swapped! Now running the ${n}.`+(news?` Unlocked: ${news}.`:''),
   prestT:(g,m)=>`Rebuilt! +${g} XP. Income is now ×${m} for good.`,
@@ -372,12 +421,21 @@ en:{
   resetConfirm:'This wipes everything, XP included. Press again if you’re sure.',resetDone:'Progress wiped. Back to the lawnmower.',
   effClick:v=>`Click is now $${v}`,
   effCool:x=>`Cools ${x}× faster`,effCool0:'Stock, heats up fast',effNos:s=>`${s}s of nitrous, 45s cooldown`,effNos0:'Unlocks the nitrous button',
-  effAuto:s=>`Now once every ${s}s`,effAuto0:'Starts at once every 2s',effAutoMax:'Top speed: 10 presses a second',effLegs:p=>`Now ${p}% of a click`,
-  needRobot:'Install the robot first',effThermo:'The robot lifts off before overheating and waits for 108°C',effThermo0:'Without it the robot will overheat the engine sooner or later',
+  effAuto:(p,r)=>`Pedal ${p}% · holds ~${r} rpm`,effAuto0:'Starts at 5% throttle',effAutoMax:'Pedal to the floor: the engine sits on the limiter',effLegs:p=>`Now ${p}% of a click`,
+  needRobot:'Install the robot first',effThermo:'Eases off above 112°C and never overheats',effThermo0:'Without it the robot will overheat the engine sooner or later',
   effCap:'Nothing more fits this engine',
   cyl:n=>n===1?'1 cylinder':`${n} cylinders`,
-  st:["Lawnmower", "Rattling twin", "Three-pot bucket", "Workhorse", "Angry turbo four", "Five-pot growl", "Straight six", "Screaming V10", "Twelve pots", "American supercharger", "Swedish hypercar", "W16 monster", "Top Fuel on nitromethane"],
+  st:["Chainsaw", "Moped", "Lawnmower", "Go-kart", "125cc motorbike", "Rattling twin", "250cc sportbike", "Three-pot bucket", "Family hatch", "Workhorse", "Diesel workhorse", "Turbo hatch", "Superbike", "9,000 rpm screamer", "Angry turbo four", "Five-pot growl", "Pickup truck diesel", "American muscle V8", "Straight six", "Japanese supercar", "Screaming V10", "Italian twin-turbo V8", "Twelve pots", "American supercharger", "Swedish hypercar", "Pro Stock drag V8", "W16 monster", "American hypercar", "Sixteen cauldrons", "Twin-turbo Pro Mod", "Top Alcohol dragster", "Tractor pulling diesel", "Top Fuel on nitromethane"],
   p:{
+    coils:["Ignition coils", "Coil-on-plug: a stronger spark burns the mix fully", "A coil on every plug. The spark looks like welding."],
+    headers:["Tubular headers", "Equal-length runners clear the exhaust faster", "Stainless headers. They turn blue on the first heat cycle."],
+    port:["Head porting", "Enlarged, polished ports flow more air", "Head ports polished to a mirror."],
+    vvt:["Variable valve timing", "Cam phasers: pull down low and up top", "Cam timing moves on the fly. It pulls everywhere."],
+    valves:["Titanium valves", "Light valves don’t float at high rpm", "Titanium valves. The springs can breathe again."],
+    oilc:["Oil cooler", "Cools the oil so the engine runs cooler", "Oil cooler fitted. The engine runs calmer."],
+    meth:["Water-meth injection", "Water and methanol in the intake: colder charge, more boost", "Meth tank filled. The intake breathes cold."],
+    twin:["Twin turbo", "A second turbo: boost earlier and more of it", "Second snail fitted. They whistle in harmony."],
+    shine:["Chrome and carbon", "Looks sell: +4% income per level", "Carbon and chrome. Customers take photos of the engine."],
     plugs:["Spark plugs", "A click earns one second of engine income. Plugs: +6% click per level", "New plugs. Fatter spark."],
     intake:["Cold air intake", "More air, more power", "Stock airbox in the bin. Sounds right."],
     rad:["Radiator", "Cools faster, so you can rev longer", "Aluminium radiator and a stronger fan."],
@@ -397,13 +455,14 @@ en:{
     stroker:["Stroker crank", "Longer stroke, more displacement", "Long-stroke crank. More displacement."],
     blower:["Supercharger", "Roots blower on the intake: torque from idle", "Blower on. It whines through the whole garage."],
     rods:["Titanium rods", "Light rods handle revs and boost", "Titanium rods. Light and angry."],
-    auto:["Pedal robot", "Presses the gas for you. Each level is 15% faster, up to 10 presses a second", "Robot on the pedal. Toggle it with Auto or the A key."],
-    legs:["Heavy foot", "A robot press is worth 100% of a click, +30% per level, up to 1000%", "The robot floors it."],
-    thermo:["Thermo Control", "The robot watches the temperature and lifts off before overheating", "Thermo Control installed. The robot won’t overheat the engine any more."],
+    auto:["Gas pedal", "Holds the throttle for you: +5% pedal per level, at level 20 the engine sits on the limiter. Money comes from the revs", "Pedal down. Toggle it with Auto or the A key."],
+    legs:["Heavy foot", "Pedal income: 100%, +30% per level, up to 1000%", "A heavier foot, more money from the pedal."],
+    thermo:["Thermo Control", "The pedal eases off when the engine heats up and never lets it overheat", "Thermo Control installed. The pedal won’t overheat the engine any more."],
     mech:["Garage mechanic", "The engine earns while you are away: more, and for longer", "Hired a mechanic. The engine keeps spinning without you."]
   }
 },
 pl:{
+  effShine:p=>`Dochód +${p}%`,effShine0:'Na razie seria',
   helpers:'Pomocnicy',dynoCap:'sufit',
   effHp:(h,per,i)=>`Teraz +${h} KM · poziom: +${per} KM, +$${i}/s`,effHp0:(per,i)=>`Poziom: +${per} KM, +$${i}/s i do kliku`,
   effRev:p=>`Obroty na klik +${p}%`,effRev0:'Seryjne, ciężkie',effAls:x=>`Bonus odcięcia ×${x}`,effAls0:'Bez antilagu odcięcie daje ×2',effMech:(p,h)=>`Offline: ${p}% dochodu, do ${h} godz.`,
@@ -413,12 +472,12 @@ pl:{
   dynoDelta:d=>`<b>+${d} KM</b> z ostatniego ulepszenia · przerywana to stan przed, kropki to seria, góra to sufit silnika`,
   dyno:'Hamownia',dynoPeak:(h,r)=>`szczyt ${h} KM przy ${r} obr/min`,dynoIdle:'Kup część na moc, a krzywa pójdzie w górę',
   title:'Kręć wał',loc:'pl-PL',dec:',',suf:['','tys.','mln','mld','bln','bld','tln','tld','kwd','kwld','kwn','kwnd'],
-  hint:'Klikaj silnik albo Spację\nN — podtlenek, A — autoklik',aria:'Silnik w przekroju. Klikaj, żeby dodać gazu',
-  temp:'Temperatura',boost:'Doładowanie',autoL:'Autoklik',power:'Moc',click:'Klik',xp:'Dośw.',gas:'GAZ',parts:'Części',maxBtn:'Maks',
+  hint:'Klikaj silnik albo Spację\nN — podtlenek, A — pedał',aria:'Silnik w przekroju. Klikaj, żeby dodać gazu',
+  temp:'Temperatura',boost:'Doładowanie',autoL:'Pedał',power:'Moc',click:'Klik',xp:'Dośw.',gas:'GAZ',parts:'Części',maxBtn:'Maks',
   autoHint:'Klawisz A lub przycisk „Auto”',engine:'Silnik',rebuild:'Kapitalny remont',rebuildBtn:'Rozbierz',sndOn:'Dźwięk: wł.',sndOff:'Dźwięk: wył.',reset:'Resetuj postęp',
   perSec:v=>`${v} / s`,nosX3:' · podtlenek ×3',hp:'KM',bar:'bar',atmo:'atmo',
   hot:s=>`Przegrzanie, stygnie… ${s} s`,nosReady:'N2O · N',nosOn:s=>`N2O ${s} s`,nosCd:s=>`Za ${s} s`,
-  autoOn:'Auto wł.',autoOff:'Auto wył.',aOff:'wył.',aWait:'czeka',aCool:'stygnie',aSec:v=>`${v} s`,
+  autoOn:'Auto wł.',autoOff:'Auto wył.',aOff:'wył.',aWait:'czeka',aCool:'odpuszcza',aSec:v=>`${v}%`,
   lvl:(l,c)=>`poz. ${l}/${c}`,capBtn:'Limit',capSub:'czas na swap',capLast:'Limit',maxed:'Maks.',installed:'Jest',buyAria:n=>`Kup: ${n}`,
   lockD:n=>`Odblokuje się na ${n}`,
   swapH:n=>`Swap na ${n}`,swapBtn:'swap',
@@ -429,7 +488,7 @@ pl:{
   start:'Klikaj silnik albo GAZ i zbieraj na części. Tylko go nie przegrzej.',
   away:(d,v)=>`Gdy cię nie było (${d}), silnik zarobił $${v}`,dur:(h,m)=>h?`${h} godz. ${m} min`:`${m} min`,
   hotT:'Przegrzanie! Silnik zgasł na 4 sekundy. Ulepsz chłodnicę, żeby dłużej dawać gazu.',
-  hotAuto:'Robot przegrzał silnik i ten zgasł na 4 sekundy. Pomoże Termokontrola, a na razie możesz wyłączyć robota przyciskiem Auto.',
+  hotAuto:'Pedał przegrzał silnik i ten zgasł na 4 sekundy. Pomoże Termokontrola, a na razie możesz puścić pedał przyciskiem Auto.',
   started:'Odpalił',nosT:s=>`Podtlenek poszedł! ×3 do dochodu przez ${s} s`,
   swapT:(n,news)=>`Swap! Teraz ${n}.`+(news?` Odblokowano: ${news}.`:''),
   prestT:(g,m)=>`Remont zrobiony! +${g} dośw. Dochód teraz ×${m} na stałe.`,
@@ -437,12 +496,21 @@ pl:{
   resetConfirm:'To skasuje wszystko, razem z doświadczeniem. Naciśnij jeszcze raz, jeśli na pewno.',resetDone:'Postęp skasowany. Znowu kosiarka.',
   effClick:v=>`Klik teraz $${v}`,
   effCool:x=>`Chłodzi ${x}× szybciej`,effCool0:'Seryjna, szybko się grzeje',effNos:s=>`${s} s podtlenku, odnowienie 45 s`,effNos0:'Odblokuje przycisk podtlenku',
-  effAuto:s=>`Teraz co ${s} s`,effAuto0:'Na start co 2 s',effAutoMax:'Maks.: 10 wciśnięć na sekundę',effLegs:p=>`Teraz ${p}% kliku`,
-  needRobot:'Najpierw zamontuj robota',effThermo:'Robot puszcza gaz przed przegrzaniem i czeka do 108°C',effThermo0:'Bez tego robot prędzej czy później przegrzeje silnik',
+  effAuto:(p,r)=>`Pedał ${p}% · trzyma ~${r} obr/min`,effAuto0:'Zaczyna od 5% gazu',effAutoMax:'Gaz w podłogę: silnik wisi na odcięciu',effLegs:p=>`Teraz ${p}% kliku`,
+  needRobot:'Najpierw zamontuj robota',effThermo:'Odpuszcza gaz powyżej 112°C i nie przegrzewa',effThermo0:'Bez tego robot prędzej czy później przegrzeje silnik',
   effCap:'Więcej nie wejdzie w ten silnik',
   cyl:n=>{const a=n%10,b=n%100;return n+' '+(n===1?'cylinder':a>=2&&a<=4&&(b<12||b>14)?'cylindry':'cylindrów')},
-  st:["Kosiarka", "Klekoczący dwucylinder", "Trzycylindrowe wiadro", "Koń roboczy", "Wściekła turbo-czwórka", "Pięciocylindrowy pomruk", "Rzędowa szóstka", "Wolnossące V10", "Dwanaście garów", "Amerykański kompresor", "Szwedzki hiperkar", "Potwór W16", "Top Fuel na nitrometanie"],
+  st:["Piła łańcuchowa", "Motorower", "Kosiarka", "Gokart", "Motocykl 125", "Klekoczący dwucylinder", "Ścigacz 250", "Trzycylindrowe wiadro", "Rodzinny hatchback", "Koń roboczy", "Dieslowy wół roboczy", "Turbo hatchback", "Superbike", "Wolnossak na 9000 obrotów", "Wściekła turbo-czwórka", "Pięciocylindrowy pomruk", "Diesel z pikapa", "Amerykańskie V8", "Rzędowa szóstka", "Japoński supersamochód", "Wolnossące V10", "Włoskie turbo V8", "Dwanaście garów", "Amerykański kompresor", "Szwedzki hiperkar", "Pro Stock wolnossący", "Potwór W16", "Amerykański hiperkar", "Szesnaście kotłów", "Pro Mod z turbo", "Top Alcohol", "Tractor pulling", "Top Fuel na nitrometanie"],
   p:{
+    coils:["Cewki zapłonowe", "Cewka na każdą świecę: mocniejsza iskra, pełniejsze spalanie", "Cewka na każdej świecy. Iskra jak spawarka."],
+    headers:["Kolektor pająk", "Rury równej długości szybciej odprowadzają spaliny", "Pająk z nierdzewki. Sinieje od pierwszego grzania."],
+    port:["Porting głowicy", "Poszerzone, polerowane kanały przepuszczają więcej powietrza", "Kanały głowicy wypolerowane na lustro."],
+    vvt:["Zmienne fazy", "Przestawiacze faz: ciągnie na dole i na górze", "Fazy zmieniają się w locie. Ciągnie wszędzie."],
+    valves:["Tytanowe zawory", "Lekkie zawory nie zawisają na wysokich obrotach", "Tytanowe zawory. Sprężyny odetchnęły."],
+    oilc:["Chłodnica oleju", "Chłodzi olej, silnik mniej się grzeje", "Chłodnica oleju zamontowana. Silnik oddycha spokojniej."],
+    meth:["Wtrysk metanolu", "Woda z metanolem w dolocie: zimniejszy ładunek, więcej doładowania", "Metanol w zbiorniku. Dolot dmucha chłodem."],
+    twin:["Twin turbo", "Druga turbina: doładowanie wcześniej i więcej", "Druga turbina na miejscu. Gwiżdżą na dwa głosy."],
+    shine:["Chrom i karbon", "Wygląd się sprzedaje: +4% do dochodu na poziom", "Karbon i chrom. Klienci fotografują silnik."],
     plugs:["Świece zapłonowe", "Klik daje sekundę dochodu silnika. Świece: +6% do kliku na poziom", "Nowe świece. Grubsza iskra."],
     intake:["Filtr stożkowy", "Więcej powietrza, więcej mocy", "Seryjny airbox do kosza. Syczy jak trzeba."],
     rad:["Chłodnica", "Silnik szybciej stygnie, możesz dłużej dawać gazu", "Aluminiowa chłodnica i mocniejszy wentylator."],
@@ -462,9 +530,9 @@ pl:{
     stroker:["Wał stroker", "Dłuższy skok tłoka, większa pojemność", "Wał z dłuższym skokiem. Pojemność w górę."],
     blower:["Kompresor", "Kompresor Roots na dolocie: moment od samego dołu", "Kompresor zamontowany. Wyje na cały garaż."],
     rods:["Tytanowe korbowody", "Lekkie korbowody trzymają obroty i doładowanie", "Tytanowe korbowody. Lekkie i złe."],
-    auto:["Robot na pedale", "Sam wciska gaz. Każdy poziom o 15% szybciej, do 10 wciśnięć na sekundę", "Robot na pedale. Włączasz go przyciskiem Auto albo klawiszem A."],
-    legs:["Ciężka noga", "Wciśnięcie robota to 100% kliku, +30% na poziom, do 1000%", "Robot wciska w podłogę."],
-    thermo:["Termokontrola", "Robot pilnuje temperatury i puszcza gaz przed przegrzaniem", "Termokontrola zamontowana. Robot już nie przegrzeje silnika."],
+    auto:["Pedał gazu", "Sam trzyma gaz: +5% pedału na poziom, na 20. poziomie silnik wisi na odcięciu. Pieniądze idą z obrotów", "Pedał wciśnięty. Włączasz go przyciskiem Auto albo klawiszem A."],
+    legs:["Ciężka noga", "Dochód z pedału: 100%, +30% na poziom, do 1000%", "Cięższa noga, więcej pieniędzy z pedału."],
+    thermo:["Termokontrola", "Pedał sam odpuszcza gaz, gdy silnik się grzeje, i nie da go przegrzać", "Termokontrola zamontowana. Pedał już nie przegrzeje silnika."],
     mech:["Mechanik w garażu", "Silnik zarabia, gdy cię nie ma: więcej i dłużej", "Zatrudniony mechanik. Silnik kręci się bez ciebie."]
   }
 }};
@@ -477,10 +545,10 @@ function pickLang(){
   return 'en';
 }
 
-const SAVE='krutival-v5';
+const SAVE='krutival-v6';
 const fresh=()=>({money:0,run:0,life:0,rep:0,stage:0,lv:Object.fromEntries(ALL.map(p=>[p.id,0])),clicks:0,best:0,t:Date.now(),snd:false,buy:1,autoOn:true,lang:null});
 let S=fresh();
-const R={rpm:850,prev:850,temp:88,stall:0,nitro:0,cd:0,A:0,spin:0,fan:0,flash:0,flame:0,lim:false,limT:0,led:0,t:0,acc:0,ui:0,sv:0,last:0,tmax:7000,prA:0,rsA:0,sig:'',aacc:0,hold:false,push:0,ohT:-1e9};
+const R={rpm:850,prev:850,temp:88,stall:0,nitro:0,cd:0,A:0,spin:0,fan:0,flash:0,flame:0,lim:false,limT:0,led:0,t:0,acc:0,ui:0,sv:0,last:0,tmax:7000,prA:0,rsA:0,sig:'',thr:0,pacc:0,pt:0,swapT:0,hold:false,push:0,ohT:-1e9};
 const P=[],FL=[];
 
 /* ---------- экономика ---------- */
@@ -505,14 +573,15 @@ const offFrac=()=>.5+.1*lv('mech');
 const offH=()=>8+4*lv('mech');
 const repM=()=>1+.05*S.rep;
 const nosOn=()=>R.nitro>0;
-const base=()=>hp()*st().K*repM();
+const base=()=>hp()*st().K*repM()*(1+.04*lv('shine'));
 const income=()=>base()*(nosOn()?3:1);
 const clickVal=()=>base()*(1+.06*lv('plugs'));
-const coolK=()=>.12+.05*lv('rad')+.02*lv('ic');
+const coolK=()=>.12+.05*lv('rad')+.02*lv('ic')+.04*lv('oilc');
 const nDur=()=>5+3*lv('nitro');
-const autoIv=()=>Math.max(.1,2*.85**(lv('auto')-1));
+/* педаль газа: +5% хода за уровень, на 20-м уровне мотор висит в отсечке */
+const pedal=()=>Math.min(1,lv('auto')*.05);
 const legM=()=>1+.3*lv('legs');
-const heatPC=()=>1.1*(1+.06*S.stage)*(nosOn()?1.6:1);
+const heatPC=()=>1.1*(1+.03*S.stage)*(nosOn()?1.6:1);
 const repGain=()=>Math.floor(Math.cbrt(S.run/1e6));
 const pmul=p=>isPart(p)?st().pm:1;
 /* кривая цены начинается заново на каждом моторе: уровни, купленные на прошлых моторах, не дорожают */
@@ -550,8 +619,7 @@ function gas(lx,ly,auto){
   R.temp+=heatPC();
   if(lim){R.lim=true;R.limT=.25;if(lv('exhaust')){R.flame=Math.min(1,R.flame+.6);if(Math.random()<.4)pop()}
     if(lv('als')&&Math.random()<.5){for(let i=0;i<5+lv('als');i++)puff('spark',852,440,rnd(80,260),rnd(-140,60),1,rnd(.2,.5));if(Math.random()<.5)pop()}}
-  if(auto){R.push=1;if(Math.random()<Math.min(1,autoIv()*1.2))floatTxt(lx??rnd(300,600),ly??rnd(110,250),'+$'+fmt(v),'#9fd3ff',16)}
-  else{floatTxt(lx??rnd(300,600),ly??rnd(110,250),'+$'+fmt(v)+(lim?' ×'+fx(limV()):''),lim?'#ffcf33':'#ffffff',lim?24:19);if(S.clicks===25)$('#hint').hidden=true}
+  {floatTxt(lx??rnd(300,600),ly??rnd(110,250),'+$'+fmt(v)+(lim?' ×'+fx(limV()):''),lim?'#ffcf33':'#ffffff',lim?24:19);if(S.clicks===25)$('#hint').hidden=true}
   if(R.temp>=125)overheat(auto);
 }
 function overheat(auto){
@@ -569,8 +637,8 @@ function nitro(){
 }
 const nosCount=()=>1+(lv('nitro')>=4)+(lv('nitro')>=8);
 const nosX=k=>nosCount()===1?640:560+k*104;
-function toggleAuto(){if(!lv('auto'))return;S.autoOn=!S.autoOn;R.hold=false;R.aacc=0}
-const POS={fuel:[316,452],als:[846,440],itb:[450,16],dry:[107,296],blower:[450,13],mech:[50,96],plugs:[450,150],intake:[250,40],rad:[50,300],exhaust:[846,440],inj:[450,140],nitro:[710,488],cams:[450,98],forged:[450,230],ecu:[143,448],stroker:[450,338],rods:[450,300],thermo:[50,300],legs:[450,20]};
+function toggleAuto(){if(!lv('auto'))return;S.autoOn=!S.autoOn;R.hold=false;R.thr=0}
+const POS={coils:[450,96],port:[450,140],valves:[450,150],oilc:[110,221],meth:[272,450],shine:[450,78],fuel:[316,452],als:[846,440],itb:[450,16],dry:[107,296],blower:[450,13],mech:[50,96],plugs:[450,150],intake:[250,40],rad:[50,300],exhaust:[846,440],inj:[450,140],nitro:[710,488],cams:[450,98],forged:[450,230],ecu:[143,448],stroker:[450,338],rods:[450,300],thermo:[50,300],legs:[450,20]};
 function buy(id){
   const p=ALL.find(q=>q.id===id);if(!p||!room(p))return;
   if((p.k==='legs'||p.k==='thermo')&&!lv('auto'))return;
@@ -580,7 +648,7 @@ function buy(id){
   if(first){toast(pn(id,2));if(id==='auto')S.autoOn=true}
   dynoAfter(before);
   const g=geo();let [x,y]=POS[id]||[0,0];
-  if(id==='fly'){x=g.x1+36;y=338}else if(id==='turbo'){x=g.x1+96;y=170}else if(id==='ic'){x=g.x1+100;y=36}else if(id==='auto'){x=lv('turbo')?g.x1+19:g.x0-19;y=10}
+  if(id==='headers'){x=g.x1+30;y=140}else if(id==='vvt'){x=g.x0-34;y=98}else if(id==='twin'){x=g.x1+136;y=226}else if(id==='fly'){x=g.x1+36;y=338}else if(id==='turbo'){x=g.x1+96;y=170}else if(id==='ic'){x=g.x1+100;y=36}else if(id==='auto'){x=lv('turbo')?g.x1+19:g.x0-19;y=10}
   burst(x,y,first?26:10);
   HL.push({x,y,t:0});if(HL.length>4)HL.shift();
   floatTxt(x,Math.max(26,y-26),`${pn(id,0)} ${lv(id)}`,'#ffcf33',16);
@@ -659,6 +727,9 @@ let VW=1,VH=1,DPR=1,SC=1,OX=0,OY=0,BG=null;
 const hc=document.createElement('canvas');hc.width=hc.height=7;
 {const h=hc.getContext('2d');h.strokeStyle='rgba(0,0,0,.28)';h.lineWidth=1;h.beginPath();h.moveTo(-1,8);h.lineTo(8,-1);h.stroke()}
 const HATCH=cx.createPattern(hc,'repeat');
+const cc2=document.createElement('canvas');cc2.width=cc2.height=8;
+{const h=cc2.getContext('2d');h.fillStyle='#1b1c1f';h.fillRect(0,0,8,8);h.fillStyle='#34373d';h.fillRect(0,0,4,4);h.fillRect(4,4,4,4);h.fillStyle='rgba(255,255,255,.08)';h.fillRect(0,0,4,1);h.fillRect(4,4,4,1)}
+const CARBON=cx.createPattern(cc2,'repeat');
 function resize(){
   const r=fig.getBoundingClientRect();VW=Math.max(1,r.width);VH=Math.max(1,r.height);DPR=Math.min(2,window.devicePixelRatio||1);
   cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR);
@@ -748,6 +819,12 @@ function draw(){
     c.fillStyle='rgba(0,0,0,.3)';for(let k=0;k<3;k++)c.fillRect(26,446+k*8,50,2);
     c.fillStyle='#c9ced3';c.fillRect(46,436,10,4);
   }
+  if(lv('meth')){const mt=tier('meth'),mx2=262,my2=426;
+    c.strokeStyle='rgba(92,182,255,.7)';c.lineWidth=1.5;c.beginPath();c.moveTo(mx2+10,my2);c.bezierCurveTo(mx2+10,300,x0-60,60,x0-8,40);c.stroke();
+    c.fillStyle=lg(mx2,0,mx2+20,0,[['','#7fc4ff','#a6d8ff','#5cb6ff','#ffe9a6'][mt],'#2f62c9','#1a3570']);rr(mx2,my2,20,44,8);c.fill();
+    c.fillStyle='#c9ced3';c.fillRect(mx2+6,my2-5,8,6);
+    c.fillStyle='rgba(255,255,255,.35)';rr(mx2+4,my2+6,4,30,2);c.fill();
+  }
   if(lv('fuel')){
     const ft=tier('fuel'),fx2=300,fy2=436,fc=['','#c4241b','#2f62c9','#7b4bd6','#e0b84a'][ft];
     c.fillStyle='#1b1d20';c.fillRect(fx2+5,fy2-7,13,7);c.fillStyle='#d5d9de';c.fillRect(fx2+24,fy2-6,7,6);
@@ -789,6 +866,11 @@ function draw(){
      c.fillStyle=TC('rad',['#30353a','#3b74c4','#3b74c4','#5cb6ff','#ffcf33']);
      for(let k=0;k<5;k++){c.save();c.translate(fx0,fy0);c.rotate(R.fan+k*Math.PI*.4);c.beginPath();c.ellipse(fr*.52,0,fr*.47,fr*.17,.35,0,7);c.fill();c.restore()}
      circ(fx0,fy0,4,'#9aa1a8')}}
+  if(lv('oilc')){const ot=tier('oilc'),ox=94,oy=196;
+    pipe([[ox+28,oy+10],[x0-30,oy+30],[x0-16,oy+30]],4,'#1b1d20','#454b52');pipe([[ox+28,oy+40],[x0-30,oy+52],[x0-16,oy+52]],4,'#1b1d20','#454b52');
+    c.fillStyle=['','#3a4047','#9aa1a8','#2f62c9','#d4a63c'][ot];rr(ox,oy,30,50,4);c.fill();
+    c.fillStyle='#c4c9cf';c.fillRect(ox+4,oy+5,22,40);
+    c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=1;c.beginPath();for(let yy=oy+8;yy<oy+45;yy+=4){c.moveTo(ox+4,yy);c.lineTo(ox+26,yy)}c.stroke()}
   if(lv('dry')){const dt2=tier('dry'),tx2=96,ty2=262,tc2=['','#5d646b','#c9ced3','#c4241b','#d4a63c'][dt2];
     pipe([[tx2+11,ty2+66],[tx2+11,414],[x0-8,400]],5,'#1b1d20','#454b52');
     pipe([[tx2+11,ty2+4],[tx2+30,ty2-14],[x0-16,ty2-14]],5,'#1b1d20','#454b52');
@@ -800,6 +882,8 @@ function draw(){
   {const pw=14+Math.min(ex,16)*.5,et=tier('exhaust'),col=['#6d6158','#b3bac1','#d9dde1','#8c7cc0','#6a5fa6'][et],hi=['#93867b','#f2f4f6','#ffffff','#f0e4ff','#ffd9a8'][et];
    const man=turbo?[[x1+4,146],[x1+40,150],[tx-40,ty],[tx-22,ty]]:[[x1+4,146],[x1+40,150],[tx,180],[tx,ty+20]];
    pipe(man,pw,col,hi);
+   if(lv('headers')){const ht=tier('headers'),hc2=['','#c9ced3','#9aa7c9','#8c7cc0','#e0b84a'][ht],np=Math.min(4,Math.max(2,nb));
+     for(let i=0;i<np;i++){const yy=126+i*9;pipe([[x1+2,yy],[x1+22,yy+2],[x1+40+i*3,148+i*2],[turbo?tx-40:tx-2,turbo?ty:176]],5,hc2,'#ffffff')}}
    const heat=dead?0:Math.max(0,rrpm-.55)*1.7;
    if(heat>0){c.strokeStyle=`rgba(255,${Math.round(70+90*(1-Math.min(1,heat)))},30,${Math.min(.8,heat)})`;c.lineWidth=pw*.8;path(man);c.stroke()}
    pipe([[tx,ty+(turbo?24:18)],[tx,428],[tx+14,440],[846,440]],pw,col,hi);
@@ -859,6 +943,9 @@ function draw(){
   for(const k of cyl){
     const b=bore,x=k.x;
     c.fillStyle='#0c0e10';c.beginPath();c.moveTo(x-b/2,170);c.lineTo(x-b*.36,156);c.lineTo(x+b*.36,156);c.lineTo(x+b/2,170);c.closePath();c.fill();
+    if(lv('port')){const pt2=tier('port');c.lineCap='round';
+      for(const sg of [-1,1]){c.strokeStyle='#0c0e10';c.lineWidth=b*.16;c.beginPath();c.moveTo(x+sg*b*.25,157);c.quadraticCurveTo(x+sg*b*.32,132,x+sg*b*.52,122);c.stroke();
+        c.strokeStyle=['','#9aa1a8','#e3e7ea','#ffffff','#ffe9a6'][pt2];c.lineWidth=1.2;c.beginPath();c.moveTo(x+sg*b*.25-sg*b*.07,156);c.quadraticCurveTo(x+sg*b*.32-sg*b*.07,133,x+sg*b*.52,118);c.stroke()}}
     if(k.psi<110&&!dead){
       c.globalAlpha=Math.pow(1-k.psi/110,1.3);
       c.fillStyle=lg(0,156,0,k.top,nos?['#f0ecff','#8a7dff','#3b5cff']:['#fff6c0','#ffb02e','#ff5a14']);
@@ -867,8 +954,9 @@ function draw(){
     }
     for(const [vx,a,b2,mid] of [[x-b*.25,340,580,460],[x+b*.25,160,380,270]]){
       const lift=win(k.psi,a,b2),dy=lift*rb*.7*lsc,hw=b*.13;
-      c.strokeStyle='#c9ced3';c.lineWidth=2;c.beginPath();c.moveTo(vx,98+rb+dy);c.lineTo(vx,158+dy);c.stroke();
-      c.fillStyle='#c9ced3';c.beginPath();c.moveTo(vx-1.5,155+dy);c.lineTo(vx-hw,160+dy);c.lineTo(vx+hw,160+dy);c.lineTo(vx+1.5,155+dy);c.closePath();c.fill();
+      const vc=['#c9ced3','#9fb3d9','#b8a6e6','#3a3d42','#e0b84a'][tier('valves')];
+      c.strokeStyle=vc;c.lineWidth=2;c.beginPath();c.moveTo(vx,98+rb+dy);c.lineTo(vx,158+dy);c.stroke();
+      c.fillStyle=vc;c.beginPath();c.moveTo(vx-1.5,155+dy);c.lineTo(vx-hw,160+dy);c.lineTo(vx+hw,160+dy);c.lineTo(vx+1.5,155+dy);c.closePath();c.fill();
       c.fillStyle='#7c848c';c.fillRect(vx-hw*.8,98+rb+dy,hw*1.6,4);
       c.strokeStyle='#d6b25a';c.lineWidth=1.2;c.beginPath();
       const ys=102+rb+dy,ye=124;for(let j=0;j<=10;j++)c.lineTo(vx+(j%2?hw*.7:-hw*.7),ys+(ye-ys)*j/10);c.stroke();
@@ -876,12 +964,14 @@ function draw(){
       c.fillStyle=camc;c.beginPath();c.arc(vx,98,rb,0,7);const nx2=vx+Math.cos(ang)*no,ny2=98+Math.sin(ang)*no;c.moveTo(nx2+rn,ny2);c.arc(nx2,ny2,rn,0,7);c.fill();
     }
     c.fillStyle=boot;c.fillRect(x-3,100,6,16);
+    if(lv('coils')){c.fillStyle=['','#1b1d20','#c4241b','#2f62c9','#d4a63c'][tier('coils')];rr(x-5,91,10,12,2);c.fill();c.fillStyle='rgba(255,255,255,.3)';c.fillRect(x-4,92,8,2)}
     c.fillStyle='#ece6da';c.fillRect(x-2.5,116,5,26);c.fillStyle='#8a9198';c.fillRect(x-3.5,142,7,9);c.fillStyle='#d0d4d8';c.fillRect(x-.8,151,1.6,5);
     if(inj){
       c.strokeStyle=injc;c.lineWidth=4;c.beginPath();c.moveTo(x-b*.5,124);c.lineTo(x-b*.36,151);c.stroke();circ(x-b*.36,152,2,'#5cb6ff');
       if(k.psi>370&&k.psi<470&&!dead){const sl=1+it*.25;c.fillStyle='rgba(160,215,255,.55)';c.beginPath();c.moveTo(x-b*.36,153);c.lineTo(x-b*.36+b*.24*sl,153+17*sl);c.lineTo(x-b*.36+b*.06*sl,153+20*sl);c.closePath();c.fill()}
     }
-    if(!dead&&(k.psi>=706||k.psi<8)){
+    if(s.d&&!dead&&k.psi<40){c.fillStyle=`rgba(255,120,40,${(.6*(1-k.psi/40)).toFixed(2)})`;c.beginPath();c.arc(x,160,4,0,7);c.fill()}
+    if(!s.d&&!dead&&(k.psi>=706||k.psi<8)){
       R.led=1;const r=4+Math.min(lv('plugs'),40)*.12,sp=c.createRadialGradient(x,157,0,x,157,r*3);
       sp.addColorStop(0,nos?'rgba(225,235,255,.95)':spk[0]);sp.addColorStop(1,nos?'rgba(90,120,255,0)':spk[1]);
       c.fillStyle=sp;c.beginPath();c.arc(x,157,r*3,0,7);c.fill();
@@ -921,6 +1011,10 @@ function draw(){
    if(!turbo){if(lv('intake'))cone(x0-32,36,-1,46+Math.min(lv('intake'),10)*2,lv('intake'));
      else{pipe([[x0-32,36],[x0-50,36]],14,'#25282c','#4a5057');c.fillStyle='#24272b';rr(x0-112,12,64,48,7);c.fill();c.strokeStyle='rgba(255,255,255,.08)';c.lineWidth=2;c.beginPath();for(let yy=20;yy<56;yy+=7){c.moveTo(x0-104,yy);c.lineTo(x0-56,yy)}c.stroke()}}}
   c.fillStyle=lg(0,64,0,92,[shade(col,.28),col,shade(col,-.3)]);rr(x0-12,64,BW+24,28,8);c.fill();
+  {const sh2=tier('shine');
+   if(sh2===1){c.fillStyle=lg(0,64,0,92,['rgba(255,255,255,.55)','rgba(255,255,255,.05)','rgba(255,255,255,.25)']);rr(x0-12,64,BW+24,28,8);c.fill()}
+   if(sh2>=2){c.fillStyle=CARBON;rr(x0-12,64,BW+24,28,8);c.fill();c.fillStyle='rgba(255,255,255,.12)';rr(x0-10,65,BW+20,6,4);c.fill()}
+   if(sh2>=3){c.fillStyle=sh2===4?'#e0b84a':'#e2261c';c.fillRect(x0-10,88,BW+20,2.5)}}
   c.strokeStyle='rgba(0,0,0,.22)';c.lineWidth=2;c.beginPath();
   c.font='13px "Russo One",sans-serif';const ptw=Math.max(96,c.measureText(s.n).width+18);
   for(let xx=x0;xx<=x1;xx+=12){if(Math.abs(xx-450)<ptw/2+8)continue;c.moveTo(xx,70);c.lineTo(xx,86)}c.stroke();
@@ -937,6 +1031,8 @@ function draw(){
      c.strokeStyle='#8d949b';c.lineWidth=3;c.beginPath();for(let k=0;k<3;k++){const q=aa+k*2.094;c.moveTo(px,yy);c.lineTo(px+Math.cos(q)*(r-5),yy+Math.sin(q)*(r-5))}c.stroke();
      circ(px,yy,4,'#bcc3c9');
    }
+   if(lv('vvt')){const vt=tier('vvt'),vcl=['','#5d646b','#c4241b','#2f62c9','#d4a63c'][vt];c.strokeStyle=vcl;c.lineWidth=4;c.beginPath();c.arc(px,98,11,0,7);c.stroke();
+     for(let k=0;k<4;k++){const q=a/2+k*1.571+Math.sin(R.t*2)*.3*Math.min(1,R.rpm/st().rl);circ(px+Math.cos(q)*11,98+Math.sin(q)*11,2.2,'#eef1f4')}}
    const fxw=x1+36,fwt=tier('fly'),fwr=38-fwt*1.5;circ(fxw,yC,fwr,['#5f666d','#9aa3ab','#c9ced3','#8fa7c4','#2a2d32'][fwt]);circ(fxw,yC,fwr-8,['#7a8189','#b9c0c7','#e3e7ea','#a9bfdc','#3a3d42'][fwt]);
    for(let k=0,nh=fwt?4+fwt*2:0;k<nh;k++){const q=a+k*Math.PI*2/nh+.26;circ(fxw+Math.cos(q)*(fwr-14),yC+Math.sin(q)*(fwr-14),3.2,'#15171a')}
    c.save();c.setLineDash([3,3]);c.lineDashOffset=-R.A*.9;c.strokeStyle='#2c3035';c.lineWidth=5;c.beginPath();c.arc(fxw,yC,36,0,7);c.stroke();c.restore();
@@ -973,6 +1069,12 @@ function draw(){
     circ(tx,ty,10,'#141517');
     c.save();c.translate(tx,ty);c.rotate(-R.spin);c.strokeStyle=heat>.3?'#ffb070':'#8d949b';c.lineWidth=1.4;c.beginPath();
     for(let k=0;k<8;k++){c.rotate(Math.PI/4);c.moveTo(2,0);c.lineTo(9,3)}c.stroke();c.restore();
+    if(lv('twin')){const t2x=tx+40,t2y=ty+30,wt=tier('twin');
+      pipe([[tx+18,ty+12],[t2x-12,t2y-6]],9,'#6d6158','#93867b');
+      c.fillStyle=lg(t2x-20,0,t2x+20,0,wt>=3?['#9cc4ff','#3a74e0','#1f3f8a']:['#857669','#5a4f47','#3e3833']);c.beginPath();c.arc(t2x,t2y,20,0,7);c.fill();
+      if(heat>0){c.fillStyle=`rgba(255,80,20,${Math.min(.6,heat)})`;c.beginPath();c.arc(t2x,t2y,18,0,7);c.fill()}
+      circ(t2x,t2y,8,'#141517');c.save();c.translate(t2x,t2y);c.rotate(R.spin*1.1);c.strokeStyle='#c9ced3';c.lineWidth=1.3;c.beginPath();
+      for(let k=0;k<7;k++){c.rotate(Math.PI*2/7);c.moveTo(2,0);c.lineTo(7,2.5)}c.stroke();c.restore()}
   }
 
   // огонь из трубы
@@ -988,7 +1090,8 @@ function draw(){
   for(const p of P){
     const a=p.life/p.max;
     if(p.type==='spark'){c.strokeStyle=`rgba(255,215,110,${a})`;c.lineWidth=2;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x-p.vx*.03,p.y-p.vy*.03);c.stroke()}
-    else{c.globalAlpha=(p.type==='steam'?.5:.32)*a;circ(p.x,p.y,p.r,p.type==='steam'?'#e9eff3':'#8a9096');c.globalAlpha=1}
+    else if(p.type==='glint'){const r2=7*Math.sin(Math.PI*a);c.strokeStyle=`rgba(255,255,255,${a})`;c.lineWidth=1.4;c.beginPath();c.moveTo(p.x-r2,p.y);c.lineTo(p.x+r2,p.y);c.moveTo(p.x,p.y-r2);c.lineTo(p.x,p.y+r2);c.stroke()}
+    else{c.globalAlpha=(p.type==='steam'?.5:p.type==='soot'?.55:.32)*a;circ(p.x,p.y,p.r,p.type==='steam'?'#e9eff3':p.type==='soot'?'#24262a':'#8a9096');c.globalAlpha=1}
   }
   for(const h of HL){const k=h.t;
     c.strokeStyle=`rgba(255,207,51,${(1-k)*.9})`;c.lineWidth=3;c.beginPath();c.arc(h.x,h.y,10+k*48,0,7);c.stroke();
@@ -1053,9 +1156,10 @@ function eff(p){
     case 'rev':return l?t('effRev',8*l):t('effRev0');
     case 'als':return l?t('effAls',fx(limV())):t('effAls0');
     case 'mech':return t('effMech',Math.round(offFrac()*100),offH());
+    case 'shine':return l?t('effShine',4*l):t('effShine0');
     case 'cool':return l?t('effCool',fx(coolK()/.12)):t('effCool0');
     case 'nitro':return l?t('effNos',nDur()):t('effNos0');
-    case 'auto':return !l?t('effAuto0'):l>=p.max?t('effAutoMax'):t('effAuto',fx(autoIv()));
+    case 'auto':return !l?t('effAuto0'):l>=p.max?t('effAutoMax'):t('effAuto',Math.round(pedal()*100),(Math.round((850+(st().rl-850)*pedal())/100)*100).toLocaleString(L[LG].loc));
     case 'legs':return lv('auto')?t('effLegs',Math.round(legM()*100)):t('needRobot');
     case 'thermo':return l?t('effThermo'):lv('auto')?t('effThermo0'):t('needRobot');
   }
@@ -1115,16 +1219,15 @@ function hud(){
     UI.auto.setAttribute('aria-pressed',String(S.autoOn));UI.auto.textContent=S.autoOn?t('autoOn'):t('autoOff');
     if(!S.autoOn){UI.abar.style.width='0';UI.aval.textContent=t('aOff')}
     else if(R.stall>0){UI.abar.style.width='0';UI.aval.textContent=t('aWait')}
-    else if(R.hold){UI.abar.style.width='100%';UI.abar.style.background='var(--blue)';UI.aval.textContent=t('aCool')}
-    else{UI.abar.style.width=Math.min(100,R.aacc/autoIv()*100)+'%';UI.abar.style.background='var(--yel)';UI.aval.textContent=t('aSec',fx(autoIv()))}
+    else{UI.abar.style.width=Math.min(100,(R.thr||0)*100)+'%';UI.abar.style.background=R.hold?'var(--blue)':'var(--yel)';UI.aval.textContent=R.hold?t('aCool'):t('aSec',Math.round((R.thr||0)*100))}
   }
 }
 /* ---------- диностенд ---------- */
 const DY={prev:null,anim:1};let dMk=null,dDot=null,DCUR=null,DYM=1;
-function dynoState(){return {hp:hp(),tb:lv('turbo'),cm:lv('cams'),rl:st().rl,mx:st().mx,st:st().st}}
+function dynoState(){return {hp:hp(),tb:lv('turbo'),cm:lv('cams'),rl:st().rl,mx:st().mx,st:st().st,dz:st().d}}
 function dynoAfter(b){const a=dynoState();if(a.hp>b.hp*(1+1e-9)){DY.prev=b;DY.anim=calm?1:0;R.dDelta=a.hp-b.hp;drawDyno()}}
 function curve(d,n){
-  const pk=.55+Math.min(.15,d.cm*.003),w=Math.min(.6,d.tb*.03),out=[];let mx=0;
+  const pk=d.dz?.42:.55+Math.min(.15,d.cm*.003),w=Math.min(.6,d.tb*.03),out=[];let mx=0;
   for(let i=0;i<=n;i++){const r=.12+.88*i/n;let q=Math.max(0,1-2.2*(r-pk)**2);if(w)q*=1-w+w/(1+Math.exp(-(r-.38)*14));const h=q*r;out.push(h);if(h>mx)mx=h}
   return out.map(h=>h/mx*d.hp);
 }
@@ -1141,7 +1244,7 @@ function drawDyno(){
   const loc=L[LG].loc,rl=cur.rl,xr=v=>LX+(Rr-LX)*((v/rl-.12)/.88);
   for(const v of [1000*Math.ceil(rl*.15/1000),1000*Math.round(rl*.55/1000),rl]){const xx=Math.min(Rr-18,Math.max(LX+18,xr(v)));h+=`<text x="${xx.toFixed(1)}" y="${H-3}" fill="#a9b0b8" font-size="13" text-anchor="middle">${v.toLocaleString(loc)}</text>`}
   const cy=Y(cur.mx).toFixed(1);h+=`<line x1="${LX}" x2="${Rr}" y1="${cy}" y2="${cy}" stroke="#ffcf33" stroke-opacity=".55" stroke-dasharray="2 5"/><text x="${LX+2}" y="${(+cy-5).toFixed(1)}" fill="#ffcf33" font-size="13">${t('dynoCap')} ${fmt(cur.mx)}</text>`;
-  if(cur.hp>cur.st+.01)h+=`<path d="${line(curve({hp:cur.st,tb:0,cm:0},n))}" fill="none" stroke="#5d646b" stroke-width="1.5" stroke-dasharray="1 4"/>`;
+  if(cur.hp>cur.st+.01)h+=`<path d="${line(curve({hp:cur.st,tb:0,cm:0,dz:cur.dz},n))}" fill="none" stroke="#5d646b" stroke-width="1.5" stroke-dasharray="1 4"/>`;
   if(pP)h+=`<path d="${line(pP)}" fill="none" stroke="#8d949b" stroke-width="1.5" stroke-dasharray="4 4"/>`;
   h+=`<path d="${line(show)}L${Rr} ${B}L${LX} ${B}Z" fill="url(#dg)"/><path d="${line(show)}" fill="none" stroke="#ff4a2e" stroke-width="2.5" stroke-linejoin="round"/>`;
   h+=`<line id="dmk" y1="${T}" y2="${B}" stroke="#ffcf33" stroke-width="1.5" opacity=".7"/><circle id="ddot" r="4" fill="#ffcf33" stroke="#15171a" stroke-width="2"/>`;
@@ -1175,16 +1278,22 @@ function loop(now){
   if(R.stall>0){R.stall-=dt;R.rpm+=(0-R.rpm)*Math.min(1,dt*2.5);
     if(Math.random()<dt*14)puff('steam',rnd(30,90),rnd(150,190),rnd(-8,8),rnd(-60,-30),rnd(4,8),rnd(1,2));
     if(R.stall<=0){R.stall=0;R.rpm=1400;floatTxt(450,150,t('started'),'#8fd0ff',20)}}
-  else R.rpm+=(850-R.rpm)*Math.min(1,dt);
+  let thr=0;R.hold=false;
   if(lv('auto')&&S.autoOn&&R.stall<=0){
-    const iv=autoIv();
-    if(lv('thermo')){if(R.hold){if(R.temp<=108)R.hold=false}else if(R.temp+heatPC()*2>=123)R.hold=true}else R.hold=false;
-    R.aacc+=dt;
-    if(R.hold)R.aacc=Math.min(R.aacc,iv);
-    else{let k=0;while(R.aacc>=iv&&k<4&&R.stall<=0){R.aacc-=iv;k++;gas(undefined,undefined,true)}}
-  }else R.hold=false;
-  R.push=Math.max(0,R.push-dt*7);
-  if(R.rpm>rl){R.rpm=rl-rnd(120,380);R.lim=true;R.limT=.2}
+    thr=pedal();
+    if(lv('thermo')){const f=Math.max(0,Math.min(1,(122-R.temp)/10));if(f<1){thr*=f;R.hold=true}}
+  }
+  R.thr=(R.thr||0)+(thr-(R.thr||0))*Math.min(1,dt*4);
+  if(R.stall<=0){const goal=850+(rl*1.03-850)*R.thr;R.rpm+=(goal-R.rpm)*Math.min(1,dt*(R.rpm<goal?2.2:1))}
+  if(R.thr>.01&&R.stall<=0){
+    const f=Math.max(0,Math.min(1,(R.rpm-850)/(rl-850))),v=clickVal()*legM()*10*f*(R.lim?limV():1)*(nosOn()?3:1)*dt;
+    earn(v);R.temp+=heatPC()*10*f*dt;R.pacc=(R.pacc||0)+v;R.pt=(R.pt||0)+dt;
+    if(R.pt>.7){floatTxt(rnd(300,600),rnd(110,250),'+$'+fmt(R.pacc),R.lim?'#ffcf33':'#9fd3ff',R.lim?19:16);R.pt=0;R.pacc=0}
+    if(R.temp>=125)overheat(true);
+  }
+  R.push=R.thr||0;
+  if(R.rpm>rl){R.rpm=rl-rnd(120,380);R.lim=true;R.limT=.2;
+    if(R.thr>.5&&lv('exhaust')&&Math.random()<.35){R.flame=Math.min(1,R.flame+.5);if(Math.random()<.3)pop();if(lv('als'))for(let i=0;i<4+lv('als');i++)puff('spark',852,440,rnd(80,260),rnd(-140,60),1,rnd(.2,.5))}}
   R.limT-=dt;if(R.limT<=0)R.lim=false;
   R.temp+=(88-R.temp)*Math.min(1,dt*coolK()*(R.stall>0?2.4:1));
   R.nitro=Math.max(0,R.nitro-dt);R.cd=Math.max(0,R.cd-dt);
@@ -1202,7 +1311,9 @@ function loop(now){
   for(let i=HL.length-1;i>=0;i--){HL[i].t+=dt*1.3;if(HL[i].t>=1)HL.splice(i,1)}
   if(DY.anim<1){DY.anim=Math.min(1,DY.anim+dt*1.5);drawDyno()}
   if(R.stall<=0){R.acc+=dt*(3+R.rpm/450)*(lv('exhaust')?.7:1.2);
-    while(R.acc>1){R.acc--;puff('smoke',852,438,rnd(30,70),rnd(-35,-15),rnd(3,5),rnd(1.2,2.2))}}
+    const dz=st().d,soot=dz&&R.rpm>st().rl*.45;
+    while(R.acc>1){R.acc--;puff(soot?'soot':'smoke',852,438,rnd(30,70),rnd(-35,-15),rnd(3,5)*(soot?1.4:1),rnd(1.2,2.2))}}
+  if(lv('shine')&&Math.random()<dt*tier('shine')*.8){const g2=geo();puff('glint',rnd(g2.x0,g2.x1),rnd(66,92),0,0,1,rnd(.4,.7))}
   for(let i=P.length-1;i>=0;i--){const p=P[i];p.life-=dt;if(p.life<=0){P.splice(i,1);continue}
     p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.type==='spark')p.vy+=420*dt;else{p.r+=dt*(p.type==='steam'?10:14);p.vx*=.98}}
   for(let i=FL.length-1;i>=0;i--){const f=FL[i];f.life-=dt*.9;f.y-=dt*46;if(f.life<=0)FL.splice(i,1)}
