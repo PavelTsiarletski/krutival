@@ -178,14 +178,14 @@ const NB=' ';
 /* sw — цена свапа С этого мотора, pm — множитель цен запчастей на этом моторе */
 const ST=[
   {n:'R1 0.2',c:1,b:1,m:1,rl:4200,pm:1,sw:600},
-  {n:'R2 0.7',c:2,b:1,m:2,rl:5500,pm:2,sw:3000},
-  {n:'R3 1.0',c:3,b:1,m:4,rl:6000,pm:10,sw:7e4},
-  {n:'R4 1.6 16V',c:4,b:1,m:8,rl:6800,pm:350,sw:4e6},
-  {n:'R6 3.0',c:6,b:1,m:20,rl:7200,pm:9500,sw:1e8},
-  {n:'V8 4.4',c:8,b:2,m:50,rl:7600,pm:85000,sw:1e9},
-  {n:'V10 5.2',c:10,b:2,m:120,rl:8700,pm:6.5e5,sw:7.5e9},
-  {n:'V12 6.5',c:12,b:2,m:320,rl:9000,pm:5.5e6,sw:6.5e10},
-  {n:'W16 8.0',c:16,b:2,m:1000,rl:7000,pm:4.5e7,sw:0}
+  {n:'R2 0.7',c:2,b:1,m:2,rl:5500,pm:3.5,sw:8000},
+  {n:'R3 1.0',c:3,b:1,m:4,rl:6000,pm:100,sw:1e6},
+  {n:'R4 1.6 16V',c:4,b:1,m:8,rl:6800,pm:9000,sw:6.5e7},
+  {n:'R6 3.0',c:6,b:1,m:20,rl:7200,pm:7e4,sw:8e8},
+  {n:'V8 4.4',c:8,b:2,m:50,rl:7600,pm:8e5,sw:9e9},
+  {n:'V10 5.2',c:10,b:2,m:120,rl:8700,pm:6.5e6,sw:7.5e10},
+  {n:'V12 6.5',c:12,b:2,m:320,rl:9000,pm:5.5e7,sw:6.5e11},
+  {n:'W16 8.0',c:16,b:2,m:1000,rl:7000,pm:4.5e8,sw:0}
 ];
 const COVER=['#3a3f45','#8a6a3f','#5b6168','#2f62c9','#e2261c','#f08a1c','#e2261c','#d4a63c','#c4c9cf'];
 /* u — на каком моторе открывается, per — уровней на каждый мотор, mx — абсолютный потолок */
@@ -206,7 +206,7 @@ const PARTS=[
 ];
 const AUTO=[
   {id:'auto',b:150,g:1.55,k:'auto',max:20},
-  {id:'legs',b:2500,g:2,k:'legs',max:10},
+  {id:'legs',b:1000,g:1.6,k:'legs',max:30},
   {id:'thermo',b:1.5e5,g:1,k:'thermo',max:1}
 ];
 const ALL=PARTS.concat(AUTO);
@@ -280,7 +280,7 @@ ru:{
     stroker:['Коленвал stroker','+15 л.с. за уровень','Длинноходный коленвал. Объём вырос.'],
     rods:['Титановые шатуны','+20 л.с. за уровень','Титановые шатуны. Лёгкие и злые.'],
     auto:['Робот на педали','Сам жмёт газ. Каждый уровень на 15% быстрее, до 10 нажатий в секунду','Робот встал на педаль. Включается кнопкой «Авто» или клавишей A.'],
-    legs:['Тяжёлая нога','Нажатие робота даёт 30% от клика, +7% за уровень','Робот давит в пол.'],
+    legs:['Тяжёлая нога','Нажатие робота стоит 100% клика, каждый уровень +30%, до 1000%','Робот давит в пол.'],
     thermo:['Термоконтроль','Робот следит за температурой и отпускает газ перед перегревом','Термоконтроль стоит. Робот больше не перегреет мотор.']
   }
 },
@@ -332,7 +332,7 @@ en:{
     stroker:['Stroker crank','+15 hp per level','Long-stroke crank. More displacement.'],
     rods:['Titanium rods','+20 hp per level','Titanium rods. Light and angry.'],
     auto:['Pedal robot','Presses the gas for you. Each level is 15% faster, up to 10 presses a second','Robot on the pedal. Toggle it with Auto or the A key.'],
-    legs:['Heavy foot','A robot press gives 30% of a click, +7% per level','The robot floors it.'],
+    legs:['Heavy foot','A robot press is worth 100% of a click, +30% per level, up to 1000%','The robot floors it.'],
     thermo:['Thermo Control','The robot watches the temperature and lifts off before overheating','Thermo Control installed. The robot won’t overheat the engine any more.']
   }
 },
@@ -384,7 +384,7 @@ pl:{
     stroker:['Wał stroker','+15 KM na poziom','Wał z dłuższym skokiem. Pojemność w górę.'],
     rods:['Tytanowe korbowody','+20 KM na poziom','Tytanowe korbowody. Lekkie i złe.'],
     auto:['Robot na pedale','Sam wciska gaz. Każdy poziom o 15% szybciej, do 10 wciśnięć na sekundę','Robot na pedale. Włączasz go przyciskiem Auto albo klawiszem A.'],
-    legs:['Ciężka noga','Wciśnięcie robota daje 30% kliku, +7% na poziom','Robot wciska w podłogę.'],
+    legs:['Ciężka noga','Wciśnięcie robota to 100% kliku, +30% na poziom, do 1000%','Robot wciska w podłogę.'],
     thermo:['Termokontrola','Robot pilnuje temperatury i puszcza gaz przed przegrzaniem','Termokontrola zamontowana. Robot już nie przegrzeje silnika.']
   }
 }};
@@ -422,7 +422,7 @@ const clickVal=()=>base()*(1+.06*lv('plugs'));
 const coolK=()=>.12+.06*lv('rad')+.02*lv('ic');
 const nDur=()=>5+3*lv('nitro');
 const autoIv=()=>Math.max(.1,2*.85**(lv('auto')-1));
-const legM=()=>.3+.07*lv('legs');
+const legM=()=>1+.3*lv('legs');
 const heatPC=()=>1.1*(1+.08*S.stage)*(nosOn()?1.6:1);
 const repGain=()=>Math.floor(Math.cbrt(S.run/1e6));
 const pmul=p=>isPart(p)?st().pm:1;
