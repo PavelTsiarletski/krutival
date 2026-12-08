@@ -146,6 +146,10 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .buy small{font-size:13px;font-weight:700;opacity:.85}
 .buy:disabled{background:#30353b;color:#929aa2;cursor:default}
 .buy.max{background:#2a2e33;color:var(--yel)}
+.bulk{width:100%;min-height:52px;margin:0 0 12px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:800;font-size:17px;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left}
+.bulk span{white-space:nowrap}
+.bulk small{font-size:13px;font-weight:700;opacity:.9;text-align:right}
+.bulk:disabled{background:#30353b;color:#929aa2;cursor:default}
 .grp{display:flex;flex-direction:column;gap:8px}
 .gh{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin-top:4px}
 .gh h3{margin:0;font-size:19px;line-height:1.2}
@@ -183,6 +187,7 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
   <div class="sh"><h2 class="disp" data-t="parts"></h2>
     <div class="mode" id="mode"><button data-m="1" aria-pressed="true">×1</button><button data-m="10" aria-pressed="false">×10</button><button data-m="100" aria-pressed="false">×100</button><button data-m="max" aria-pressed="false" data-t="maxBtn"></button></div>
   </div>
+  <button class="bulk" id="bulk"><span data-t="bulk"></span><small id="bulks"></small></button>
   <div class="card dyno" id="dyno"><div class="dh"><h3 data-t="dyno"></h3><span class="dd" id="dpk"></span></div><div class="dfig"><svg id="dsvg" aria-hidden="true"></svg></div><div class="dd" id="ddl"></div></div>
   <div class="card swap" id="swap"><div><h3 id="swh"></h3><p id="swp"></p></div><button class="buy" data-swap id="swb"><span class="num" id="swc"></span><small id="sws"></small></button><div class="road" id="road"></div></div>
   <div class="grp" id="agrp" hidden><div class="gh"><h3 class="disp" data-t="helpers"></h3><span data-t="autoHint"></span></div><div class="list" id="alist"></div></div>
@@ -336,7 +341,9 @@ ru:{
   dynoDelta:d=>`<b>+${d} л.с.</b> за последнюю покупку · пунктир — как было, точки — сток, сверху — потолок мотора`,
   dyno:'Диностенд',dynoPeak:(h,r)=>`пик ${h} л.с. на ${r} об/мин`,dynoIdle:'Купи запчасть на мощность, и кривая подрастёт',
   title:'Крути вал',loc:'ru-RU',dec:',',suf:['','тыс','млн','млрд','трлн','квдр','квнт','скст','сптл','октл','нонл','дцлн'],
-  hint:'Жми на мотор или Пробел\nN — закись, A — педаль',aria:'Двигатель в разрезе. Нажимай, чтобы газовать',
+  hint:'Жми на мотор или Пробел\nN — закись, A — педаль, B — купить всё',
+  bulk:'Купить всё',bulkS:(u,c)=>`${u} за $${c}, без свапа`,bulkNone:'Пока не на что',bulkT:(u,c)=>`Куплено ${u} за $${c}`,
+  upg:(n,m)=>{const a=n%10,b=n%100;return n+(m?'+':'')+' '+(a===1&&b!==11?'апгрейд':a>=2&&a<=4&&(b<12||b>14)?'апгрейда':'апгрейдов')},aria:'Двигатель в разрезе. Нажимай, чтобы газовать',
   temp:'Температура',boost:'Наддув',autoL:'Педаль',power:'Мощность',click:'Клик',xp:'Опыт',gas:'ГАЗ',parts:'Запчасти',maxBtn:'Макс',
   autoHint:'Клавиша A или кнопка «Авто»',engine:'Мотор',rebuild:'Капиталка',rebuildBtn:'Разобрать',sndOn:'Звук: вкл',sndOff:'Звук: выкл',reset:'Сбросить прогресс',
   perSec:v=>`${v} / сек`,nosX3:' · закись ×3',hp:'л.с.',bar:'бар',atmo:'атмо',
@@ -416,7 +423,9 @@ en:{
   dynoDelta:d=>`<b>+${d} hp</b> from the last upgrade · dashed is before, dotted is stock, the top line is the engine’s ceiling`,
   dyno:'Dyno',dynoPeak:(h,r)=>`peak ${h} hp at ${r} rpm`,dynoIdle:'Buy a power part and the curve goes up',
   title:'Crank It',loc:'en-US',dec:'.',suf:['','K','M','B','T','Qa','Qi','Sx','Sp','Oc','No','Dc'],
-  hint:'Click the engine or press Space\nN for nitrous, A for the pedal',aria:'Cutaway engine. Click it to rev',
+  hint:'Click the engine or press Space\nN for nitrous, A for the pedal, B to buy all',
+  bulk:'Buy all',bulkS:(u,c)=>`${u} for $${c}, swap not included`,bulkNone:'Nothing affordable yet',bulkT:(u,c)=>`Bought ${u} for $${c}`,
+  upg:(n,m)=>n+(m?'+':'')+(n===1&&!m?' upgrade':' upgrades'),aria:'Cutaway engine. Click it to rev',
   temp:'Temperature',boost:'Boost',autoL:'Pedal',power:'Power',click:'Click',xp:'XP',gas:'REV',parts:'Parts',maxBtn:'Max',
   autoHint:'A key or the Auto button',engine:'Engine',rebuild:'Rebuild',rebuildBtn:'Rebuild',sndOn:'Sound: on',sndOff:'Sound: off',reset:'Reset progress',
   perSec:v=>`${v} / sec`,nosX3:' · nitrous ×3',hp:'hp',bar:'bar',atmo:'NA',
@@ -496,7 +505,9 @@ pl:{
   dynoDelta:d=>`<b>+${d} KM</b> z ostatniego ulepszenia · przerywana to stan przed, kropki to seria, góra to sufit silnika`,
   dyno:'Hamownia',dynoPeak:(h,r)=>`szczyt ${h} KM przy ${r} obr/min`,dynoIdle:'Kup część na moc, a krzywa pójdzie w górę',
   title:'Kręć wał',loc:'pl-PL',dec:',',suf:['','tys.','mln','mld','bln','bld','tln','tld','kwd','kwld','kwn','kwnd'],
-  hint:'Klikaj silnik albo Spację\nN — podtlenek, A — pedał',aria:'Silnik w przekroju. Klikaj, żeby dodać gazu',
+  hint:'Klikaj silnik albo Spację\nN — podtlenek, A — pedał, B — kup wszystko',
+  bulk:'Kup wszystko',bulkS:(u,c)=>`${u} za $${c}, bez swapu`,bulkNone:'Na razie nie ma za co',bulkT:(u,c)=>`Kupiono ${u} za $${c}`,
+  upg:(n,m)=>{const a=n%10,b=n%100;return n+(m?'+':'')+' '+(n===1&&!m?'ulepszenie':a>=2&&a<=4&&(b<12||b>14)?'ulepszenia':'ulepszeń')},aria:'Silnik w przekroju. Klikaj, żeby dodać gazu',
   temp:'Temperatura',boost:'Doładowanie',autoL:'Pedał',power:'Moc',click:'Klik',xp:'Dośw.',gas:'GAZ',parts:'Części',maxBtn:'Maks',
   autoHint:'Klawisz A lub przycisk „Auto”',engine:'Silnik',rebuild:'Kapitalny remont',rebuildBtn:'Rozbierz',sndOn:'Dźwięk: wł.',sndOff:'Dźwięk: wył.',reset:'Resetuj postęp',
   perSec:v=>`${v} / s`,nosX3:' · podtlenek ×3',hp:'KM',bar:'bar',atmo:'atmo',
@@ -715,6 +726,38 @@ function buy(id){
   floatTxt(x,Math.max(26,y-26),`${pn(id,0)} ${lv(id)}`,'#ffcf33',16);
   if(tier(id)>t0&&!first)floatTxt(x,Math.max(48,y-6),'★','#ff8a3c',24);
   const e=RE[id];if(e){e.row.classList.remove('bump');void e.row.offsetWidth;e.row.classList.add('bump')}
+  refresh();
+}
+/* купить всё: раз за разом берём самый дешёвый следующий уровень среди видимых запчастей и помощников.
+   Свап и капиталку не трогаем. Без apply считаем на копии уровней, для подписи на кнопке. */
+const bulkOk=p=>room(p)>0&&!needOf(p);
+function bulkRun(limit,apply){
+  const keep=S.lv;if(!apply)S.lv={...keep};
+  let money=S.money,n=0,spent=0;const got={};
+  try{
+    const nx=new Map();const add=()=>{for(const p of VIS)if(!nx.has(p)&&bulkOk(p))nx.set(p,cost(p,1))};add();
+    while(n<limit){
+      let best=null,bc=Infinity;for(const [p,c] of nx)if(c<bc){bc=c;best=p}
+      if(!best||bc>money)break;
+      money-=bc;spent+=bc;n++;const was=S.lv[best.id];S.lv[best.id]=was+1;got[best.id]=(got[best.id]||0)+1;
+      if(bulkOk(best))nx.set(best,cost(best,1));else nx.delete(best);
+      if(!was&&(best.id==='auto'||best.id==='nitro'))add();
+    }
+  }finally{if(!apply)S.lv=keep}
+  if(apply)S.money=money;
+  return {n,spent,got,capped:n>=limit};
+}
+function buyAll(){
+  const before=dynoState(),lv0={...S.lv},t0={};for(const p of VIS)t0[p.id]=tier(p.id);
+  const r=bulkRun(2e5,true);if(!r.n)return;
+  const ids=Object.keys(r.got);
+  for(const id of ids)if(!lv0[id]){toast(pn(id,2));if(id==='auto')S.autoOn=true}
+  if(r.got.anos){if(lv('anos')>=5){toast(t('nosInfT'));R.nitro=0;R.cd=0;R.flame=1}else R.cd=Math.min(R.cd,nCd())}
+  dynoAfter(before);
+  ids.sort((a,b)=>r.got[b]-r.got[a]).slice(0,5).forEach((id,i)=>{const [x,y]=POS[id]||[450,220];burst(x,y,14);HL.push({x,y,t:0});if(HL.length>4)HL.shift();if(tier(id)>t0[id]&&lv0[id])floatTxt(x,Math.max(48,y-6),'★','#ff8a3c',24)});
+  floatTxt(450,120,t('upg',r.n),'#ffcf33',22);
+  toast(t('bulkT',t('upg',r.n),fmt(r.spent)));
+  for(const id of ids){const e=RE[id];if(e){e.row.classList.remove('bump');void e.row.offsetWidth;e.row.classList.add('bump')}}
   refresh();
 }
 function swap(){
@@ -1230,7 +1273,7 @@ function floatTxt(x,y,t,col,size){if(FL.length>30)FL.shift();FL.push({x,y,t,col,
 const UI={money:$('#money'),rate:$('#rate'),hp:$('#hp'),clk:$('#clk'),repv:$('#repv'),tbar:$('#tbar'),tval:$('#tval'),bbar:$('#bbar'),bval:$('#bval'),
   arow:$('#arow'),abar:$('#abar'),aval:$('#aval'),auto:$('#auto'),agrp:$('#agrp'),alist:$('#alist'),
   gas:$('#gas'),nos:$('#nos'),nosbar:$('#nosbar'),nostxt:$('#nostxt'),alert:$('#alert'),ename:$('#ename'),list:$('#list'),
-  swh:$('#swh'),swp:$('#swp'),swb:$('#swb'),swc:$('#swc'),sws:$('#sws'),caphint:$('#caphint'),
+  bulk:$('#bulk'),bulks:$('#bulks'),swh:$('#swh'),swp:$('#swp'),swb:$('#swb'),swc:$('#swc'),sws:$('#sws'),caphint:$('#caphint'),
   prt:$('#prt'),prn:$('#prn'),prb:document.querySelector('[data-pr]'),snd:$('#snd')};
 let ndl=null,trpm=null,RE={},VIS=[];
 function toast(m){const box=$('#toasts');const d=document.createElement('div');d.className='toast';d.textContent=m;box.appendChild(d);while(box.children.length>3)box.firstChild.remove();setTimeout(()=>d.remove(),4200)}
@@ -1288,6 +1331,7 @@ function eff(p){
 }
 function refresh(){
   if(sigNow()!==R.sig){build();return}
+  {const r=bulkRun(2000,false);UI.bulk.disabled=!r.n;UI.bulks.textContent=r.n?t('bulkS',t('upg',r.n,r.capped),fmt(r.spent)):t('bulkNone')}
   for(const p of VIS){
     const e=RE[p.id];if(!e)continue;const l=lv(p.id),c=capOf(p),full=l>=c;
     const inf=c===Infinity;
@@ -1466,11 +1510,13 @@ addEventListener('keydown',e=>{
   if(e.code==='Space'){e.preventDefault();if(!e.repeat)gas()}
   else if(e.code==='KeyN'&&!e.repeat)nitro();
   else if(e.code==='KeyA'&&!e.repeat)toggleAuto();
+  else if(e.code==='KeyB'&&!e.repeat)buyAll();
 });
 addEventListener('keyup',e=>{if(e.code==='Space')e.preventDefault()});
 $('#shop').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.buy)buy(b.dataset.buy);
+  if(b.id==='bulk')buyAll();
+  else if(b.dataset.buy)buy(b.dataset.buy);
   else if('swap' in b.dataset)swap();
   else if('pr' in b.dataset){
     if(repGain()<1)return;

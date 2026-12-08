@@ -17,10 +17,11 @@ You start with a 2.5 hp chainsaw engine, rev it by clicking (or Space), bolt on 
 - Dyno chart with stock, before/after and the engine's ceiling
 - Helpers: gas pedal (holds the revs, up to the limiter), heavy foot (pedal income up to 1000%, unlimited on the W44), Thermo Control, garage mechanic (offline income), auto-nitrous (fires the nitrous for you, shorter cooldowns, and at level 5 the nitrous never runs out)
 - Income per second in the header is measured from what you actually earned over the last 4 seconds: clicks, pedal, limiter and nitrous included
+- Buy all button (or the B key): spends your money on the cheapest next levels across every part and helper, one level at a time, and never touches the swap or the rebuild
 - Overheating, rev limiter bonus, anti-lag, nitrous (N key), rebuild (prestige) with a permanent bonus
 - English, Russian, Polish; picked from the browser language, switchable in the shop
 - Prices tuned by simulation: with the pedal down you can afford a new upgrade roughly every 10 seconds, and on the W44 the gaps grow only slowly
 
 ---
 
-Браузерный idle-кликер про тюнинг двигателя: 34 мотора, от бензопилы на 2,5 л.с. через Top Fuel на 11 000 л.с. до W44, где прокачка не кончается. 28 запчастей, каждая видна на моторе, подробно нарисованный выхлоп, педаль газа, автонитро с бесконечной закисью, реальный доход в секунду, механик, капиталка. Языки: английский, русский, польский.
+Браузерный idle-кликер про тюнинг двигателя: 34 мотора, от бензопилы на 2,5 л.с. через Top Fuel на 11 000 л.с. до W44, где прокачка не кончается. 28 запчастей, каждая видна на моторе, подробно нарисованный выхлоп, педаль газа, автонитро с бесконечной закисью, реальный доход в секунду, кнопка «Купить всё» без свапа, механик, капиталка. Языки: английский, русский, польский.
