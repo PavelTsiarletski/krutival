@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crank It</title>
-<meta name="description" content="Idle clicker about tuning an engine and the car around it: from a 2.5 hp chainsaw to an endless W44. 34 engines and cars, drag races, 0-100 and top speed runs, garage, skills, awards.">
+<meta name="description" content="Idle clicker about tuning an engine and the car around it: from a 2.5 hp chainsaw through Top Fuel and ship diesels to an endless warp core. 39 engines and vehicles, an engine factory, drag races, 0-100 and top speed runs, garage, skills, awards.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Russo+One&display=swap" rel="stylesheet">
@@ -177,6 +177,23 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .evb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .evb .ghost{color:var(--ink);border-color:#5a6068}
 .gsum{margin:0;font-size:14px;color:var(--mute)}
+#fcv{display:block;width:100%;height:170px;border-radius:12px;border:1px solid var(--line)}
+.facrob{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.facrob h3{margin:0 0 2px;font-size:16px}
+.facrob p{margin:0;font-size:13px;color:var(--mute)}
+.flist{display:flex;flex-direction:column;gap:8px}
+.fline{background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.fline.lock .ft{opacity:.6}
+.ft .pb{height:6px;border-radius:3px;background:#121417;overflow:hidden}
+.ft .pb i{display:block;height:100%;width:0;background:var(--yel);border-radius:3px}
+.ft b{display:flex;align-items:center;gap:7px;font-size:15px}
+.ft b i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.ft small{display:block;font-size:12.5px;color:var(--mute);line-height:1.35;margin-top:2px}
+.ft .fr{color:#d3d8dd}
+.ft .pb{margin-top:6px}
+.fb{display:flex;flex-direction:column;gap:6px}
+.fb .buy{min-width:128px;height:44px}
+@media (max-width:600px){.fline{grid-template-columns:1fr}.fb{flex-direction:row}.fb .buy{flex:1;min-width:0}}
 .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
 .gcar{background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:1px;opacity:.55}
 .gcar.own,.gcar.cur{opacity:1}
@@ -262,7 +279,7 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
     <div class="mode" id="mode"><button data-m="1" aria-pressed="true">×1</button><button data-m="10" aria-pressed="false">×10</button><button data-m="100" aria-pressed="false">×100</button><button data-m="max" aria-pressed="false" data-t="maxBtn"></button></div>
   </div>
   <button class="bulk" id="bulk"><span data-t="bulk"></span><small id="bulks"></small></button>
-  <div class="tabs" id="tabs" role="tablist"><button role="tab" data-tab="eng" aria-selected="true"><span data-t="tabEng"></span></button><button role="tab" data-tab="car" aria-selected="false"><span data-t="tabCar"></span></button><button role="tab" data-tab="gar" aria-selected="false"><span data-t="tabGar"></span><b id="bgar"></b></button><button role="tab" data-tab="sk" aria-selected="false"><span data-t="tabSk"></span><b id="bsk"></b></button><button role="tab" data-tab="ach" aria-selected="false"><span data-t="tabAch"></span><b id="bach"></b></button></div>
+  <div class="tabs" id="tabs" role="tablist"><button role="tab" data-tab="eng" aria-selected="true"><span data-t="tabEng"></span></button><button role="tab" data-tab="car" aria-selected="false"><span data-t="tabCar"></span></button><button role="tab" data-tab="fac" aria-selected="false"><span data-t="tabFac"></span><b id="bfac"></b></button><button role="tab" data-tab="gar" aria-selected="false"><span data-t="tabGar"></span><b id="bgar"></b></button><button role="tab" data-tab="sk" aria-selected="false"><span data-t="tabSk"></span><b id="bsk"></b></button><button role="tab" data-tab="ach" aria-selected="false"><span data-t="tabAch"></span><b id="bach"></b></button></div>
   <section class="tabp" id="tp-eng">
   <div class="card dyno" id="dyno"><div class="dh"><h3 data-t="dyno"></h3><span class="dd" id="dpk"></span></div><div class="dfig"><svg id="dsvg" aria-hidden="true"></svg></div><div class="dd" id="ddl"></div></div>
   <div class="card swap" id="swap"><div><h3 id="swh"></h3><p id="swp"></p></div><button class="buy" data-swap id="swb"><span class="num" id="swc"></span><small id="sws"></small></button><div class="road" id="road"></div></div>
@@ -275,6 +292,7 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
     <div class="card evc"><h3 class="disp" data-t="track"></h3><div class="opps" id="opps"></div><div class="evb"><button class="ghost" data-ev="zero" data-t="zeroB"></button><button class="ghost" data-ev="vmax" data-t="vmaxB"></button></div></div>
     <div class="grp"><div class="gh"><h3 class="disp" data-t="chassis"></h3><span data-t="chassisHint"></span></div><div class="list" id="clist"></div></div>
   </section>
+  <section class="tabp" id="tp-fac" hidden><p class="gsum" id="facsum"></p><canvas id="fcv" aria-hidden="true"></canvas><div class="card facrob" id="facrob"></div><div class="flist" id="flist"></div></section>
   <section class="tabp" id="tp-gar" hidden><p class="gsum" id="gsum"></p><div class="ggrid" id="ggrid"></div></section>
   <section class="tabp" id="tp-sk" hidden><p class="gsum" id="sksum"></p><div class="skt" id="skt"></div></section>
   <section class="tabp" id="tp-ach" hidden><p class="gsum" id="achsum"></p><div class="agrid" id="agrid"></div></section>
@@ -303,7 +321,7 @@ const ST=[
   {n:'R4 1.6 16V',c:4,b:1,st:110,mx:125,rl:6800,K:1.464e06,pm:6e09,sw:1e13},
   {n:'R4 1.9 TDI',c:4,b:1,st:130,mx:145,rl:4500,K:9.911e06,pm:5.5e10,sw:1.5e14,d:1},
   {n:'R4 1.8 Turbo',c:4,b:1,st:150,mx:195,rl:6800,K:6.872e07,pm:6e11,sw:1.5e15},
-  {n:'R4 1.0 SBK',c:4,b:1,st:200,mx:232,rl:14000,K:4.123e08,pm:5.5e12,sw:1.5e16},
+  {n:'R4 1.0 SBK',c:4,b:1,st:200,mx:232,rl:14000,K:4.123e08,pm:5e12,sw:1e16},
   {n:'R4 2.0 VTEC',c:4,b:1,st:240,mx:272,rl:9000,K:2.749e09,pm:5e13,sw:1e17},
   {n:'R4 2.0 Turbo',c:4,b:1,st:280,mx:350,rl:7000,K:1.885e10,pm:5.5e14,sw:1.5e18},
   {n:'R5 2.5 Turbo',c:5,b:1,st:360,mx:395,rl:6800,K:1.173e11,pm:4.5e15,sw:1.5e19},
@@ -322,11 +340,16 @@ const ST=[
   {n:'V16 12.3',c:16,b:2,st:2000,mx:2900,rl:7500,K:1.161e22,pm:1.5e28,sw:1e32},
   {n:'V8 10.5 Pro Mod',c:8,b:2,st:3000,mx:3700,rl:8000,K:6.19e22,pm:1e29,sw:7e32},
   {n:'V8 8.2 Top Alcohol',c:8,b:2,st:3800,mx:4600,rl:8500,K:3.909e23,pm:9e29,sw:6e33},
-  {n:'R6 Pulling Diesel',c:6,b:1,st:4700,mx:7600,rl:5000,K:2.529e24,pm:9.5e30,sw:6.5e34,d:1},
-  {n:'V8 8.2 Top Fuel',c:8,b:2,st:8000,mx:11000,rl:8000,K:1.188e25,pm:7.5e31,sw:5e35},
-  {n:'W44 44.0',c:44,b:4,st:12000,mx:16000,rl:7000,K:6.338e25,pm:1e33,sw:0,inf:1}
+  {n:'R6 Pulling Diesel',c:6,b:1,st:4700,mx:7600,rl:5000,K:2.529e24,pm:1e31,sw:7e34,d:1},
+  {n:'V8 8.2 Top Fuel',c:8,b:2,st:8000,mx:11000,rl:8000,K:1.188e25,pm:8e31,sw:5.5e35},
+  {n:'W44 44.0',c:44,b:4,st:12000,mx:16000,rl:7000,K:6.338e25,pm:6.5e32,sw:4.5e36},
+  {n:'V20 2171',c:20,b:2,st:28000,mx:34000,rl:2000,d:1,K:2.173e26,pm:5e33,sw:4.5e37},
+  {n:'R14 25480',c:14,b:1,st:80000,mx:109000,rl:1500,d:1,K:6.085e26,pm:4e34,sw:3.5e38},
+  {n:'V24 Fusion',c:24,b:2,st:200000,mx:320000,rl:12000,fx:'fus',K:1.947e27,pm:3e35,sw:4e39},
+  {n:'X32 Antimatter',c:32,b:4,st:1000000,mx:1600000,rl:15000,fx:'anti',K:3.115e27,pm:2e36,sw:3.5e40},
+  {n:'W64 Warp',c:64,b:4,st:5000000,mx:8000000,rl:20000,fx:'warp',K:4.985e27,pm:3.5e37,sw:0,inf:1}
 ];
-const COVER=["#3a3f45", "#c4241b", "#5b6168", "#2f62c9", "#8a6a3f", "#e2261c", "#2c2f35", "#7fb83a", "#1f6fd0", "#f08a1c", "#d9dde1", "#c4241b", "#3a3f45", "#2f62c9", "#e2261c", "#d9dde1", "#2c2f35", "#1f3f8a", "#1f6fd0", "#c4241b", "#7fb83a", "#e2261c", "#e2261c", "#2c2f35", "#f08a1c", "#c4241b", "#1f3f8a", "#2c2f35", "#d4a63c", "#e2261c", "#2f62c9", "#7a8a3a", "#d4a63c", "#5a2ea6"];
+const COVER=["#3a3f45", "#c4241b", "#5b6168", "#2f62c9", "#8a6a3f", "#e2261c", "#2c2f35", "#7fb83a", "#1f6fd0", "#f08a1c", "#d9dde1", "#c4241b", "#3a3f45", "#2f62c9", "#e2261c", "#d9dde1", "#2c2f35", "#1f3f8a", "#1f6fd0", "#c4241b", "#7fb83a", "#e2261c", "#e2261c", "#2c2f35", "#f08a1c", "#c4241b", "#1f3f8a", "#2c2f35", "#d4a63c", "#e2261c", "#2f62c9", "#7a8a3a", "#d4a63c", "#5a2ea6", "#3a4a5c", "#8a2a1f", "#00b3a4", "#5a1aa8", "#1f4fff"];
 /* u — на каком моторе открывается, per — уровней на каждый мотор, mx — абсолютный потолок, w — вес в прокачке мощности */
 const PARTS=[
   {id:'plugs',b:40,g:1.12,k:'click',u:0,per:2},
@@ -348,9 +371,11 @@ const PARTS=[
   {id:'bov',b:500,g:1.1,k:'hp',w:.8,u:8,per:1},
   {id:'fuel',b:500,g:1.08,k:'hp',w:1.2,u:9,per:3},
   {id:'ic',b:600,g:1.1,k:'hp',w:1.0,u:9,per:3},
+  {id:'airbox',b:450,g:1.08,k:'hp',w:.9,u:9,per:2},
   {id:'als',b:1200,g:1.4,k:'als',u:10,per:1,mx:12},
   {id:'ceramic',b:400,g:1.25,k:'cool',u:10,per:1,mx:20},
   {id:'port',b:450,g:1.08,k:'hp',w:1.4,u:11,per:3},
+  {id:'knock',b:550,g:1.08,k:'hp',w:.8,u:11,per:2},
   {id:'vvt',b:650,g:1.1,k:'hp',w:1.3,u:12,per:3},
   {id:'wgate',b:700,g:1.1,k:'hp',w:1.2,u:12,per:2},
   {id:'valves',b:380,g:1.08,k:'hp',w:1.2,u:13,per:3},
@@ -372,7 +397,13 @@ const PARTS=[
   {id:'rods',b:600,g:1.08,k:'hp',w:1.3,u:22,per:4},
   {id:'eturbo',b:2000,g:1.12,k:'hp',w:1.8,u:22,per:2},
   {id:'shine',b:1000,g:1.35,k:'shine',u:23,per:2,mx:20},
-  {id:'mag',b:2500,g:1.12,k:'hp',w:1.5,u:25,per:1}
+  {id:'mag',b:2500,g:1.12,k:'hp',w:1.5,u:25,per:1},
+  {id:'tc2',b:4000,g:1.12,k:'hp',w:3,u:34,per:2},
+  {id:'xhead',b:4000,g:1.1,k:'hp',w:2,u:35,per:2},
+  {id:'plasma',b:6000,g:1.12,k:'hp',w:3,u:36,per:2},
+  {id:'trap',b:6000,g:1.1,k:'hp',w:2.5,u:36,per:2},
+  {id:'qecu',b:8000,g:1.12,k:'hp',w:2.5,u:37,per:2},
+  {id:'dark',b:10000,g:1.12,k:'hp',w:3,u:38,per:2}
 ];
 const AUTO=[
   {id:'auto',b:150,g:1.55,k:'auto',max:20},
@@ -432,7 +463,12 @@ const VEH=[
   ['dragster',950,930,2.6,3.6,.9,.8,2,2,3,.1,.05,.45,1.6,.7,.5,.012,0,0],
   ['tractor',4500,4000,.9,1.4,2.2,2,0,3,4,.5,.3,.8,2.5,.7,.3,.03,60,200],
   ['dragster',1050,1050,3.2,4.5,.9,.8,2.6,1,1,0,0,.45,1,.72,.5,.012,0,0],
-  ['lsr',3000,2700,1,1.5,.35,.25,.5,4,6,.3,.1,.5,2.5,1,0,.01,0,0]
+  ['lsr',3000,2700,1,1.5,.35,.25,.5,4,6,.3,.1,.5,2.5,1,0,.01,0,0],
+  ['haul',230000,190000,.7,1,45,38,0,7,7,1,.4,1.8,4,1,0,.02,64,160],
+  ['train',300000,260000,.35,.5,12,10,0,8,8,1,.5,.6,4,1,0,.003,160,420],
+  ['hover',2000,1600,3,5,.35,.28,2,1,1,0,0,.4,1,1,0,.001,0,0],
+  ['lsr',4000,3500,2,3,.3,.22,1,1,1,0,0,.5,1,1,0,.005,0,0],
+  ['warp',3000,2500,5,8,.25,.18,4,1,1,0,0,.4,1,1,0,.001,0,0]
 ].map(a=>({t:a[0],m:[a[1],a[2]],mu:[a[3],a[4]],cd:[a[5],a[6]],df:a[7],g:[a[8],a[9]],sh:[a[10],a[11]],r:a[12],sp:a[13],wd:a[14],tr:a[15],crr:a[16],vc:a[17]?[a[17],a[18]]:null,bk:['bicycle','moped','bike'].includes(a[0])}));
 /* навыки за опыт капиталки: три ветки, каждый следующий открывается после первого уровня предыдущего */
 const SK=[
@@ -441,12 +477,12 @@ const SK=[
   {id:'b1',br:2,max:20,b:15,g:2.5},{id:'b2',br:2,max:5,b:60,g:5},{id:'b3',br:2,max:5,b:300,g:6},{id:'b4',br:2,max:5,b:1500,g:6}
 ];
 /* достижения: каждое +2% к доходу */
-const ACH=[['hp',100],['hp',1000],['hp',5000],['hp',20000],['hp',1e6],['eng',10],['eng',17],['eng',26],['eng',32],['eng',33],
+const ACH=[['hp',100],['hp',1000],['hp',5000],['hp',20000],['hp',1e6],['eng',10],['eng',17],['eng',26],['eng',32],['eng',33],['eng',38],
   ['clk',100],['clk',1000],['clk',10000],['mon',1e6],['mon',1e12],['mon',1e18],['mon',1e24],['mon',1e30],['mon',1e36],
   ['lim',100],['lim',10000],['nos',1],['nos',100],['dw',1],['dw',25],['dw',100],['z',10],['z',5],['z',3],['z',2],
-  ['q',15],['q',10],['q',8],['q',6],['q',5],['vm',100],['vm',200],['vm',300],['vm',400],['vm',1000],['gar',5],['gar',15],['gar',34],
+  ['q',15],['q',10],['q',8],['q',6],['q',5],['vm',100],['vm',200],['vm',300],['vm',400],['vm',1000],['gar',5],['gar',15],['gar',34],['gar',38],
   ['rb',1],['rb',5],['sk',1],['sk',25],
-  ['u','oh1'],['u','brk1'],['u','fix1'],['u','nosinf'],['u','rt'],['u','perf'],['u','hyb'],['u','end100'],['u','bulk100'],['u','dh1'],['u','foul']
+  ['fac',10],['fac',1000],['u','oh1'],['u','brk1'],['u','fix1'],['u','nosinf'],['u','rt'],['u','perf'],['u','hyb'],['u','end100'],['u','bulk100'],['u','dh1'],['u','foul']
 ].map(([c,v])=>({c,v,id:c==='u'?v:c+v}));
 const ALL=PARTS.concat(AUTO,CH);
 /* вид детали меняется с уровнем: 0 — сток, 1..4 — всё круче */
@@ -502,6 +538,14 @@ const ICON={
   diff:'<circle cx="16" cy="16" r="6"/><path d="M2 16h8M22 16h8"/><path d="M16 4v6M16 22v6"/>',
   drive:'<path d="M3 16h26"/><circle cx="7" cy="16" r="3"/><circle cx="25" cy="16" r="3"/><path d="M12 12l4 8M16 12l4 8"/>',
   buyer:'<path d="M4 6h4l3 14h14l3-10H10"/><circle cx="13" cy="25" r="2"/><circle cx="23" cy="25" r="2"/>',
+  airbox:'<rect x="4" y="9" width="20" height="14" rx="3"/><path d="M24 13h5v6h-5"/><path d="M8 13h12M8 17h12"/>',
+  knock:'<circle cx="16" cy="18" r="7"/><path d="M16 11V4M12 4h8"/><path d="M4 18h2M26 18h2"/>',
+  tc2:'<circle cx="10" cy="18" r="7"/><circle cx="22" cy="12" r="6"/><circle cx="10" cy="18" r="2"/><circle cx="22" cy="12" r="2"/>',
+  xhead:'<path d="M10 4v24M22 4v24"/><rect x="11" y="12" width="10" height="8"/><path d="M16 20v8"/>',
+  plasma:'<circle cx="16" cy="16" r="6"/><path d="M16 3v5M16 24v5M3 16h5M24 16h5M7 7l3 3M22 22l3 3M7 25l3-3M22 10l3-3"/>',
+  trap:'<ellipse cx="16" cy="16" rx="12" ry="6"/><ellipse cx="16" cy="16" rx="6" ry="12"/>',
+  qecu:'<rect x="6" y="6" width="20" height="20" rx="3"/><circle cx="12" cy="12" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="12" cy="20" r="2"/><circle cx="20" cy="20" r="2"/><path d="M12 12l8 8M20 12l-8 8"/>',
+  dark:'<path d="M10 4h12v4l3 4v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V12l3-4z"/><path d="M12 18a4 4 0 1 0 8 0 4 4 0 1 0-8 0"/>',
   tires:'<circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="5"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l3 3M21.5 21.5l3 3M7.5 24.5l3-3M21.5 10.5l3-3"/>',
   gbox:'<circle cx="8" cy="7" r="2.5"/><circle cx="16" cy="7" r="2.5"/><circle cx="24" cy="7" r="2.5"/><circle cx="8" cy="25" r="2.5"/><circle cx="16" cy="25" r="2.5"/><circle cx="24" cy="25" r="2.5"/><path d="M8 9.5v13M16 9.5v13M24 9.5v13M8 16h16"/>',
   diet:'<path d="M4 26h24M16 26V7M7 7h18M7 7l-4 9h8zM25 7l-4 9h8z"/>',
@@ -563,7 +607,7 @@ ru:{
   needRobot:'Сначала поставь педаль',effThermo:'Сбрасывает газ выше 112°C и не даёт перегреть',effThermo0:'Без него педаль рано или поздно перегреет мотор',
   effCap:'В этот мотор больше не влезет',
   cyl:n=>{const a=n%10,b=n%100;return n+' '+(a===1&&b!==11?'цилиндр':a>=2&&a<=4&&(b<12||b>14)?'цилиндра':'цилиндров')},
-  st:["Бензопила", "Мопед", "Газонокосилка", "Картинг", "Мотоцикл 125", "Двухцилиндровый тарахтун", "Спортбайк 250", "Трёхцилиндровое ведро", "Семейный хэтч", "Рабочая лошадка", "Дизель-трудяга", "Турбо-хэтч", "Супербайк", "Атмо на 9000 оборотов", "Злая турбочетвёрка", "Пятицилиндровый рык", "Дизель от пикапа", "Американский атмо V8", "Рядная шестёрка", "Японский суперкар", "Атмосферный V10", "Итальянский турбо-V8", "Двенадцать горшков", "Американский компрессор", "Шведский гиперкар", "Pro Stock на атмо", "Монстр W16", "Американский гиперкар", "Шестнадцать котлов", "Pro Mod с турбинами", "Метанол и компрессор", "Тракторный пуллинг", "Топ-фьюэл на нитрометане", "Сорок четыре котла без потолка"],
+  st:["Бензопила", "Мопед", "Газонокосилка", "Картинг", "Мотоцикл 125", "Двухцилиндровый тарахтун", "Спортбайк 250", "Трёхцилиндровое ведро", "Семейный хэтч", "Рабочая лошадка", "Дизель-трудяга", "Турбо-хэтч", "Супербайк", "Атмо на 9000 оборотов", "Злая турбочетвёрка", "Пятицилиндровый рык", "Дизель от пикапа", "Американский атмо V8", "Рядная шестёрка", "Японский суперкар", "Атмосферный V10", "Итальянский турбо-V8", "Двенадцать горшков", "Американский компрессор", "Шведский гиперкар", "Pro Stock на атмо", "Монстр W16", "Американский гиперкар", "Шестнадцать котлов", "Pro Mod с турбинами", "Метанол и компрессор", "Тракторный пуллинг", "Топ-фьюэл на нитрометане", "Сорок четыре котла", "Судовой среднеоборотный дизель", "Судовой двухтактный гигант", "Термоядерный V24", "Аннигиляционный X32", "Варп-ядро без потолка"],
   p:{
     coils:["Катушки зажигания", "Индивидуальные катушки: искра сильнее, смесь горит полнее", "Катушки на каждую свечу. Искра как сварка."],
     headers:["Выпускной паук", "Равнодлинные трубы коллектора: выхлоп уходит быстрее", "Паук из нержавейки. Синеет от первого же прогрева."],
@@ -645,7 +689,7 @@ en:{
   needRobot:'Install the pedal first',effThermo:'Eases off above 112°C and never overheats',effThermo0:'Without it the pedal will overheat the engine sooner or later',
   effCap:'Nothing more fits this engine',
   cyl:n=>n===1?'1 cylinder':`${n} cylinders`,
-  st:["Chainsaw", "Moped", "Lawnmower", "Go-kart", "125cc motorbike", "Rattling twin", "250cc sportbike", "Three-pot bucket", "Family hatch", "Workhorse", "Diesel workhorse", "Turbo hatch", "Superbike", "9,000 rpm screamer", "Angry turbo four", "Five-pot growl", "Pickup truck diesel", "American muscle V8", "Straight six", "Japanese supercar", "Screaming V10", "Italian twin-turbo V8", "Twelve pots", "American supercharger", "Swedish hypercar", "Pro Stock drag V8", "W16 monster", "American hypercar", "Sixteen cauldrons", "Twin-turbo Pro Mod", "Top Alcohol dragster", "Tractor pulling diesel", "Top Fuel on nitromethane", "Forty-four pots, no ceiling"],
+  st:["Chainsaw", "Moped", "Lawnmower", "Go-kart", "125cc motorbike", "Rattling twin", "250cc sportbike", "Three-pot bucket", "Family hatch", "Workhorse", "Diesel workhorse", "Turbo hatch", "Superbike", "9,000 rpm screamer", "Angry turbo four", "Five-pot growl", "Pickup truck diesel", "American muscle V8", "Straight six", "Japanese supercar", "Screaming V10", "Italian twin-turbo V8", "Twelve pots", "American supercharger", "Swedish hypercar", "Pro Stock drag V8", "W16 monster", "American hypercar", "Sixteen cauldrons", "Twin-turbo Pro Mod", "Top Alcohol dragster", "Tractor pulling diesel", "Top Fuel on nitromethane", "Forty-four pots", "Medium-speed marine diesel", "Two-stroke ship giant", "Fusion V24", "Antimatter X32", "Warp core, no ceiling"],
   p:{
     coils:["Ignition coils", "Coil-on-plug: a stronger spark burns the mix fully", "A coil on every plug. The spark looks like welding."],
     headers:["Tubular headers", "Equal-length runners clear the exhaust faster", "Stainless headers. They turn blue on the first heat cycle."],
@@ -727,7 +771,7 @@ pl:{
   needRobot:'Najpierw zamontuj pedał',effThermo:'Odpuszcza gaz powyżej 112°C i nie przegrzewa',effThermo0:'Bez tego pedał prędzej czy później przegrzeje silnik',
   effCap:'Więcej nie wejdzie w ten silnik',
   cyl:n=>{const a=n%10,b=n%100;return n+' '+(n===1?'cylinder':a>=2&&a<=4&&(b<12||b>14)?'cylindry':'cylindrów')},
-  st:["Piła łańcuchowa", "Motorower", "Kosiarka", "Gokart", "Motocykl 125", "Klekoczący dwucylinder", "Ścigacz 250", "Trzycylindrowe wiadro", "Rodzinny hatchback", "Koń roboczy", "Dieslowy wół roboczy", "Turbo hatchback", "Superbike", "Wolnossak na 9000 obrotów", "Wściekła turbo-czwórka", "Pięciocylindrowy pomruk", "Diesel z pikapa", "Amerykańskie V8", "Rzędowa szóstka", "Japoński supersamochód", "Wolnossące V10", "Włoskie turbo V8", "Dwanaście garów", "Amerykański kompresor", "Szwedzki hiperkar", "Pro Stock wolnossący", "Potwór W16", "Amerykański hiperkar", "Szesnaście kotłów", "Pro Mod z turbo", "Top Alcohol", "Tractor pulling", "Top Fuel na nitrometanie", "Czterdzieści cztery gary bez sufitu"],
+  st:["Piła łańcuchowa", "Motorower", "Kosiarka", "Gokart", "Motocykl 125", "Klekoczący dwucylinder", "Ścigacz 250", "Trzycylindrowe wiadro", "Rodzinny hatchback", "Koń roboczy", "Dieslowy wół roboczy", "Turbo hatchback", "Superbike", "Wolnossak na 9000 obrotów", "Wściekła turbo-czwórka", "Pięciocylindrowy pomruk", "Diesel z pikapa", "Amerykańskie V8", "Rzędowa szóstka", "Japoński supersamochód", "Wolnossące V10", "Włoskie turbo V8", "Dwanaście garów", "Amerykański kompresor", "Szwedzki hiperkar", "Pro Stock wolnossący", "Potwór W16", "Amerykański hiperkar", "Szesnaście kotłów", "Pro Mod z turbo", "Top Alcohol", "Tractor pulling", "Top Fuel na nitrometanie", "Czterdzieści cztery gary", "Średnioobrotowy diesel okrętowy", "Dwusuwowy gigant okrętowy", "Termojądrowy V24", "Anihilacyjny X32", "Rdzeń warp bez sufitu"],
   p:{
     coils:["Cewki zapłonowe", "Cewka na każdą świecę: mocniejsza iskra, pełniejsze spalanie", "Cewka na każdej świecy. Iskra jak spawarka."],
     headers:["Kolektor pająk", "Rury równej długości szybciej odprowadzają spaliny", "Pająk z nierdzewki. Sinieje od pierwszego grzania."],
@@ -768,7 +812,7 @@ pl:{
 {const X={
 ru:{
   parts:'Мастерская',tabEng:'Мотор',tabCar:'Тачка',tabGar:'Гараж',tabSk:'Навыки',tabAch:'Ачивки',
-  veh:['Велик с моторчиком','Мопед','Садовый трактор','Карт','Мотоцикл 125','Малолитражка','Спортбайк','Сити-кар','Хэтчбек','Хот-хэтч','Универсал','Турбо-хэтч','Супербайк','Купе','Ралли-седан','Полноприводный седан','Пикап','Маслкар','Спорт-седан','Спорткар','Суперкар V10','Суперкар V8','Гран-турист V12','Маслкар на компрессоре','Гиперкар','Pro Stock','Гиперкар W16','Гиперкар-рекордсмен','Гиперкар V16','Pro Mod','Драгстер Top Alcohol','Трактор для пуллинга','Драгстер Top Fuel','Рекордный болид'],
+  veh:['Велик с моторчиком','Мопед','Садовый трактор','Карт','Мотоцикл 125','Малолитражка','Спортбайк','Сити-кар','Хэтчбек','Хот-хэтч','Универсал','Турбо-хэтч','Супербайк','Купе','Ралли-седан','Полноприводный седан','Пикап','Маслкар','Спорт-седан','Спорткар','Суперкар V10','Суперкар V8','Гран-турист V12','Маслкар на компрессоре','Гиперкар','Pro Stock','Гиперкар W16','Гиперкар-рекордсмен','Гиперкар V16','Pro Mod','Драгстер Top Alcohol','Трактор для пуллинга','Драгстер Top Fuel','Рекордный болид','Карьерный самосвал','Локомотив','Антигравитационный болид','Ракетный болид','Варп-болид'],
   chassis:'Шасси',chassisHint:'Мощности не прибавляют, зато тачка быстрее разгоняется',
   vMass:'Масса',vPw:'кг на л.с.',v100:'0–100',v402:'402 м',vMax:'Максималка',vPred:'по расчёту',vRec:'твой рекорд',kmh:'км/ч',sec:'с',kg:'кг',recNone:'—',
   track:'Трасса',zeroB:'Замер 0–100',vmaxB:'Замер максималки',
@@ -778,7 +822,7 @@ ru:{
   slipRT:'Реакция',slip60:'18 м',slip201:'201 м',slip402:'402 м',slipTrap:'Скорость',slipOpp:'Соперник',again:'Ещё раз',exitRace:'В гараж',
   prize:p=>`Приз +$${p}`,newRec:p=>`Новый рекорд! +$${p}`,noRec:'Рекорд не побит',no100:v=>`До 100 не дотянул: максимум ${v} км/ч`,zeroRes:x=>`0–100 за ${x} с`,vmaxRes:v=>`Максималка ${v} км/ч`,
   raceGo:'СТАРТ',raceUp:'ВВЕРХ',raceWait:'ЖДИ',raceExit:'Выйти',raceN:'N2O',raceNon:'N2O ✓',
-  garH:(n,b)=>`В гараже ${n} из 34 машин · +${b}% к доходу. Машина попадает сюда, когда ты свапаешь мотор дальше`,garLock:'Ещё впереди',garCur:'Собирается сейчас',
+  garH:(n,b)=>`В гараже ${n} из ${ST.length} машин · +${b}% к доходу. Машина попадает сюда, когда ты свапаешь мотор дальше`,garLock:'Ещё впереди',garCur:'Собирается сейчас',
   skXp:(a,tt)=>`Свободно опыта: ${a} из ${tt}. Опыт даёт капиталка, а бонус к доходу от него не тратится`,skBr:['Мастерская','Гонки','Бизнес'],skNeed:'Сначала первый уровень навыка выше',skMaxed:'Максимум',
   sk:{w1:['Оптовик',l=>`Запчасти мотора дешевле на ${5*l}%`],w2:['Склад моторов',l=>`После капиталки стартуешь с мотора №${l+1}`],
       w3:['Свой механик',l=>['Помощники сбрасываются на капиталке','Педаль и тяжёлая нога остаются после капиталки','Плюс термоконтроль и механик','Плюс автонитро'][l]],
@@ -803,7 +847,7 @@ ru:{
 },
 en:{
   parts:'Workshop',tabEng:'Engine',tabCar:'Car',tabGar:'Garage',tabSk:'Skills',tabAch:'Awards',
-  veh:['Motorized bicycle','Moped','Ride-on mower','Go-kart','125cc motorbike','Microcar','Sportbike','City car','Hatchback','Hot hatch','Estate','Turbo hatch','Superbike','Coupe','Rally sedan','AWD sedan','Pickup truck','Muscle car','Sports sedan','Sports car','V10 supercar','V8 supercar','V12 grand tourer','Supercharged muscle car','Hypercar','Pro Stock','W16 hypercar','Record hypercar','V16 hypercar','Pro Mod','Top Alcohol dragster','Pulling tractor','Top Fuel dragster','Land speed streamliner'],
+  veh:['Motorized bicycle','Moped','Ride-on mower','Go-kart','125cc motorbike','Microcar','Sportbike','City car','Hatchback','Hot hatch','Estate','Turbo hatch','Superbike','Coupe','Rally sedan','AWD sedan','Pickup truck','Muscle car','Sports sedan','Sports car','V10 supercar','V8 supercar','V12 grand tourer','Supercharged muscle car','Hypercar','Pro Stock','W16 hypercar','Record hypercar','V16 hypercar','Pro Mod','Top Alcohol dragster','Pulling tractor','Top Fuel dragster','Land speed streamliner','Mining haul truck','Locomotive','Anti-gravity racer','Rocket streamliner','Warp racer'],
   chassis:'Chassis',chassisHint:'No extra horsepower, but the car gets off the line quicker',
   vMass:'Weight',vPw:'kg per hp',v100:'0–100',v402:'402 m',vMax:'Top speed',vPred:'calculated',vRec:'your record',kmh:'km/h',sec:'s',kg:'kg',recNone:'—',
   track:'Track',zeroB:'0–100 run',vmaxB:'Top speed run',
@@ -813,7 +857,7 @@ en:{
   slipRT:'Reaction',slip60:'60 ft',slip201:'201 m',slip402:'402 m',slipTrap:'Trap speed',slipOpp:'Opponent',again:'Again',exitRace:'Back to garage',
   prize:p=>`Prize +$${p}`,newRec:p=>`New record! +$${p}`,noRec:'Record not beaten',no100:v=>`Never reached 100: top ${v} km/h`,zeroRes:x=>`0–100 in ${x}s`,vmaxRes:v=>`Top speed ${v} km/h`,
   raceGo:'GO',raceUp:'SHIFT',raceWait:'WAIT',raceExit:'Exit',raceN:'N2O',raceNon:'N2O ✓',
-  garH:(n,b)=>`${n} of 34 cars in the garage · +${b}% income. A car lands here when you swap to the next engine`,garLock:'Still ahead',garCur:'Being built now',
+  garH:(n,b)=>`${n} of ${ST.length} cars in the garage · +${b}% income. A car lands here when you swap to the next engine`,garLock:'Still ahead',garCur:'Being built now',
   skXp:(a,tt)=>`XP available: ${a} of ${tt}. Rebuilds give XP, and spending it never lowers your XP income bonus`,skBr:['Workshop','Racing','Business'],skNeed:'Needs the first level of the skill above',skMaxed:'Maxed',
   sk:{w1:['Wholesale',l=>`Engine parts ${5*l}% cheaper`],w2:['Engine stockpile',l=>`After a rebuild you start on engine #${l+1}`],
       w3:['Your own mechanic',l=>['Helpers reset on rebuild','Pedal and heavy foot survive a rebuild','Plus Thermo Control and the mechanic','Plus auto-nitrous'][l]],
@@ -838,7 +882,7 @@ en:{
 },
 pl:{
   parts:'Warsztat',tabEng:'Silnik',tabCar:'Auto',tabGar:'Garaż',tabSk:'Umiejętności',tabAch:'Odznaki',
-  veh:['Rower z silnikiem','Motorower','Traktorek ogrodowy','Gokart','Motocykl 125','Mikrosamochód','Ścigacz','Miejskie auto','Hatchback','Hot hatch','Kombi','Turbo hatchback','Superbike','Coupé','Sedan rajdowy','Sedan 4x4','Pikap','Muscle car','Sportowy sedan','Auto sportowe','Supersamochód V10','Supersamochód V8','Gran turismo V12','Muscle car z kompresorem','Hiperkar','Pro Stock','Hiperkar W16','Rekordowy hiperkar','Hiperkar V16','Pro Mod','Dragster Top Alcohol','Traktor do pullingu','Dragster Top Fuel','Bolid do rekordu prędkości'],
+  veh:['Rower z silnikiem','Motorower','Traktorek ogrodowy','Gokart','Motocykl 125','Mikrosamochód','Ścigacz','Miejskie auto','Hatchback','Hot hatch','Kombi','Turbo hatchback','Superbike','Coupé','Sedan rajdowy','Sedan 4x4','Pikap','Muscle car','Sportowy sedan','Auto sportowe','Supersamochód V10','Supersamochód V8','Gran turismo V12','Muscle car z kompresorem','Hiperkar','Pro Stock','Hiperkar W16','Rekordowy hiperkar','Hiperkar V16','Pro Mod','Dragster Top Alcohol','Traktor do pullingu','Dragster Top Fuel','Bolid do rekordu prędkości','Wozidło górnicze','Lokomotywa','Antygrawitacyjny bolid','Bolid rakietowy','Bolid warp'],
   chassis:'Podwozie',chassisHint:'Nie dodaje koni, ale auto szybciej rusza',
   vMass:'Masa',vPw:'kg na KM',v100:'0–100',v402:'402 m',vMax:'V-max',vPred:'z obliczeń',vRec:'twój rekord',kmh:'km/h',sec:'s',kg:'kg',recNone:'—',
   track:'Tor',zeroB:'Pomiar 0–100',vmaxB:'Pomiar V-max',
@@ -848,7 +892,7 @@ pl:{
   slipRT:'Reakcja',slip60:'18 m',slip201:'201 m',slip402:'402 m',slipTrap:'Prędkość',slipOpp:'Rywal',again:'Jeszcze raz',exitRace:'Do garażu',
   prize:p=>`Nagroda +$${p}`,newRec:p=>`Nowy rekord! +$${p}`,noRec:'Rekord nie pobity',no100:v=>`Nie dobił do 100: maks. ${v} km/h`,zeroRes:x=>`0–100 w ${x} s`,vmaxRes:v=>`V-max ${v} km/h`,
   raceGo:'START',raceUp:'BIEG',raceWait:'CZEKAJ',raceExit:'Wyjdź',raceN:'N2O',raceNon:'N2O ✓',
-  garH:(n,b)=>`W garażu ${n} z 34 aut · +${b}% do dochodu. Auto trafia tu, gdy swapujesz silnik dalej`,garLock:'Jeszcze przed tobą',garCur:'Właśnie budowane',
+  garH:(n,b)=>`W garażu ${n} z ${ST.length} aut · +${b}% do dochodu. Auto trafia tu, gdy swapujesz silnik dalej`,garLock:'Jeszcze przed tobą',garCur:'Właśnie budowane',
   skXp:(a,tt)=>`Wolne doświadczenie: ${a} z ${tt}. Daje je kapitalny remont, a bonus do dochodu z doświadczenia nie maleje`,skBr:['Warsztat','Wyścigi','Biznes'],skNeed:'Najpierw pierwszy poziom umiejętności wyżej',skMaxed:'Maks.',
   sk:{w1:['Hurtownik',l=>`Części silnika tańsze o ${5*l}%`],w2:['Magazyn silników',l=>`Po remoncie startujesz od silnika nr ${l+1}`],
       w3:['Własny mechanik',l=>['Pomocnicy znikają przy remoncie','Pedał i ciężka noga zostają po remoncie','Plus termokontrola i mechanik','Plus auto-nitro'][l]],
@@ -955,6 +999,66 @@ ru:{effWr:p=>`Износ медленнее на ${p}%`,effWr0:'Мотор из�
 en:{effWr:p=>`Wears ${p}% slower`,effWr0:'Normal wear',effBuyer:x=>`Buys every ${x}s`,effBuyerOff:'Switched off with the Auto button',effBuyer0:'Will buy by himself',effDiff:p=>`Grip +${p}%`,effDrive:p=>`Driveline efficiency ${p}%`},
 pl:{effWr:p=>`Zużycie wolniejsze o ${p}%`,effWr0:'Normalne zużycie',effBuyer:x=>`Kupuje co ${x} s`,effBuyerOff:'Wyłączony przyciskiem Auto',effBuyer0:'Będzie kupował sam',effDiff:p=>`Przyczepność +${p}%`,effDrive:p=>`Sprawność napędu ${p}%`}};
 for(const k of ['ru','en','pl']){Object.assign(L[k].p,P2[k]);Object.assign(L[k],E2[k])}}
+/* тексты третьей пачки: запчасти для гигантов и фантастики */
+{const P3={
+ru:{airbox:["Карбоновый воздухозаборник","Закрытый карбоновый короб: холодный воздух прямо в дроссель","Карбоновый короб на месте. Мотор дышит холодным."],
+  knock:["Датчики детонации","Ловят стук и дают выкрутить угол опережения до предела","Датчики стоят. Мотор не стучит, значит можно ещё."],
+  tc2:["Двухступенчатый наддув","Большая турбина низкого давления кормит основную: давление как в пушке","Вторая ступень наддува подключена."],
+  xhead:["Крейцкопф","Ползун между поршнем и шатуном, как у судовых дизелей: поршень не трётся о стенки","Крейцкопфы стоят. Как на настоящем пароходе."],
+  plasma:["Плазменный поджиг","Вместо искры шар плазмы: смесь сгорает мгновенно","Плазма зажжена. Свечи больше не нужны."],
+  trap:["Магнитная ловушка","Кольца сверхпроводящих магнитов держат плазму в цилиндрах","Магниты под током. Плазма висит в воздухе."],
+  qecu:["Квантовый ЭБУ","Перебирает все прошивки разом и оставляет лучшую","Квантовый ЭБУ на месте. Карта зажигания из будущего."],
+  dark:["Топливо из тёмной материи","Одной канистры хватает на тысячу заездов","Тёмная материя залита. В канистру не заглядывай."]},
+en:{airbox:["Carbon airbox","A sealed carbon box: cold air straight into the throttle","Carbon airbox fitted. The engine breathes cold air."],
+  knock:["Knock sensors","They catch knock so you can push the timing to the edge","Knock sensors in. No knock means there's more to give."],
+  tc2:["Two-stage boost","A big low-pressure turbo feeds the main one: boost like a cannon","Second boost stage hooked up."],
+  xhead:["Crosshead","A slider between piston and rod like on ship diesels: the piston never rubs the wall","Crossheads fitted. Just like a real steamship."],
+  plasma:["Plasma ignition","A ball of plasma instead of a spark: the charge burns instantly","Plasma lit. Who needs spark plugs."],
+  trap:["Magnetic trap","Superconducting rings hold the plasma inside the cylinders","Magnets energised. The plasma floats in mid-air."],
+  qecu:["Quantum ECU","Tries every map at once and keeps the best one","Quantum ECU fitted. A timing map from the future."],
+  dark:["Dark matter fuel","One can lasts a thousand runs","Dark matter filled. Don't look into the can."]},
+pl:{airbox:["Karbonowa puszka dolotowa","Zamknięta karbonowa skrzynka: zimne powietrze prosto do przepustnicy","Puszka zamontowana. Silnik oddycha zimnym powietrzem."],
+  knock:["Czujniki spalania stukowego","Łapią stuki, więc można podkręcić zapłon do granicy","Czujniki są. Nie stuka, czyli da się więcej."],
+  tc2:["Dwustopniowe doładowanie","Duża turbina niskiego ciśnienia zasila główną: ciśnienie jak z armaty","Drugi stopień doładowania podpięty."],
+  xhead:["Wodzik","Ślizg między tłokiem a korbowodem jak w dieslach okrętowych: tłok nie trze o ściany","Wodziki zamontowane. Jak na prawdziwym parowcu."],
+  plasma:["Zapłon plazmowy","Kula plazmy zamiast iskry: mieszanka spala się natychmiast","Plazma zapalona. Świece już niepotrzebne."],
+  trap:["Pułapka magnetyczna","Pierścienie nadprzewodzących magnesów trzymają plazmę w cylindrach","Magnesy pod prądem. Plazma wisi w powietrzu."],
+  qecu:["Kwantowy sterownik","Sprawdza wszystkie mapy naraz i zostawia najlepszą","Kwantowy sterownik zamontowany. Mapa zapłonu z przyszłości."],
+  dark:["Paliwo z ciemnej materii","Jeden kanister wystarcza na tysiąc przejazdów","Ciemna materia zalana. Nie zaglądaj do kanistra."]}};
+for(const k of ['ru','en','pl'])Object.assign(L[k].p,P3[k])}
+/* тексты завода */
+{const FX={
+ru:{tabFac:'Завод',facH:(bp,u,b,n)=>`Чертежей: ${bp} · собрано моторов: ${u} · завод даёт +${Math.round(facShare()*100)}% к доходу, опыт сборки +${b}% навсегда. Чертежи дают новые моторы (+1 за каждый, до которого дошёл впервые) и капиталка (сейчас +${n})`,
+  facRob:'Роботы на линиях',facRobD:l=>`Каждая линия собирает ${[,'1 мотор','2 мотора','3 мотора','4 мотора','5 моторов','6 моторов'][1+l]} за цикл`,facLock:c=>`Открыть линию · ${c} черт.`,facSpd:'Скорость',facQ:'Качество',
+  facRate:(x,v)=>`Партия раз в ${x} с · $${v} за партию`,bpUnit:'черт.',facMax:'Максимум',facT:n=>`Завод: открыта линия «${n}»`,facCnt:n=>`Собрано: ${n}`,facEmpty:'Открой первую линию за чертежи',facPrest:n=>`+${n} чертежей для завода`,
+  fl:{radial:['Авиазвезда R28','28 цилиндров в четыре ряда, 71,5 литра, 3 500 л.с. Ставили на поздние поршневые бомбардировщики'],
+      tank:['Танковый V12','47,6 литра, два турбокомпрессора, 1 500 л.с. Сердце современного основного танка'],
+      deltic:['Дельтик 18','Треугольник из трёх коленвалов, 18 цилиндров и 36 поршней навстречу друг другу, 3 100 л.с.'],
+      loco:['Тепловозный V16','16 цилиндров по 11,6 литра, 4 300 л.с. Тащит товарняк через континент'],
+      mine:['Карьерный V20','20 цилиндров, 95 литров, 4 000 л.с. Возит по 400 тонн руды за рейс'],
+      gas:['Газопоршневой V20','Двадцать цилиндров на газе, 13 000 л.с. Крутит генератор электростанции']},
+  achN:Object.assign({},L.ru.achN,{fac:v=>`${fmt(v)} моторов с завода`}),achD:Object.assign({},L.ru.achD,{fac:v=>`Собери на заводе ${fmt(v)} моторов`})},
+en:{tabFac:'Factory',facH:(bp,u,b,n)=>`Blueprints: ${bp} · engines built: ${u} · the factory adds +${Math.round(facShare()*100)}% income, build experience +${b}% forever. New engines give blueprints (+1 for each one you reach for the first time), and so do rebuilds (now +${n})`,
+  facRob:'Line robots',facRobD:l=>`Every line builds ${1+l} engine${l?'s':''} per cycle`,facLock:c=>`Open the line · ${c} bp`,facSpd:'Speed',facQ:'Quality',
+  facRate:(x,v)=>`A batch every ${x}s · $${v} per batch`,bpUnit:'bp',facMax:'Maxed',facT:n=>`Factory: the ${n} line is open`,facCnt:n=>`Built: ${n}`,facEmpty:'Open the first line with blueprints',facPrest:n=>`+${n} blueprints for the factory`,
+  fl:{radial:['R28 aircraft radial','28 cylinders in four rows, 71.5 litres, 3,500 hp. Powered late piston-era bombers'],
+      tank:['Tank V12','47.6 litres, twin turbos, 1,500 hp. The heart of a modern main battle tank'],
+      deltic:['Deltic 18','A triangle of three crankshafts, 18 cylinders and 36 opposed pistons, 3,100 hp'],
+      loco:['Locomotive V16','16 cylinders of 11.6 litres each, 4,300 hp. Hauls freight across a continent'],
+      mine:['Mining V20','20 cylinders, 95 litres, 4,000 hp. Hauls 400 tonnes of ore per trip'],
+      gas:['Gas V20','Twenty cylinders on natural gas, 13,000 hp. Spins a power plant generator']},
+  achN:Object.assign({},L.en.achN,{fac:v=>`${fmt(v)} factory engines`}),achD:Object.assign({},L.en.achD,{fac:v=>`Build ${fmt(v)} engines at the factory`})},
+pl:{tabFac:'Fabryka',facH:(bp,u,b,n)=>`Rysunki: ${bp} · zbudowane silniki: ${u} · fabryka daje +${Math.round(facShare()*100)}% dochodu, doświadczenie +${b}% na zawsze. Rysunki dają nowe silniki (+1 za każdy, do którego dojdziesz pierwszy raz) i remont (teraz +${n})`,
+  facRob:'Roboty na liniach',facRobD:l=>`Każda linia składa ${[,'1 silnik','2 silniki','3 silniki','4 silniki','5 silników','6 silników'][1+l]} na cykl`,facLock:c=>`Otwórz linię · ${c} rys.`,facSpd:'Szybkość',facQ:'Jakość',
+  facRate:(x,v)=>`Partia co ${x} s · $${v} za partię`,bpUnit:'rys.',facMax:'Maks.',facT:n=>`Fabryka: otwarta linia „${n}”`,facCnt:n=>`Zbudowano: ${n}`,facEmpty:'Otwórz pierwszą linię za rysunki',facPrest:n=>`+${n} rysunków dla fabryki`,
+  fl:{radial:['Lotnicza gwiazda R28','28 cylindrów w czterech rzędach, 71,5 litra, 3 500 KM. Napędzała późne bombowce tłokowe'],
+      tank:['Czołgowe V12','47,6 litra, dwie turbosprężarki, 1 500 KM. Serce nowoczesnego czołgu podstawowego'],
+      deltic:['Deltic 18','Trójkąt z trzech wałów, 18 cylindrów i 36 przeciwbieżnych tłoków, 3 100 KM'],
+      loco:['Lokomotywowe V16','16 cylindrów po 11,6 litra, 4 300 KM. Ciągnie skład towarowy przez kontynent'],
+      mine:['Górnicze V20','20 cylindrów, 95 litrów, 4 000 KM. Wozi 400 ton rudy na kurs'],
+      gas:['Gazowe V20','Dwadzieścia cylindrów na gaz, 13 000 KM. Kręci generator elektrowni']},
+  achN:Object.assign({},L.pl.achN,{fac:v=>`${fmt(v)} silników z fabryki`}),achD:Object.assign({},L.pl.achD,{fac:v=>`Zbuduj w fabryce ${fmt(v)} silników`})}};
+for(const k of ['ru','en','pl'])Object.assign(L[k],FX[k])}
 let LG='en';
 const t=(k,...a)=>{const v=L[LG][k]??L.en[k];return typeof v==='function'?v(...a):v};
 const pn=(id,i)=>L[LG].p[id][i];
@@ -966,7 +1070,7 @@ function pickLang(){
 
 const SAVE='krutival-v6';
 const fresh=()=>({money:0,run:0,life:0,rep:0,stage:0,lv:Object.fromEntries(ALL.map(p=>[p.id,0])),clicks:0,best:0,t:Date.now(),snd:false,buy:1,autoOn:true,lang:null,
-  gar:[],ach:{},rec:{},cnt:{},sk:{},sp:0,wear:0,brk:0,rcd:[0,0,0],bz:0,bq:0,bv:0,tab:'eng',top:0});
+  gar:[],ach:{},rec:{},cnt:{},sk:{},sp:0,wear:0,brk:0,rcd:[0,0,0],bz:0,bq:0,bv:0,tab:'eng',top:0,fac:null});
 let S=fresh();
 const R={rpm:850,prev:850,temp:88,stall:0,nitro:0,cd:0,A:0,spin:0,fan:0,flash:0,flame:0,lim:false,limT:0,led:0,t:0,acc:0,ui:0,sv:0,last:0,tmax:7000,prA:0,rsA:0,sig:'',thr:0,pacc:0,pt:0,swapT:0,hold:false,push:0,ohT:-1e9,egt:0};
 const P=[],FL=[];
@@ -990,7 +1094,7 @@ const wSum=()=>hpOpen().reduce((a,p)=>a+p.w,0)||1;
 const prog=p=>{const lo=lstart(p),hi=ncap(p);return hi>lo?Math.min(1,Math.max(0,(lv(p.id)-lo)/(hi-lo))):0};
 const Q=()=>hpOpen().reduce((a,p)=>a+p.w*prog(p),0)/wSum();
 /* сверх полной сборки каждый уровень умножает мощность на (1+RHO·w) */
-const RHO=.0013;
+const RHO=.001;
 const xtra=p=>endless()?Math.max(0,lv(p.id)-ncap(p)):0;
 const hpM=()=>endless()?Math.exp(hpOpen().reduce((a,p)=>a+xtra(p)*Math.log(1+RHO*p.w),0)):1;
 const hpLin=()=>{const s=st();return s.st+(s.mx-s.st)*Q()};
@@ -1004,7 +1108,7 @@ const repM=()=>1+.05*S.rep;
 const nosInf=()=>lv('anos')>=5&&lv('nitro')>0;
 const nosOn=()=>R.nitro>0||(nosInf()&&R.stall<=0);
 const nCd=()=>[45,45,35,25,15][Math.min(4,lv('anos'))];
-const base=()=>hp()*st().K*repM()*(1+.04*lv('shine'))*garM()*achM()*(1+.1*skl('b1'))*wearM();
+const base=()=>hp()*st().K*repM()*(1+.04*lv('shine'))*garM()*achM()*(1+.1*skl('b1'))*wearM()*facM();
 const income=()=>base()*(nosOn()?3:1)*(S.brk?.2:1);
 const clickVal=()=>base()*(1+.06*lv('plugs'));
 const coolK=()=>.12+.05*lv('rad')+.02*lv('ic')+.04*lv('oilc')+.03*lv('ceramic')+.05*lv('ice');
@@ -1095,7 +1199,7 @@ function toggleAuto(){if(!lv('auto'))return;S.autoOn=!S.autoOn;R.hold=false;R.th
 const needOf=p=>((p.k==='legs'||p.k==='thermo')&&!lv('auto'))||(p.k==='anos'&&!lv('nitro'));
 const NOS_U=PARTS.find(p=>p.id==='nitro').u;
 const autoList=()=>AUTO.filter(a=>a.id!=='anos'||S.stage>=NOS_U||lv('anos')>0);
-const POS={coils:[450,96],port:[450,140],valves:[450,150],oilc:[110,221],meth:[272,450],shine:[450,78],fuel:[316,452],als:[846,440],itb:[450,16],dry:[107,296],blower:[450,13],mech:[50,96],plugs:[450,150],intake:[250,40],rad:[50,300],exhaust:[846,440],inj:[450,140],nitro:[710,488],anos:[650,470],tbody:[400,36],pulley:[220,338],studs:[450,121],crank:[450,338],damper:[220,338],bov:[700,92],ceramic:[640,150],wgate:[760,140],wire:[450,112],ice:[230,488],sleeves:[450,230],mag:[700,90],diff:[450,220],drive:[450,220],buyer:[60,120],cams:[450,98],forged:[450,230],ecu:[143,448],stroker:[450,338],rods:[450,300],thermo:[50,300],legs:[450,20]};
+const POS={coils:[450,96],port:[450,140],valves:[450,150],oilc:[110,221],meth:[272,450],shine:[450,78],fuel:[316,452],als:[846,440],itb:[450,16],dry:[107,296],blower:[450,13],mech:[50,96],plugs:[450,150],intake:[250,40],rad:[50,300],exhaust:[846,440],inj:[450,140],nitro:[710,488],anos:[650,470],tbody:[400,36],airbox:[300,34],knock:[440,250],tc2:[860,96],xhead:[450,300],plasma:[450,150],trap:[450,140],qecu:[143,449],dark:[317,453],pulley:[220,338],studs:[450,121],crank:[450,338],damper:[220,338],bov:[700,92],ceramic:[640,150],wgate:[760,140],wire:[450,112],ice:[230,488],sleeves:[450,230],mag:[700,90],diff:[450,220],drive:[450,220],buyer:[60,120],cams:[450,98],forged:[450,230],ecu:[143,448],stroker:[450,338],rods:[450,300],thermo:[50,300],legs:[450,20]};
 function buy(id){
   const p=ALL.find(q=>q.id===id);if(!p||!room(p))return;
   if(needOf(p))return;
@@ -1153,7 +1257,7 @@ function autoBuy(){const lv0={...S.lv},r=bulkRun(1,true);if(!r.n)return;const id
 function swap(){
   const cur=st(),nx=ST[S.stage+1];if(!nx||!allMax()||S.money<cur.sw)return;
   const before=dynoState();
-  S.money-=cur.sw;S.gar[S.stage]=1;S.stage++;S.top=Math.max(S.top||0,S.stage);R.flash=1;R.rpm=1600;R.swapT=calm?0:1;S.brk=0;
+  S.money-=cur.sw;S.gar[S.stage]=1;S.stage++;if(S.stage>(S.top||0)){facInit().bp++;floatTxt(450,110,'+1 '+t('bpUnit'),'#8fd0ff',18)}S.top=Math.max(S.top||0,S.stage);R.flash=1;R.rpm=1600;R.swapT=calm?0:1;S.brk=0;
   dynoAfter(before);
   const news=PARTS.filter(p=>p.u===S.stage).map(p=>pn(p.id,0)).join(', ');
   burst(450,220,60);
@@ -1163,12 +1267,13 @@ function swap(){
 function prestige(){
   const g=repGain();if(g<1)return;
   const w3=skl('w3'),kl={};if(w3>=1){kl.auto=lv('auto');kl.legs=Math.min(30,lv('legs'))}if(w3>=2){kl.thermo=lv('thermo');kl.mech=lv('mech')}if(w3>=3)kl.anos=lv('anos');
-  const keep={rep:S.rep+g,life:S.life,snd:S.snd,buy:S.buy,clicks:S.clicks,best:S.best,lang:S.lang,autoOn:true,gar:S.gar,ach:S.ach,rec:S.rec,cnt:S.cnt,sk:S.sk,sp:S.sp,bz:S.bz,bq:S.bq,bv:S.bv,tab:S.tab,top:S.top};
+  const bpg=bpRebuild();facInit().bp+=bpg;
+  const keep={rep:S.rep+g,life:S.life,snd:S.snd,buy:S.buy,clicks:S.clicks,best:S.best,lang:S.lang,autoOn:true,gar:S.gar,ach:S.ach,rec:S.rec,cnt:S.cnt,sk:S.sk,sp:S.sp,bz:S.bz,bq:S.bq,bv:S.bv,tab:S.tab,top:S.top,fac:S.fac};
   S=Object.assign(fresh(),keep);S.cnt.rb=(S.cnt.rb||0)+1;
   const k0=Math.min(skl('w2'),LAST-1);if(k0>0){S.stage=k0;for(const p of PARTS.concat(CH))S.lv[p.id]=k0<=p.u?0:Math.min(p.per*(k0-p.u),p.mx||1e9)}
   Object.assign(S.lv,kl);if(RC.on)raceClose();
   Object.assign(R,{flash:1,temp:88,rpm:850,stall:0,nitro:0,cd:0,hold:false,aacc:0});
-  rbReset();toast(t('prestT',g,fx(repM())));
+  rbReset();toast(t('prestT',g,fx(repM())));if(bpg)toast(t('facPrest',bpg));
   DY.prev=null;R.dDelta=0;buildTach();build();save();
 }
 function resetAll(){
@@ -1189,7 +1294,8 @@ function load(d){
   const f=fresh();
   if(s&&typeof s==='object'){Object.assign(f,s);f.lv=Object.assign(fresh().lv,s.lv||{});if(!ST[f.stage])f.stage=0;
     if(!Array.isArray(s.gar))f.gar=ST.map((_,i)=>i<f.stage?1:0);
-    for(const k of ['ach','rec','cnt','sk'])f[k]=Object.assign({},s[k]||{});f.top=Math.max(f.top||0,f.stage)}
+    for(const k of ['ach','rec','cnt','sk'])f[k]=Object.assign({},s[k]||{});f.top=Math.max(f.top||0,f.stage);
+    if(!s.fac)f.fac={bp:f.top+1,lines:{},rob:0,units:0}}
   return f;
 }
 
@@ -1273,7 +1379,8 @@ function resize(){
 }
 const fig_ro=new ResizeObserver(resize);fig_ro.observe(fig);
 
-const ORD={1:[1],2:[1,2],3:[1,2,3],4:[1,3,4,2],5:[1,2,4,5,3],6:[1,5,3,6,2,4],8:[1,6,2,5,8,3,7,4],11:[1,6,11,5,10,4,9,3,8,2,7]};
+const FXC={fus:['#ffe6ff','#ff5ad8','#7a2cff'],anti:['#ffffff','#d9d9ff','#5a1aa8'],warp:['#e6fbff','#5cd8ff','#1f4fff']};
+const ORD={1:[1],2:[1,2],3:[1,2,3],4:[1,3,4,2],5:[1,2,4,5,3],6:[1,5,3,6,2,4],8:[1,6,2,5,8,3,7,4],10:[1,6,5,10,2,7,3,8,4,9],11:[1,6,11,5,10,4,9,3,8,2,7],12:[1,7,5,11,3,9,6,12,2,8,4,10],14:[1,11,7,3,9,13,5,2,12,8,4,10,14,6],16:[1,9,5,13,3,11,7,15,2,10,6,14,4,12,8,16]};
 let GC=null,GCs=-1;
 function geo(){
   if(GCs!==S.stage){
@@ -1321,6 +1428,8 @@ function draw(){
     c.fillStyle='#2b3036';rr(ex0,ey,62,30,5);c.fill();
     c.fillStyle='#3a4047';for(let k=0;k<5;k++)c.fillRect(ex0+5+k*10,ey+6,6,18);
     for(let k=0;k<Math.min(4,tier('ecu')+1);k++)circ(ex0+56-k*8,ey+8,2.6,R.led>.2?['#7dff9a','#ffcf33','#5cb6ff','#ff6a5c'][k]:'#1e3a2a');
+    if(lv('qecu')){const qt=tier('qecu');c.fillStyle='#0b0f1e';rr(ex0,ey-4,62,34,5);c.fill();c.strokeStyle=['','#5cb6ff','#8a5cff','#ff5ad8','#ffcf33'][qt];c.lineWidth=1.5;rr(ex0+2,ey-2,58,30,4);c.stroke();
+      for(let i=0;i<8;i++){const on=Math.sin(R.t*7+i*1.7)>0;circ(ex0+9+(i%4)*14,ey+6+Math.floor(i/4)*12,3,on?'#5cd8ff':'#ff5ad8')}}
     if(tier('ecu')>=2){
       c.strokeStyle='#0f1012';c.lineWidth=3;c.beginPath();c.moveTo(ex0+62,ey+20);c.quadraticCurveTo(ex0+70,ey+34,ex0+80,ey+30);c.stroke();
       const lx=ex0+76,ly=ey-10;
@@ -1352,13 +1461,14 @@ function draw(){
     c.fillStyle='#c9ced3';c.fillRect(mx2+6,my2-5,8,6);
     c.fillStyle='rgba(255,255,255,.35)';rr(mx2+4,my2+6,4,30,2);c.fill();
   }
-  if(lv('fuel')){
-    const ft=tier('fuel'),fx2=300,fy2=436,fc=['','#c4241b','#2f62c9','#7b4bd6','#e0b84a'][ft];
+  if(lv('fuel')||lv('dark')){
+    const ft=Math.max(1,tier('fuel')),fx2=300,fy2=436,fc=['','#c4241b','#2f62c9','#7b4bd6','#e0b84a'][ft];
     c.fillStyle='#1b1d20';c.fillRect(fx2+5,fy2-7,13,7);c.fillStyle='#d5d9de';c.fillRect(fx2+24,fy2-6,7,6);
     c.fillStyle=lg(fx2,0,fx2+34,0,[shade(fc,.25),fc,shade(fc,-.3)]);rr(fx2,fy2,34,34,4);c.fill();
     c.strokeStyle='rgba(0,0,0,.3)';c.lineWidth=2;c.beginPath();c.moveTo(fx2+5,fy2+5);c.lineTo(fx2+29,fy2+29);c.moveTo(fx2+29,fy2+5);c.lineTo(fx2+5,fy2+29);c.stroke();
     c.fillStyle='#fff';c.font='13px "Russo One",sans-serif';c.textAlign='center';c.textBaseline='middle';c.strokeStyle='rgba(0,0,0,.6)';c.lineWidth=3;
     const lb=['','98','102','E85','NM'][ft];c.strokeText(lb,fx2+17,fy2+18);c.fillText(lb,fx2+17,fy2+18);
+    if(lv('dark')){c.fillStyle='#120a1f';rr(fx2,fy2,34,34,4);c.fill();c.strokeStyle='rgba(170,120,255,.8)';c.lineWidth=2;for(let i=0;i<2+tier('dark');i++){c.beginPath();c.arc(fx2+17,fy2+17,4+i*3,R.t*2+i,R.t*2+i+2.4);c.stroke()}}
   }
   if(lv('nitro')){
     const n=nosCount(),bw=n===1?140:92,ny=476;
@@ -1496,6 +1606,8 @@ function draw(){
   {const wr=S.wear||0;if(wr>.2){c.fillStyle=`rgba(48,32,14,${((wr-.2)*.5).toFixed(3)})`;rr(x0-18,160,BW+36,222,10);c.fill();
      c.fillStyle=`rgba(25,16,6,${((wr-.2)*.7).toFixed(3)})`;for(let i=0;i<Math.floor(wr*9);i++){const sx2=x0-10+((i*97)%(BW+20)),sl=40+((i*53)%90);rr(sx2,236+((i*31)%60),3+(i%3),sl,2);c.fill()}}
    if(S.brk){c.strokeStyle='#ff3b2e';c.lineWidth=3;c.beginPath();const bx2=x0+BW*.3;c.moveTo(bx2,190);c.lineTo(bx2+14,214);c.lineTo(bx2+4,236);c.lineTo(bx2+22,262);c.lineTo(bx2+12,290);c.stroke()}}
+  if(lv('knock')){const kt2=tier('knock');for(let i=0;i<Math.min(3,1+kt2);i++){const ky=206+i*46;c.strokeStyle='#1b1d20';c.lineWidth=2;c.beginPath();c.moveTo(x0-22,ky+5);c.quadraticCurveTo(x0-40,ky-30,x0-14,134);c.stroke();
+    c.fillStyle=['','#9aa1a8','#c4241b','#2f62c9','#d4a63c'][kt2];rr(x0-28,ky,12,11,2);c.fill();circ(x0-22,ky+5.5,2,!dead&&Math.random()<rrpm*.15?'#ff3b2e':'#2b3036')}}
   const ph=lv('dry')?26:40;
   c.fillStyle=lv('dry')?TC('dry',['#2d3237','#3a4047','#9aa1a8','#c4241b','#d4a63c']):'#2d3237';rr(x0-10,380,BW+20,ph,[0,0,16,16]);c.fill();
   c.fillStyle='#0c0e10';rr(x0,384,BW,ph-10,[0,0,12,12]);c.fill();
@@ -1513,6 +1625,8 @@ function draw(){
   c.strokeStyle=['#8b939b','#8fabcf','#bcd0ea','#2c2f35','#e0b84a'][rt];c.lineWidth=rw;
   for(const k of cyl){c.beginPath();c.moveTo(k.x,k.pinY);c.lineTo(k.cpx,k.cpy);c.stroke()}
   if(rt){c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=Math.max(1.2,rw*.25);for(const k of cyl){c.beginPath();c.moveTo(k.x+(k.cpx-k.x)*.12,k.pinY+(k.cpy-k.pinY)*.12);c.lineTo(k.x+(k.cpx-k.x)*.85,k.pinY+(k.cpy-k.pinY)*.85);c.stroke()}}
+  if(lv('xhead')){const xt=tier('xhead'),xc=['','#9aa1a8','#c9ced3','#8fabcf','#d4a63c'][xt];for(const k of cyl){c.fillStyle='#596067';c.fillRect(k.x-bore*.36,286,3,44);c.fillRect(k.x+bore*.36-3,286,3,44);
+    const yy=Math.min(322,k.pinY+40);c.fillStyle=xc;rr(k.x-bore*.33,yy,bore*.66,11,2);c.fill()}}
   const ft=tier('forged');
   for(const k of cyl){
     const px=k.x-bore/2+2,pw=bore-4;
@@ -1544,7 +1658,7 @@ function draw(){
         c.strokeStyle=['','#9aa1a8','#e3e7ea','#ffffff','#ffe9a6'][pt2];c.lineWidth=1.2;c.beginPath();c.moveTo(x+sg*b*.25-sg*b*.07,156);c.quadraticCurveTo(x+sg*b*.32-sg*b*.07,133,x+sg*b*.52,118);c.stroke()}}
     if(k.psi<110&&!dead){
       c.globalAlpha=Math.pow(1-k.psi/110,1.3);
-      c.fillStyle=lg(0,156,0,k.top,nos?['#f0ecff','#8a7dff','#3b5cff']:['#fff6c0','#ffb02e','#ff5a14']);
+      c.fillStyle=lg(0,156,0,k.top,s.fx?FXC[s.fx]:nos?['#f0ecff','#8a7dff','#3b5cff']:['#fff6c0','#ffb02e','#ff5a14']);
       c.beginPath();c.moveTo(x-b/2+1,k.top);c.lineTo(x-b/2+1,170);c.lineTo(x-b*.36,156);c.lineTo(x+b*.36,156);c.lineTo(x+b/2-1,170);c.lineTo(x+b/2-1,k.top);c.closePath();c.fill();
       c.globalAlpha=1;
     }
@@ -1566,6 +1680,7 @@ function draw(){
       c.strokeStyle=injc;c.lineWidth=4;c.beginPath();c.moveTo(x-b*.5,124);c.lineTo(x-b*.36,151);c.stroke();circ(x-b*.36,152,2,'#5cb6ff');
       if(k.psi>370&&k.psi<470&&!dead){const sl=1+it*.25;c.fillStyle='rgba(160,215,255,.55)';c.beginPath();c.moveTo(x-b*.36,153);c.lineTo(x-b*.36+b*.24*sl,153+17*sl);c.lineTo(x-b*.36+b*.06*sl,153+20*sl);c.closePath();c.fill()}
     }
+    if(lv('plasma')&&!dead&&(k.psi>=690||k.psi<30)){const pr2=bore*(.25+.04*tier('plasma')),pg=c.createRadialGradient(x,152,0,x,152,pr2);pg.addColorStop(0,'rgba(255,230,255,.95)');pg.addColorStop(.5,'rgba(220,90,255,.6)');pg.addColorStop(1,'rgba(120,40,255,0)');c.fillStyle=pg;c.beginPath();c.arc(x,152,pr2,0,7);c.fill()}
     if(s.d&&!dead&&k.psi<40){c.fillStyle=`rgba(255,120,40,${(.6*(1-k.psi/40)).toFixed(2)})`;c.beginPath();c.arc(x,160,4,0,7);c.fill()}
     if(!s.d&&!dead&&(k.psi>=706||k.psi<8)){
       R.led=1;const r=4+Math.min(lv('plugs'),40)*.12,sp=c.createRadialGradient(x,157,0,x,157,r*3);
@@ -1582,6 +1697,9 @@ function draw(){
   if(lv('mag')){const mt2=tier('mag'),mx4=x1+16,my4=78;c.strokeStyle='#ffcf33';c.lineWidth=2.2;for(const k of cyl){c.beginPath();c.moveTo(mx4+7,my4-8);c.quadraticCurveTo((mx4+k.x)/2,my4-30,k.x,96);c.stroke()}
     c.fillStyle='#5d646b';c.fillRect(mx4+1,my4+20,12,14);c.fillStyle=['','#c4241b','#2f62c9','#1b1d20','#d4a63c'][mt2];rr(mx4-4,my4-8,22,30,5);c.fill();c.fillStyle='#e9eef2';c.fillRect(mx4-2,my4-4,18,3);
     c.fillStyle='#1b1d20';c.font='8px "Russo One",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('MAG',mx4+7,my4+10)}
+
+  if(lv('trap')){const tt3=tier('trap'),tc3=['','#b56a2a','#d4a63c','#5cb6ff','#ff5ad8'][tt3];for(const k of cyl){c.strokeStyle=tc3;c.lineWidth=3+tt3*.5;c.beginPath();c.ellipse(k.x,142,bore*.6,5,0,0,7);c.stroke();
+    if(!dead){c.save();c.globalAlpha=.25+.2*Math.sin(R.t*12+k.x);c.strokeStyle='#fff';c.lineWidth=1;c.beginPath();c.ellipse(k.x,142,bore*.6,5,0,0,7);c.stroke();c.restore()}}}
 
   // клапанные крышки, впуск
   const col=COVER[S.stage];
@@ -1614,6 +1732,8 @@ function draw(){
      if(lv('thermo')){c.fillStyle='#e9eef2';rr(bx+22,2,4,12,2);c.fill();const tp=Math.max(.15,Math.min(1,(R.temp-60)/65));c.fillStyle=R.temp<100?'#6bd68a':R.temp<115?'#ffcf33':'#e2261c';c.fillRect(bx+23,13-10*tp,2,10*tp);circ(bx+24,14,2.4,c.fillStyle)}}
    if(!turbo){if(lv('intake'))cone(x0-32,36,-1,46+Math.min(lv('intake'),10)*2,lv('intake'));
      else{pipe([[x0-32,36],[x0-50,36]],14,'#25282c','#4a5057');c.fillStyle='#24272b';rr(x0-112,12,64,48,7);c.fill();c.strokeStyle='rgba(255,255,255,.08)';c.lineWidth=2;c.beginPath();for(let yy=20;yy<56;yy+=7){c.moveTo(x0-104,yy);c.lineTo(x0-56,yy)}c.stroke()}}}
+  if(lv('airbox')){const ab=tier('airbox');c.fillStyle=CARBON;rr(x0-104,10,60,48,8);c.fill();c.strokeStyle=['','#5d646b','#c4241b','#2f62c9','#d4a63c'][ab];c.lineWidth=2;rr(x0-104,10,60,48,8);c.stroke();
+    c.fillStyle='rgba(255,255,255,.12)';rr(x0-100,13,52,6,3);c.fill();if(!turbo)pipe([[x0-44,36],[x0-32,36]],16,'#1b1c1f','#3a3d42')}
   c.fillStyle=lg(0,64,0,92,[shade(col,.28),col,shade(col,-.3)]);rr(x0-12,64,BW+24,28,8);c.fill();
   {const sh2=tier('shine');
    if(sh2===1){c.fillStyle=lg(0,64,0,92,['rgba(255,255,255,.55)','rgba(255,255,255,.05)','rgba(255,255,255,.25)']);rr(x0-12,64,BW+24,28,8);c.fill()}
@@ -1697,12 +1817,22 @@ function draw(){
     if(lv('wgate')){const wt=tier('wgate'),wc=['','#b9c0c7','#d9dde1','#8c7cc0','#6a5fa6'][wt];pipe([[tx+20,ty-4],[tx+50,ty-24],[tx+50,116]],9,wc,'#ffffff');
       c.fillStyle='#14161a';c.beginPath();c.ellipse(tx+50,115,4.5,2,0,0,7);c.fill();
       if(!dead&&(R.lim||rrpm>.88)){c.fillStyle=nos?'rgba(140,170,255,.75)':'rgba(255,170,60,.75)';c.beginPath();c.ellipse(tx+50,104-rnd(0,6),3.5,8+rnd(0,10),0,0,7);c.fill()}}
+    if(lv('tc2')){const t2t=tier('tc2'),gx=tx+76,gy2=96,gr=24+t2t*2;pipe([[gx,gy2+gr-4],[gx,cy2+18],[tx+20,cy2+18]],11,'#b9c0c7','#f2f4f6');
+      c.fillStyle=lg(gx-gr,0,gx+gr,0,[null,['#eef1f4','#b9c0c7','#8d949b'],['#ffffff','#dfe3e7','#a9b0b7'],['#9cc4ff','#3a74e0','#1f3f8a'],['#3a3d42','#1b1c1f','#0f1012']][t2t]);c.beginPath();c.arc(gx,gy2,gr,0,7);c.fill();
+      circ(gx,gy2,gr*.55,'#1a1c1f');c.save();c.translate(gx,gy2);c.rotate(-R.spin*.7);c.strokeStyle='#e8ecef';c.lineWidth=1.6;c.beginPath();for(let k=0;k<9;k++){c.rotate(Math.PI*2/9);c.moveTo(2,0);c.lineTo(gr*.5,3)}c.stroke();c.restore()}
     if(lv('eturbo')){const et3=tier('eturbo'),ey=(cy2+ty)/2;c.fillStyle=lg(tx-15,0,tx+15,0,['#6e757c','#2b3036']);rr(tx-15,ey-11,30,22,5);c.fill();
       c.fillStyle='#f08a1c';c.fillRect(tx-15,ey-2,30,4);if(et3>=3){c.fillStyle='#5cb6ff';c.fillRect(tx-15,ey-9,30,2)}
       c.strokeStyle='#f08a1c';c.lineWidth=3;c.beginPath();c.moveTo(tx+15,ey);c.quadraticCurveTo(tx+34,ey,tx+36,ey+18);c.stroke();c.fillStyle='#1b1d20';c.fillRect(tx+32,ey+16,8,8);
       if(!dead&&R.rpm<rl*.5){c.save();c.globalAlpha=.4+.3*Math.sin(R.t*25);c.strokeStyle='#5cb6ff';c.lineWidth=2;rr(tx-18,ey-14,36,28,7);c.stroke();c.restore()}}
   }
 
+  if(s.fx&&!dead){const t3=R.t,cx3=450,cy3=232;c.save();
+    if(s.fx==='fus'){for(let i=0;i<3;i++){c.strokeStyle=`rgba(255,90,216,${(.25+.15*Math.sin(t3*3+i)).toFixed(3)})`;c.lineWidth=3;c.beginPath();c.ellipse(cx3,cy3,BW*.62+i*14,128+i*8,0,0,7);c.stroke()}
+      c.strokeStyle='rgba(255,200,255,.8)';c.lineWidth=1.5;for(let i=0;i<cyl.length-1;i++)if(Math.random()<.3){const a=cyl[i],b=cyl[i+1];c.beginPath();c.moveTo(a.x,150);c.lineTo((a.x+b.x)/2,138+rnd(-10,10));c.lineTo(b.x,150);c.stroke()}}
+    else if(s.fx==='anti'){c.setLineDash([6,8]);c.lineDashOffset=-t3*40;c.strokeStyle='rgba(170,120,255,.7)';c.lineWidth=2.5;c.beginPath();c.ellipse(cx3,cy3+20,BW*.7,190,0,0,7);c.stroke();c.setLineDash([]);
+      for(let i=0;i<14;i++){const a=t3*.8+i*.45;circ(cx3+Math.cos(a)*BW*.7,cy3+20+Math.sin(a)*190,2.5,i%2?'#ffffff':'#8a5cff')}}
+    else{for(let i=0;i<3;i++){const ph=(t3*.9+i/3)%1;c.strokeStyle=`rgba(92,182,255,${(.6*(1-ph)).toFixed(3)})`;c.lineWidth=3;c.beginPath();c.ellipse(cx3,cy3,BW*.4+ph*BW*.5,90+ph*120,0,0,7);c.stroke()}}
+    c.restore()}
   // огонь из трубы, на закиси и злом антилаге с ромбами Маха
   if(R.flame>.02&&!dead){
     const fl=R.flame*rnd(.75,1.25),len=(26+fl*70)*(1+.1*Math.min(lv('als'),20))*(nos?1.2:1),fw=(14+Math.min(ex,16)*.5)*.45+fl*6,dia=nos||lv('als')>=4;
@@ -1903,10 +2033,10 @@ const VB={
   prostock:{L:5,wf:.14,wr:.8,rf:.3,rr:.44,b:[[0,.3],[0,.6],[.06,.72],[.38,.84],[.52,1.3],[.72,1.3],[.88,.95],[1,.92],[1,.3]],w:[[.4,.88],[.53,1.25],[.71,1.25],[.84,.96]],scoop:1,wbar:1},
   promod:{L:5.1,wf:.14,wr:.8,rf:.3,rr:.45,b:[[0,.3],[0,.6],[.06,.72],[.38,.84],[.52,1.3],[.72,1.3],[.88,.95],[1,.92],[1,.3]],w:[[.4,.88],[.53,1.25],[.71,1.25],[.84,.96]],scoop:2,wbar:1,wing:1}
 };
-const VL0={bicycle:1.8,moped:1.8,mower:1.9,kart:1.8,bike:2.1,dragster:7.6,tractor:5.5,lsr:9.5};
+const VL0={bicycle:1.8,moped:1.8,mower:1.9,kart:1.8,bike:2.1,dragster:7.6,tractor:5.5,lsr:9.5,haul:15,train:22,hover:5,warp:6};
 const VLEN=ty=>VB[ty]?VB[ty].L:VL0[ty];
-const VHT=ty=>VB[ty]?Math.max(...VB[ty].b.map(p=>p[1]))+(VB[ty].wing?.6:.25):{bicycle:1.8,moped:1.8,mower:1.5,kart:1.1,bike:1.6,dragster:2.6,tractor:2.8,lsr:2.4}[ty];
-const VB_RW=ty=>VB[ty]?VB[ty].wr:{bicycle:.8,moped:.8,mower:.79,kart:.8,bike:.85,dragster:.88,tractor:.8,lsr:.84}[ty];
+const VHT=ty=>VB[ty]?Math.max(...VB[ty].b.map(p=>p[1]))+(VB[ty].wing?.6:.25):{bicycle:1.8,moped:1.8,mower:1.5,kart:1.1,bike:1.6,dragster:2.6,tractor:2.8,lsr:2.4,haul:7.4,train:4.6,hover:1.4,warp:1.7}[ty];
+const VB_RW=ty=>VB[ty]?VB[ty].wr:{bicycle:.8,moped:.8,mower:.79,kart:.8,bike:.85,dragster:.88,tractor:.8,lsr:.84,haul:.72,train:.85,hover:.8,warp:.8}[ty];
 function wheel(c,x,y,r,ang,o){
   o=o||{};c.fillStyle='#0c0d0f';c.beginPath();c.arc(x,y,r,0,7);c.fill();
   if(!o.slick&&r>5){c.strokeStyle='rgba(255,255,255,.08)';c.lineWidth=Math.max(1,r*.12);c.beginPath();c.arc(x,y,r*.86,0,7);c.stroke()}
@@ -2009,6 +2139,32 @@ function drawVeh(c,ty,fx,gy,k,col,s){
     wheel(c,X(1.4),gy-.4*k,.4*k,ang,{rim:.7,spokes:0});wheel(c,X(8),gy-.4*k,.4*k,ang,{rim:.7,spokes:0,slick:true});
     c.fillStyle=shade(col,-.1);c.beginPath();c.arc(X(1.4),gy-.4*k,.42*k,Math.PI,0);c.fill();c.beginPath();c.arc(X(8),gy-.4*k,.42*k,Math.PI,0);c.fill();
     if(s.chute){c.strokeStyle='rgba(255,255,255,.6)';c.lineWidth=1;const px=X(9.5)-5*k,py=Y(1);c.beginPath();c.moveTo(X(9.4),Y(.7));c.lineTo(px,py-1*k);c.moveTo(X(9.4),Y(.7));c.lineTo(px,py+1*k);c.stroke();c.fillStyle='#e2261c';c.beginPath();c.ellipse(px,py,.55*k,1.1*k,0,0,7);c.fill()}
+  }else if(ty==='haul'){
+    c.fillStyle='#2b2f34';c.fillRect(X(13.6),Y(3.1),13.2*k,.8*k);
+    c.fillStyle=grad(Y(7.2),Y(3));c.beginPath();c.moveTo(X(4.6),Y(3.1));c.lineTo(X(4),Y(6.6));c.lineTo(X(5),Y(7.2));c.lineTo(X(15),Y(6.2));c.lineTo(X(14.4),Y(3.1));c.closePath();c.fill();
+    c.strokeStyle='rgba(0,0,0,.25)';c.lineWidth=Math.max(1,.12*k);c.beginPath();for(let i=0;i<5;i++){c.moveTo(X(6+i*1.8),Y(3.2));c.lineTo(X(6+i*1.8),Y(6.9-i*.18))}c.stroke();
+    c.fillStyle=col;c.fillRect(X(3.6),Y(5.3),2.6*k,2.2*k);c.fillStyle='rgba(20,28,40,.85)';c.fillRect(X(3.3),Y(5),1.6*k,1.1*k);
+    c.fillStyle='#1b1d20';c.fillRect(X(.6),Y(3.4),.6*k,1.9*k);c.fillStyle='#9aa1a8';for(let i=0;i<5;i++)c.fillRect(X(.58),Y(3.3-i*.35),.5*k,.12*k);
+    c.strokeStyle='#ffcf33';c.lineWidth=Math.max(1,.08*k);c.beginPath();for(let i=0;i<5;i++){c.moveTo(X(1.2+i*.25),Y(1.9+i*.28));c.lineTo(X(1.5+i*.25),Y(1.9+i*.28))}c.stroke();
+    wheel(c,X(2.6),gy-1.8*k,1.8*k,ang,{rim:.5,spokes:8,slick});wheel(c,X(10.8),gy-1.8*k,1.8*k,ang,{rim:.5,spokes:8,slick});
+  }else if(ty==='train'){
+    c.fillStyle='#4a4f56';c.fillRect(X(22.5),gy-.08*k,23*k,.08*k);
+    c.fillStyle=grad(Y(4.4),Y(1.1));c.beginPath();c.moveTo(X(0),Y(1.2));c.lineTo(X(0),Y(2.8));c.lineTo(X(.8),Y(4.1));c.lineTo(X(3),Y(4.4));c.lineTo(X(22),Y(4.4));c.lineTo(X(22),Y(1.2));c.closePath();c.fill();
+    c.fillStyle='rgba(20,28,40,.85)';c.beginPath();c.moveTo(X(.25),Y(3));c.lineTo(X(.9),Y(4));c.lineTo(X(2.6),Y(4));c.lineTo(X(2.6),Y(3));c.closePath();c.fill();
+    c.fillStyle='rgba(255,255,255,.18)';for(let i=0;i<7;i++)c.fillRect(X(5+i*2.4),Y(3.6),1.4*k,.5*k);
+    c.fillStyle='#ffcf33';c.fillRect(X(22),Y(2.1),21.6*k,.25*k);c.fillStyle='#ffe9a6';c.fillRect(X(.12),Y(2.2),.1*k,.3*k);
+    c.fillStyle='#2b2f34';c.fillRect(X(7.5),Y(1.2),6.8*k,.6*k);c.fillRect(X(21),Y(1.2),6.8*k,.6*k);
+    for(const wx of [2.5,4.3,6.1,15.9,17.7,19.5])wheel(c,X(wx),gy-.55*k,.55*k,ang,{rim:.7,spokes:6});
+  }else if(ty==='hover'||ty==='warp'){
+    const hv=.35+.08*Math.sin((s.ang||0)*.6+performance.now()/300),L2=VLEN(ty);
+    const gl=c.createRadialGradient(fx-L2*k/2,gy,0,fx-L2*k/2,gy,L2*k*.55);gl.addColorStop(0,ty==='warp'?'rgba(92,182,255,.7)':'rgba(0,220,200,.65)');gl.addColorStop(1,'rgba(0,0,0,0)');
+    c.fillStyle=gl;c.beginPath();c.ellipse(fx-L2*k/2,gy-.1*k,L2*k*.55,.45*k,0,0,7);c.fill();
+    const H=h=>gy-(h+hv)*k;
+    c.fillStyle=grad(H(1.3),H(.1));c.beginPath();c.moveTo(fx,H(.25));c.lineTo(fx-.6*k,H(.6));c.lineTo(fx-L2*.45*k,H(1.05));c.lineTo(fx-L2*.75*k,H(1.1));c.lineTo(fx-L2*k,H(.75));c.lineTo(fx-L2*k,H(.2));c.lineTo(fx-.3*k,H(.1));c.closePath();c.fill();
+    c.fillStyle='rgba(20,28,40,.85)';c.beginPath();c.moveTo(fx-L2*.3*k,H(.75));c.lineTo(fx-L2*.45*k,H(1.02));c.lineTo(fx-L2*.66*k,H(1.04));c.lineTo(fx-L2*.66*k,H(.75));c.closePath();c.fill();
+    c.fillStyle=col;c.beginPath();c.moveTo(fx-L2*.85*k,H(1));c.lineTo(fx-L2*.98*k,H(1.6));c.lineTo(fx-L2*k,H(1.6));c.lineTo(fx-L2*k,H(.9));c.fill();
+    c.fillStyle=ty==='warp'?'#5cd8ff':'#3fe0c8';c.fillRect(fx-L2*.9*k,H(.15),L2*.8*k,.06*k);
+    if(ty==='warp'){c.strokeStyle='rgba(92,182,255,.8)';c.lineWidth=Math.max(1.5,.06*k);for(let i=0;i<2;i++){c.beginPath();c.ellipse(fx-L2*(.35+.3*i)*k,H(.6),.25*k,.9*k,0,0,7);c.stroke()}}
   }
   c.restore();
 }
@@ -2113,7 +2269,7 @@ function repair(auto){if(!S.brk)return;const c=fixCost();if(S.money<c)return;S.m
 function achTest(a){const v=a.v,C=S.cnt||{};switch(a.c){
   case 'hp':return S.best>=v;case 'eng':return Math.max(S.top||0,S.stage)>=v;case 'clk':return S.clicks>=v;case 'mon':return S.life>=v;
   case 'lim':return (C.lim||0)>=v;case 'nos':return (C.nos||0)>=v;case 'dw':return (C.dw||0)>=v;
-  case 'z':return S.bz>0&&S.bz<v;case 'q':return S.bq>0&&S.bq<v;case 'vm':return (S.bv||0)>=v;case 'gar':return garN()>=v;case 'rb':return (C.rb||0)>=v;case 'sk':return skTotal()>=v;
+  case 'z':return S.bz>0&&S.bz<v;case 'q':return S.bq>0&&S.bq<v;case 'vm':return (S.bv||0)>=v;case 'gar':return garN()>=v;case 'rb':return (C.rb||0)>=v;case 'sk':return skTotal()>=v;case 'fac':return ((S.fac&&S.fac.units)||0)>=v;
   case 'u':return v==='nosinf'?nosInf():v==='hyb'?lv('emotor')>0:v==='end100'?endless()&&PARTS.some(p=>xtra(p)>=100):!!C[v]}}
 const achName=a=>a.c==='u'?t('achU')[a.v][0]:t('achN')[a.c](a.v);
 const achDesc=a=>a.c==='u'?t('achU')[a.v][1]:t('achD')[a.c](a.v);
@@ -2129,13 +2285,13 @@ function skBuy(id){const s=SK.find(x=>x.id===id);if(!s||skl(id)>=s.max||!skOpen(
 /* ---------- вкладки ---------- */
 function setTab(k){S.tab=k;for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-selected',String(b.dataset.tab===k));
   for(const p of document.querySelectorAll('.tabp'))p.hidden=p.id!=='tp-'+k;renderTab(true)}
-function renderTab(force){const k=S.tab||'eng';if(k==='car')renderCar(force);else if(k==='gar')renderGar(force);else if(k==='sk')renderSk(force);else if(k==='ach')renderAch(force);
-  $('#bach').textContent=achN()?achN():'';$('#bsk').textContent=SK.some(s=>skOpen(s)&&skl(s.id)<s.max&&skAvail()>=skCost(s))?'●':'';$('#bgar').textContent=garN()||''}
+function renderTab(force){const k=S.tab||'eng';if(k==='fac')renderFac(force);else if(k==='car')renderCar(force);else if(k==='gar')renderGar(force);else if(k==='sk')renderSk(force);else if(k==='ach')renderAch(force);
+  $('#bach').textContent=achN()?achN():'';$('#bsk').textContent=SK.some(s=>skOpen(s)&&skl(s.id)<s.max&&skAvail()>=skCost(s))?'●':'';$('#bgar').textContent=garN()||'';{const F=S.fac;$('#bfac').textContent=F&&(FLN.some(f=>!F.lines[f.id]&&F.bp>=f.ub)||FLN.some(f=>F.lines[f.id]&&(F.bp>=fSpdC(F.lines[f.id].spd)&&F.lines[f.id].spd<10||F.bp>=fQC(F.lines[f.id].q)&&F.lines[f.id].q<10))||F.rob<ROBMX&&F.bp>=fRobC(F.rob))?'●':''}}
 let VPS='';
 function renderCar(force){
   const o=curV(),pr=predict(o),rec=(S.rec||{})[S.stage]||{},hpv=hp()*wearM(),f=x=>x?fx(x)+' '+t('sec'):t('recNone');
   $('#vname').textContent=`${t('veh')[S.stage]} · ${st().n}`;
-  const rows=[[t('power'),hpf(hpv)+' '+t('hp'),''],[t('vMass'),Math.round(o.m)+' '+t('kg'),''],[t('vPw'),fx(o.m/Math.max(.1,hpv)),''],
+  const rows=[[t('power'),hpf(hpv)+' '+t('hp'),''],[t('vMass'),Math.round(o.m).toLocaleString(L[LG].loc)+' '+t('kg'),''],[t('vPw'),(q=>q>=.1?fx(q):q.toPrecision(2).replace('.',L[LG].dec))(o.m/Math.max(.1,hpv)),''],
     [t('v100'),pr.t100?f(pr.t100):t('recNone'),rec.z?f(rec.z):''],[t('v402'),`${f(pr.t402)} · ${Math.round(pr.trap*3.6)} ${t('kmh')}`,rec.q?f(rec.q):''],[t('vMax'),Math.round(pr.vmax*3.6)+' '+t('kmh'),rec.v?rec.v+' '+t('kmh'):'']];
   $('#vst').innerHTML=`<div class="vh"><span></span><span>${t('vPred')}</span><span>${t('vRec')}</span></div>`+rows.map(r=>`<div><span>${r[0]}</span><b class="num">${r[1]}</b><b class="num rec">${r[2]}</b></div>`).join('');
   const sig=S.stage+'|'+['t','a','s','d','l'].map(x=>Math.round(o.Q[x]*8)).join('')+'|'+LG;
@@ -2171,6 +2327,83 @@ function renderAch(force){
   const n=achN();$('#achsum').textContent=t('achH',n,ACH.length,2*n);
   const box=$('#agrid'),sig=n+'|'+LG;if(!force&&box.dataset.sig===sig)return;box.dataset.sig=sig;
   box.innerHTML=ACH.map(a=>`<div class="ach${S.ach[a.id]?' on':''}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 5h12v7a6 6 0 0 1-12 0z"/><path d="M10 7H5a5 5 0 0 0 5 6M22 7h5a5 5 0 0 1-5 6M16 18v5M11 27h10M13 23h6v4h-6z"/></svg><div><b>${achName(a)}</b><small>${achDesc(a)}</small></div></div>`).join('');
+}
+/* ---------- завод моторов: линии собирают классических гигантов и приносят деньги, пока ты крутишь вал ---------- */
+/* v: сколько секунд твоего дохода стоит один мотор с линии, t: секунд на партию */
+const FLN=[{id:'radial',ub:3,t:60,v:3,col:'#c9ced3',tag:'R28'},{id:'tank',ub:5,t:75,v:4,col:'#6b7a4a',tag:'V12'},{id:'deltic',ub:8,t:90,v:6,col:'#2f62c9',tag:'Δ18'},
+  {id:'loco',ub:12,t:110,v:8,col:'#c4241b',tag:'V16'},{id:'mine',ub:18,t:130,v:10,col:'#e0b84a',tag:'V20'},{id:'gas',ub:25,t:160,v:14,col:'#00b3a4',tag:'G20'}];
+const facInit=()=>{if(!S.fac)S.fac={bp:(S.top||S.stage)+1,lines:{},rob:0,units:0};return S.fac};
+const flv=id=>(S.fac&&S.fac.lines[id])||null;
+const flT=f=>f.t*.9**(flv(f.id)?.spd||0);
+const flV=f=>f.v*1.1**(flv(f.id)?.q||0);
+/* доля дохода, которую даёт завод: нужна, чтобы считать от дохода без самого завода и не разгонять его по кругу */
+const facShare=()=>{const F=S.fac;if(!F)return 0;let a=0;for(const f of FLN)if(F.lines[f.id])a+=flV(f)*facN()/flT(f);return a};
+const facX=()=>Math.max(income(),realRate()/(1+facShare()));
+const facN=()=>1+((S.fac&&S.fac.rob)||0);
+const facM=()=>1+.1*Math.log10(1+((S.fac&&S.fac.units)||0));
+const bpRebuild=()=>Math.floor((S.stage+1)/2);
+const fSpdC=l=>Math.ceil(1.5**l),fQC=l=>Math.ceil(2*1.5**l),fRobC=l=>6*4**l,ROBMX=3;
+const FP=[];let FPA=0;
+function facTick(dt){
+  const F=S.fac;if(!F)return;
+  for(const f of FLN){const L2=F.lines[f.id];if(!L2)continue;L2.t=(L2.t||0)+dt;const T=flT(f);
+    while(L2.t>=T){L2.t-=T;const n=facN();F.units+=n;earn(facX()*flV(f)*n);if(S.tab==='fac'&&FP.length<40){const i=FLN.filter(q=>F.lines[q.id]).indexOf(f),n=Object.keys(F.lines).length;FP.push({x:($('#fcv')?.getBoundingClientRect().width||600)*(i+.5)/Math.max(1,n),f})}}}
+}
+function facOffline(sec){
+  const F=S.fac;if(!F)return 0;let g=0;const x=base()*offFrac();
+  for(const f of FLN){const L2=F.lines[f.id];if(!L2)continue;const k=Math.floor(sec/flT(f)),n=k*facN();F.units+=n;g+=x*flV(f)*n}
+  return g;
+}
+function facBuy(kind,id){
+  const F=facInit();
+  if(kind==='rob'){if(F.rob>=ROBMX)return;const c=fRobC(F.rob);if(F.bp<c)return;F.bp-=c;F.rob++}
+  else{const f=FLN.find(x=>x.id===id);if(!f)return;const L2=F.lines[id];
+    if(kind==='open'){if(L2||F.bp<f.ub)return;F.bp-=f.ub;F.lines[id]={spd:0,q:0,t:0};toast(t('facT',t('fl')[id][0]))}
+    else if(L2&&kind==='spd'){if(L2.spd>=10)return;const c=fSpdC(L2.spd);if(F.bp<c)return;F.bp-=c;L2.spd++}
+    else if(L2&&kind==='q'){if(L2.q>=10)return;const c=fQC(L2.q);if(F.bp<c)return;F.bp-=c;L2.q++}}
+  renderFac(true);save();
+}
+function renderFac(force){
+  const F=facInit(),box=$('#flist');
+  $('#facsum').textContent=t('facH',fmt(F.bp),fmt(Math.floor(F.units)),Math.round((facM()-1)*100),bpRebuild());
+  const sig=JSON.stringify(F.lines)+'|'+F.rob+'|'+F.bp+'|'+LG;
+  if(force||box.dataset.sig!==sig){box.dataset.sig=sig;
+    $('#facrob').innerHTML=`<div><h3>${t('facRob')}</h3><p>${t('facRobD',F.rob)}</p></div><button class="buy" data-fk="rob" ${F.rob>=ROBMX||F.bp<fRobC(F.rob)?'disabled':''}><span>${F.rob>=ROBMX?t('facMax'):fmt(fRobC(F.rob))+' '+t('bpUnit')}</span><small>${F.rob}/${ROBMX}</small></button>`;
+    box.innerHTML=FLN.map(f=>{const L2=F.lines[f.id],nm=t('fl')[f.id];
+      if(!L2)return `<div class="fline lock"><div class="ft"><b>${nm[0]}</b><small>${nm[1]}</small></div><button class="buy" data-fk="open" data-fid="${f.id}" ${F.bp<f.ub?'disabled':''}><span>${t('facLock',f.ub)}</span></button></div>`;
+      return `<div class="fline"><div class="ft"><b><i style="background:${f.col}"></i>${nm[0]}</b><small>${nm[1]}</small><small class="fr" data-fr="${f.id}"></small><div class="pb"><i data-fp="${f.id}"></i></div></div>
+        <div class="fb"><button class="buy" data-fk="spd" data-fid="${f.id}" ${L2.spd>=10||F.bp<fSpdC(L2.spd)?'disabled':''}><span>${t('facSpd')} ${L2.spd}/10</span><small>${L2.spd>=10?t('facMax'):fmt(fSpdC(L2.spd))+' '+t('bpUnit')}</small></button>
+        <button class="buy" data-fk="q" data-fid="${f.id}" ${L2.q>=10||F.bp<fQC(L2.q)?'disabled':''}><span>${t('facQ')} ${L2.q}/10</span><small>${L2.q>=10?t('facMax'):fmt(fQC(L2.q))+' '+t('bpUnit')}</small></button></div></div>`}).join('')}
+  for(const f of FLN){const L2=F.lines[f.id];if(!L2)continue;const T=flT(f),pr=box.querySelector(`[data-fp="${f.id}"]`),rt=box.querySelector(`[data-fr="${f.id}"]`);
+    if(pr)pr.style.width=Math.min(100,L2.t/T*100)+'%';if(rt)rt.textContent=t('facRate',T<10?fx(T):Math.round(T),fmt(facX()*flV(f)*facN()))}
+}
+/* конвейер на вкладке завода: под каждым роботом стоит мотор своей линии, готовый уезжает вправо */
+function drawFac(dt){
+  const cv2=$('#fcv');if(!cv2||cv2.offsetParent===null)return;
+  const r=cv2.getBoundingClientRect(),dp=Math.min(2,devicePixelRatio||1),W=r.width,H=r.height;
+  if(cv2.width!==Math.round(W*dp)||cv2.height!==Math.round(H*dp)){cv2.width=Math.round(W*dp);cv2.height=Math.round(H*dp)}
+  const c=cv2.getContext('2d');c.setTransform(dp,0,0,dp,0,0);FPA+=dt;
+  const F=S.fac||{units:0,lines:{}},open=FLN.filter(f=>F.lines[f.id]);
+  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1c2128');g.addColorStop(1,'#111417');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.fillStyle='#2b3036';c.fillRect(0,10,W,8);c.fillStyle='#ffcf33';for(let x=0;x<W;x+=22)c.fillRect(x,18,11,3);
+  const by=H-46,mv=calm?0:FPA*60;c.fillStyle='#2b3036';c.fillRect(0,by,W,16);c.fillStyle='#14161a';c.fillRect(0,by+16,W,6);
+  c.fillStyle='#4a5057';for(let x=-24+mv%24;x<W;x+=24){c.beginPath();c.arc(x,by+19,4,0,7);c.fill()}
+  c.strokeStyle='rgba(255,255,255,.1)';c.lineWidth=2;c.beginPath();for(let x=-24+mv%24;x<W;x+=24){c.moveTo(x,by+3);c.lineTo(x+10,by+3)}c.stroke();
+  const eng=(x,f,p)=>{const y=by-24,a=Math.max(.25,p);c.save();c.globalAlpha=a;c.fillStyle='#3a3f45';rr2(c,x-24,y+4,48,20,4);c.fill();
+    if(p>.3){c.fillStyle=f.col;rr2(c,x-22,y,44,20,5);c.fill()}if(p>.6){c.fillStyle='rgba(255,255,255,.28)';for(let k=0;k<4;k++)c.fillRect(x-19+k*10.5,y-6,8,7)}
+    if(p>.85){c.fillStyle='#fff';c.font='11px "Russo One",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(f.tag,x,y+10)}c.restore()};
+  const n=open.length,st=i=>W*(i+.5)/Math.max(1,n);
+  for(let i=FP.length-1;i>=0;i--){const p=FP[i];p.x+=90*dt;if(p.x>W+60){FP.splice(i,1);continue}eng(p.x,p.f,1)}
+  open.forEach((f,i)=>{const L2=F.lines[f.id],pr=Math.min(1,L2.t/flT(f)),ax=st(i),work=!calm&&pr<.97,j=work?Math.sin(FPA*9+i)*.12:0;
+    eng(ax,f,pr);
+    const sx=ax-26,ex=ax-22+Math.cos(-.9+j)*30,ey=22+Math.sin(1.1+j)*34,tx2=ax+Math.sin(FPA*3+i)*(work?8:0),ty2=by-40;
+    c.fillStyle='#5d646b';rr2(c,sx-8,12,16,12,3);c.fill();
+    c.strokeStyle='#e0a91f';c.lineCap='round';c.lineWidth=8;c.beginPath();c.moveTo(sx,22);c.lineTo(ex,ey);c.stroke();c.lineWidth=6;c.beginPath();c.moveTo(ex,ey);c.lineTo(tx2,ty2);c.stroke();
+    c.fillStyle='#1b1d20';c.beginPath();c.arc(sx,22,4.5,0,7);c.fill();c.beginPath();c.arc(ex,ey,4.5,0,7);c.fill();
+    c.fillStyle='#8d949b';c.fillRect(tx2-6,ty2-2,12,9);c.fillStyle='#5d646b';c.fillRect(tx2-6,ty2+7,3,5);c.fillRect(tx2+3,ty2+7,3,5);
+    if(work&&Math.random()<.5){c.fillStyle='rgba(255,220,140,.95)';for(let k=0;k<3;k++){c.beginPath();c.arc(tx2+rnd(-9,9),ty2+14+rnd(0,6),1.4,0,7);c.fill()}}
+    c.fillStyle='rgba(255,255,255,.12)';c.fillRect(ax-24,H-14,48,4);c.fillStyle=f.col;c.fillRect(ax-24,H-14,48*pr,4)});
+  if(!n){c.fillStyle='rgba(255,255,255,.6)';c.font='13px Manrope,sans-serif';c.textAlign='center';c.fillText(t('facEmpty'),W/2,by-40)}
 }
 /* ---------- UI ---------- */
 const UI={money:$('#money'),rate:$('#rate'),hp:$('#hp'),clk:$('#clk'),repv:$('#repv'),tbar:$('#tbar'),tval:$('#tval'),bbar:$('#bbar'),bval:$('#bval'),
@@ -2388,6 +2621,7 @@ function loop(now){
   R.temp+=(88-R.temp)*Math.min(1,dt*coolK()*(R.stall>0?2.4:1));
   R.nitro=Math.max(0,R.nitro-dt);R.cd=Math.max(0,R.cd-dt);
   wearTick(dt);
+  facTick(dt);if(S.tab==='fac')drawFac(dt);
   if(lv('buyer')&&S.autoOn&&!RC.on){R.byT=(R.byT||0)+dt;if(R.byT>=[0,4,2,1,.25][Math.min(4,lv('buyer'))]){R.byT=0;autoBuy()}}
   if(lv('batt')){const reg=R.prev>R.rpm+3;R.soc=c01((R.soc??.6)+(reg?dt*(.2+.15*tier('kers')):R.thr>.5?-dt*.05:dt*.02))}
   if(lv('anos')&&!nosInf()&&R.nitro<=0&&R.cd<=0&&R.stall<=0)nitro(true);
@@ -2450,6 +2684,7 @@ $('#shop').addEventListener('click',e=>{
   else if(b.dataset.race)raceOpen('drag',+b.dataset.race);
   else if(b.dataset.ev)raceOpen(b.dataset.ev);
   else if(b.dataset.sk)skBuy(b.dataset.sk);
+  else if(b.dataset.fk)facBuy(b.dataset.fk,b.dataset.fid);
   else if(b.id==='bulk')buyAll();
   else if(b.dataset.buy)buy(b.dataset.buy);
   else if('swap' in b.dataset)swap();
@@ -2474,7 +2709,7 @@ function start(d){
   S=load(d);
   LG=L[S.lang]?S.lang:pickLang();
   const away=(Date.now()-(S.t||Date.now()))/1000;
-  if(away>60&&!(d&&typeof d.money==='number')){const sec=Math.min(away,offH()*3600),g=base()*sec*offFrac();earn(g,true);setTimeout(()=>toast(t('away',t('dur',Math.floor(sec/3600),Math.floor(sec%3600/60)),fmt(g))),300)}
+  if(away>60&&!(d&&typeof d.money==='number')){const sec=Math.min(away,offH()*3600),g=base()*sec*offFrac()+facOffline(sec);earn(g,true);setTimeout(()=>toast(t('away',t('dur',Math.floor(sec/3600),Math.floor(sec%3600/60)),fmt(g))),300)}
   window.claude?.hot?.snapshot?.(()=>S);
   syncMode();applyLang();resize();setTab(S.tab||'eng');
   if(S.clicks>=25)$('#hint').hidden=true;
