@@ -23,6 +23,13 @@ You start with a 2.5 hp chainsaw engine on a bicycle, rev it by clicking (or Spa
 - Lines are opened and upgraded (speed, quality, robots) with blueprints: +1 for every new engine you reach for the first time, plus a share on every rebuild
 - Each finished batch pays a few seconds of your income, every engine built adds a permanent bonus, the factory keeps working offline and survives rebuilds
 
+**After the last engine**
+- Space league on the W64 Warp: races on the Moon, Mars, Europa, Titan, Io, Venus, Jupiter and Pluto, each with its own gravity, atmosphere and track length (10 to 200 km). In space the racer is pulled by a warp field, so power decides. Every planet has an endless ladder of bosses, each 40% stronger; three wins open the next planet. Wins pay money, blueprints and a permanent income bonus
+- New era: a second rebuild layer on the W64. It wipes money, engines, parts, garage, factory, XP and skills and pays stars by the highest warp core power reached. Stars add income and buy 11 permanent perks: star income, a launch pad (start on a later engine), autopilot, memory (keep skills), double XP, faster factory, more blueprints, gold rush, master class, spaceport and night shift
+- Engine mastery: every engine levels up to 10 while it runs, faster at high revs. Each level adds income, level 5 makes that engine's parts 20% cheaper, level 10 doubles its garage bonus. Mastery survives rebuilds and eras
+- Golden crankshaft: now and then it pops up over the engine. Click it for a ×7 gold rush, a bag of cash, blueprints, ×10 mastery or a fresh engine
+- Dyno tuning: dial in the mixture and ignition advance in five pulls. Hints tell you rich or lean, knock or late; the best pull adds up to +60% power for 5 minutes
+
 **Car and track**
 - Every engine sits in its own vehicle: motorized bicycle, moped, ride-on mower, go-kart, motorbikes, microcar, hatchbacks, estate, coupe, rally sedan, pickup, muscle cars, supercars, hypercars, Pro Stock, Pro Mod, dragsters, a pulling tractor, a land speed streamliner, a mining haul truck, a locomotive, an anti-gravity racer, a rocket streamliner and a warp racer
 - Chassis upgrades: tyres, gearbox, weight reduction, suspension, aero, launch control, locking differential, lightweight driveline
@@ -32,7 +39,7 @@ You start with a 2.5 hp chainsaw engine on a bicycle, rev it by clicking (or Spa
 
 **Progression**
 - Garage: every car you move on from stays in the collection and adds income
-- 62 awards, each +2% income
+- 78 awards, each +2% income
 - Skill tree for rebuild XP: workshop, racing and business branches (start a rebuild on a later engine, keep helpers, cheaper parts, prize money, automatic shifting, offline income and more)
 - Buy all button (B): the cheapest next levels across every part, helper and chassis upgrade, swap excluded
 - Real income per second, measured over the last 4 seconds
@@ -42,4 +49,4 @@ Prices are tuned by simulation so that with the pedal down a new upgrade is affo
 
 ---
 
-Браузерный idle-кликер про тюнинг мотора и тачки: 39 моторов и машин, от велика с бензопилой через Top Fuel, W44 и судовые дизели до термояда, антиматерии и бесконечного варп-ядра W64. Завод моторов с шестью линиями, шасси, драг-заезды на 402 м, замеры 0–100 и максималки, гараж-коллекция, достижения, дерево навыков, износ и поломки, гибрид, звук под тип мотора. Языки: английский, русский, польский.
+Браузерный idle-кликер про тюнинг мотора и тачки: 39 моторов и машин, от велика с бензопилой через Top Fuel, W44 и судовые дизели до термояда, антиматерии и бесконечного варп-ядра W64. Завод моторов с шестью линиями, космическая лига на восьми планетах с бесконечными боссами, новая эра со звёздами и перками, мастерство моторов, золотой коленвал и настройка карты зажигания на диностенде, шасси, драг-заезды на 402 м, замеры 0–100 и максималки, гараж-коллекция, достижения, дерево навыков, износ и поломки, гибрид, звук под тип мотора. Языки: английский, русский, польский.
