@@ -299,23 +299,23 @@ const ST=[
   {n:'R2 0.7',c:2,b:1,st:24,mx:34,rl:5500,K:1638,pm:1.5e06,sw:1e09},
   {n:'R2 0.25',c:2,b:1,st:35,mx:55,rl:13000,K:8988,pm:1.5e07,sw:1e10},
   {n:'R3 1.0',c:3,b:1,st:60,mx:77,rl:6000,K:4.194e04,pm:8e07,sw:1.5e11},
-  {n:'R4 1.3',c:4,b:1,st:80,mx:105,rl:6300,K:2.517e05,pm:6.5e08,sw:1e12},
+  {n:'R4 1.3',c:4,b:1,st:80,mx:105,rl:6300,K:2.517e05,pm:7e08,sw:1.5e12},
   {n:'R4 1.6 16V',c:4,b:1,st:110,mx:125,rl:6800,K:1.464e06,pm:6e09,sw:1e13},
   {n:'R4 1.9 TDI',c:4,b:1,st:130,mx:145,rl:4500,K:9.911e06,pm:5.5e10,sw:1.5e14,d:1},
   {n:'R4 1.8 Turbo',c:4,b:1,st:150,mx:195,rl:6800,K:6.872e07,pm:6e11,sw:1.5e15},
-  {n:'R4 1.0 SBK',c:4,b:1,st:200,mx:232,rl:14000,K:4.123e08,pm:5e12,sw:1e16},
+  {n:'R4 1.0 SBK',c:4,b:1,st:200,mx:232,rl:14000,K:4.123e08,pm:5.5e12,sw:1.5e16},
   {n:'R4 2.0 VTEC',c:4,b:1,st:240,mx:272,rl:9000,K:2.749e09,pm:5e13,sw:1e17},
   {n:'R4 2.0 Turbo',c:4,b:1,st:280,mx:350,rl:7000,K:1.885e10,pm:5.5e14,sw:1.5e18},
   {n:'R5 2.5 Turbo',c:5,b:1,st:360,mx:395,rl:6800,K:1.173e11,pm:4.5e15,sw:1.5e19},
   {n:'R6 6.7 TD',c:6,b:1,st:400,mx:450,rl:3500,K:8.444e11,pm:4.5e16,sw:1.5e20,d:1},
   {n:'V8 5.0',c:8,b:2,st:460,mx:500,rl:7500,K:5.874e12,pm:4e17,sw:1.5e21},
   {n:'R6 3.0 Biturbo',c:6,b:1,st:510,mx:555,rl:7200,K:4.239e13,pm:3.5e18,sw:1e22},
-  {n:'V6 3.8 TT',c:6,b:2,st:565,mx:620,rl:7100,K:3.061e14,pm:3e19,sw:1e23},
+  {n:'V6 3.8 TT',c:6,b:2,st:565,mx:620,rl:7100,K:3.061e14,pm:3.5e19,sw:1e23},
   {n:'V10 5.2',c:10,b:2,st:640,mx:705,rl:8500,K:2.162e15,pm:2.5e20,sw:1.5e24},
   {n:'V8 3.9 TT',c:8,b:2,st:720,mx:775,rl:8000,K:1.537e16,pm:2.5e21,sw:1.5e25},
   {n:'V12 6.5',c:12,b:2,st:790,mx:830,rl:9000,K:1.121e17,pm:2e22,sw:1.5e26},
   {n:'V8 6.2 SC',c:8,b:2,st:840,mx:1060,rl:6500,K:8.433e17,pm:2e23,sw:1.5e27},
-  {n:'V8 5.0 TT',c:8,b:2,st:1100,mx:1280,rl:8250,K:5.152e18,pm:1.5e24,sw:1e28},
+  {n:'V8 5.0 TT',c:8,b:2,st:1100,mx:1280,rl:8250,K:5.152e18,pm:2e24,sw:1.5e28},
   {n:'V8 8.2 Pro Stock',c:8,b:2,st:1300,mx:1480,rl:10500,K:3.487e19,pm:1.5e25,sw:1e29},
   {n:'W16 8.0',c:16,b:2,st:1500,mx:1720,rl:7000,K:2.418e20,pm:1.5e26,sw:1e30},
   {n:'V8 5.9 TT',c:8,b:2,st:1750,mx:1980,rl:8800,K:1.658e21,pm:1e27,sw:7e30},
@@ -331,36 +331,48 @@ const COVER=["#3a3f45", "#c4241b", "#5b6168", "#2f62c9", "#8a6a3f", "#e2261c", "
 const PARTS=[
   {id:'plugs',b:40,g:1.12,k:'click',u:0,per:2},
   {id:'intake',b:50,g:1.08,k:'hp',w:1.0,u:0,per:4},
+  {id:'tbody',b:70,g:1.08,k:'hp',w:1.0,u:1,per:2},
   {id:'rad',b:80,g:1.3,k:'cool',u:0,per:2,mx:30},
   {id:'exhaust',b:90,g:1.08,k:'hp',w:1.2,u:1,per:4},
   {id:'inj',b:140,g:1.08,k:'hp',w:1.4,u:2,per:4},
+  {id:'studs',b:120,g:1.25,k:'wr',u:2,per:1,mx:20},
   {id:'fly',b:300,g:1.2,k:'rev',u:3,per:2,mx:20},
+  {id:'pulley',b:150,g:1.08,k:'hp',w:.8,u:3,per:2},
   {id:'coils',b:160,g:1.08,k:'hp',w:1.1,u:4,per:3},
   {id:'headers',b:220,g:1.08,k:'hp',w:1.3,u:5,per:3},
+  {id:'crank',b:260,g:1.08,k:'hp',w:1.3,u:5,per:2},
   {id:'cams',b:200,g:1.08,k:'hp',w:1.6,u:6,per:4},
+  {id:'damper',b:220,g:1.08,k:'hp',w:.9,u:6,per:2},
   {id:'turbo',b:700,g:1.12,k:'hp',w:3.0,u:7,per:3},
   {id:'nitro',b:900,g:1.8,k:'nitro',u:8,per:1,mx:10},
+  {id:'bov',b:500,g:1.1,k:'hp',w:.8,u:8,per:1},
   {id:'fuel',b:500,g:1.08,k:'hp',w:1.2,u:9,per:3},
   {id:'ic',b:600,g:1.1,k:'hp',w:1.0,u:9,per:3},
   {id:'als',b:1200,g:1.4,k:'als',u:10,per:1,mx:12},
+  {id:'ceramic',b:400,g:1.25,k:'cool',u:10,per:1,mx:20},
   {id:'port',b:450,g:1.08,k:'hp',w:1.4,u:11,per:3},
   {id:'vvt',b:650,g:1.1,k:'hp',w:1.3,u:12,per:3},
+  {id:'wgate',b:700,g:1.1,k:'hp',w:1.2,u:12,per:2},
   {id:'valves',b:380,g:1.08,k:'hp',w:1.2,u:13,per:3},
   {id:'itb',b:400,g:1.08,k:'hp',w:1.3,u:14,per:3},
   {id:'forged',b:280,g:1.08,k:'hp',w:1.4,u:14,per:4},
   {id:'ecu',b:1500,g:1.15,k:'hp',w:2.5,u:15,per:2},
+  {id:'wire',b:600,g:1.08,k:'hp',w:.8,u:15,per:2},
   {id:'oilc',b:300,g:1.25,k:'cool',u:16,per:2,mx:20},
   {id:'dry',b:500,g:1.08,k:'hp',w:1.0,u:17,per:3},
+  {id:'ice',b:900,g:1.25,k:'cool',u:17,per:1,mx:20},
   {id:'stroker',b:400,g:1.08,k:'hp',w:1.6,u:18,per:4},
   {id:'batt',b:600,g:1.08,k:'hp',w:1.2,u:18,per:3},
   {id:'emotor',b:900,g:1.1,k:'hp',w:2.0,u:18,per:3},
   {id:'meth',b:800,g:1.1,k:'hp',w:1.5,u:19,per:3},
   {id:'twin',b:3000,g:1.15,k:'hp',w:2.5,u:20,per:2},
   {id:'kers',b:1100,g:1.1,k:'hp',w:1.5,u:20,per:3},
+  {id:'sleeves',b:800,g:1.08,k:'hp',w:1.2,u:20,per:2},
   {id:'blower',b:2500,g:1.12,k:'hp',w:3.0,u:21,per:2},
   {id:'rods',b:600,g:1.08,k:'hp',w:1.3,u:22,per:4},
   {id:'eturbo',b:2000,g:1.12,k:'hp',w:1.8,u:22,per:2},
-  {id:'shine',b:1000,g:1.35,k:'shine',u:23,per:2,mx:20}
+  {id:'shine',b:1000,g:1.35,k:'shine',u:23,per:2,mx:20},
+  {id:'mag',b:2500,g:1.12,k:'hp',w:1.5,u:25,per:1}
 ];
 const AUTO=[
   {id:'auto',b:150,g:1.55,k:'auto',max:20},
@@ -368,7 +380,9 @@ const AUTO=[
   {id:'thermo',b:1.5e5,g:1,k:'thermo',max:1},
   {id:'mech',b:2e4,g:20,k:'mech',max:5},
   /* автонитро: 1 — жмёт закись само, 2–4 — короче перезарядка, 5 — закись не кончается */
-  {id:'anos',b:2e9,g:5000,k:'anos',max:5}
+  {id:'anos',b:2e9,g:5000,k:'anos',max:5},
+  /* снабженец: сам покупает самый дешёвый апгрейд, слушается кнопки «Авто» */
+  {id:'buyer',b:5e4,g:40,k:'buyer',max:4}
 ];
 /* шасси: прокачка тачки под текущим мотором. Мощности не прибавляют, зато ускоряют разгон и заезды */
 const CH=[
@@ -377,7 +391,9 @@ const CH=[
   {id:'diet',b:90,g:1.1,k:'ch',u:1,per:2,ch:1},
   {id:'susp',b:150,g:1.1,k:'ch',u:2,per:2,ch:1},
   {id:'aero',b:250,g:1.1,k:'ch',u:4,per:2,ch:1},
-  {id:'launch',b:400,g:1.12,k:'ch',u:5,per:1,ch:1}
+  {id:'launch',b:400,g:1.12,k:'ch',u:5,per:1,ch:1},
+  {id:'diff',b:200,g:1.1,k:'ch',u:3,per:1,ch:1},
+  {id:'drive',b:300,g:1.1,k:'ch',u:6,per:1,ch:1}
 ];
 const CHM=Object.fromEntries(CH.map(p=>[p.id,p]));
 /* тачка под каждым мотором: [тип, масса сток/сборка (кг, с пилотом), сцепление, CdA (м²), прижим (Н на (м/с)²),
@@ -471,6 +487,21 @@ const ICON={
   meth:'<rect x="9" y="7" width="14" height="21" rx="3"/><path d="M13 7V3h6v4M13 15h6"/>',
   twin:'<circle cx="10" cy="17" r="7"/><circle cx="22" cy="17" r="7"/><circle cx="10" cy="17" r="2.5"/><circle cx="22" cy="17" r="2.5"/>',
   shine:'<path d="M16 3l3 9 9 4-9 3-3 10-3-10-9-3 9-4z"/>',
+  tbody:'<circle cx="16" cy="16" r="11"/><path d="M8 21L24 11"/><path d="M3 16h2M27 16h2"/>',
+  pulley:'<circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="3"/><circle cx="16" cy="9" r="1.5"/><circle cx="22" cy="19" r="1.5"/><circle cx="10" cy="19" r="1.5"/>',
+  studs:'<path d="M12 4h8v5h-8z"/><path d="M14 9v19M18 9v19"/><path d="M12 14h8M12 19h8M12 24h8"/>',
+  crank:'<path d="M3 16h6M23 16h6"/><path d="M9 10h6v12H9zM17 10h6v12h-6z"/><path d="M15 16h2"/>',
+  damper:'<circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="8"/><circle cx="16" cy="16" r="2"/><path d="M16 4v4"/>',
+  bov:'<path d="M10 28V18h12v10"/><path d="M8 18h16"/><path d="M11 18c0-6 10-6 10 0"/><path d="M6 8c2-2 4 2 6 0M18 6c2-2 4 2 6 0"/>',
+  ceramic:'<path d="M5 24c3-10 19-10 22 0"/><path d="M9 24c2-6 12-6 14 0"/><path d="M16 4l1.5 3.5L21 9l-3.5 1.5L16 14l-1.5-3.5L11 9l3.5-1.5z"/>',
+  wgate:'<path d="M8 28V16a6 6 0 0 1 12 0v4"/><path d="M20 20h6V4"/><path d="M23 4h6"/>',
+  wire:'<path d="M3 10c6 0 6 12 12 12s6-12 14-12"/><path d="M3 14c6 0 6 12 12 12s6-12 14-12"/>',
+  ice:'<rect x="4" y="10" width="24" height="16" rx="2"/><path d="M8 6l3 4M16 4v6M24 6l-3 4"/><path d="M9 15h5v5H9zM18 15h5v5h-5z"/>',
+  sleeves:'<rect x="9" y="4" width="14" height="24" rx="2"/><path d="M12 4v24M20 4v24"/>',
+  mag:'<rect x="8" y="10" width="16" height="16" rx="3"/><path d="M12 10V5M16 10V3M20 10V5"/><path d="M15 14l-2 4h4l-2 4"/>',
+  diff:'<circle cx="16" cy="16" r="6"/><path d="M2 16h8M22 16h8"/><path d="M16 4v6M16 22v6"/>',
+  drive:'<path d="M3 16h26"/><circle cx="7" cy="16" r="3"/><circle cx="25" cy="16" r="3"/><path d="M12 12l4 8M16 12l4 8"/>',
+  buyer:'<path d="M4 6h4l3 14h14l3-10H10"/><circle cx="13" cy="25" r="2"/><circle cx="23" cy="25" r="2"/>',
   tires:'<circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="5"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l3 3M21.5 21.5l3 3M7.5 24.5l3-3M21.5 10.5l3-3"/>',
   gbox:'<circle cx="8" cy="7" r="2.5"/><circle cx="16" cy="7" r="2.5"/><circle cx="24" cy="7" r="2.5"/><circle cx="8" cy="25" r="2.5"/><circle cx="16" cy="25" r="2.5"/><circle cx="24" cy="25" r="2.5"/><path d="M8 9.5v13M16 9.5v13M24 9.5v13M8 16h16"/>',
   diet:'<path d="M4 26h24M16 26V7M7 7h18M7 7l-4 9h8zM25 7l-4 9h8z"/>',
@@ -872,6 +903,58 @@ pl:{batt:["Akumulator trakcyjny","Wysokonapięciowy pakiet hybrydy, zasila silni
   aero:["Aerodynamika","Mniejszy opór, większy docisk, wyższa prędkość maksymalna","Pakiet aero i spoiler zamontowane."],
   launch:["Launch control","Trzyma obroty na starcie i nie daje kołom się zerwać","Launch control włączony: start jak z armaty."]}};
 for(const k of ['ru','en','pl']){Object.assign(L[k],X[k]);Object.assign(L[k].p,XP[k])}}
+/* тексты второй пачки апгрейдов */
+{const P2={
+ru:{tbody:["Дроссель 90 мм","Большая заслонка: мотор вдыхает больше воздуха","Новый дроссель. Мотор дышит полной грудью."],
+  pulley:["Облегчённые шкивы","Навесное крутится легче, меньше мощности уходит на генератор и помпу","Лёгкие шкивы на месте, мотор крутится охотнее."],
+  studs:["Шпильки ГБЦ","Голову не сорвёт: мотор изнашивается медленнее","Шпильки затянуты моментом. Прокладке больше не страшно."],
+  crank:["Коленвал из заготовки","Точёный вал с ножевыми противовесами: легче и крепче литого","Новый коленвал. Крутится легко, как волчок."],
+  damper:["Демпфер крутильных колебаний","Гасит вибрации коленвала, мотор живёт на высоких оборотах","Демпфер стоит, вал больше не звенит."],
+  bov:["Блоу-офф","Сбрасывает наддув на сбросе газа: турбина не тормозит, и звучит громко","Пшшш! Блоу-офф поставлен."],
+  ceramic:["Керамическое покрытие","Керамика на коллекторе и днищах поршней держит жар внутри","Коллектор в керамике, под капотом стало прохладнее."],
+  wgate:["Внешний вестгейт","Отдельная труба сброса в атмосферу: наддув держится ровно, а на отсечке стреляет","Вестгейт с трубой в небо. Соседи оценят."],
+  wire:["Проводка Mil-Spec","Гоночная коса в оплётке: искра и форсунки без помех","Новая проводка. Ни одного глюка."],
+  ice:["Ледяной бак","Ящик со льдом охлаждает наддув перед заездом","Лёд засыпан. Наддув холодный, как пиво."],
+  sleeves:["Гильзы","Стальные гильзы держат огромное давление в цилиндрах","Гильзы запрессованы. Блок выдержит что угодно."],
+  mag:["Магнето","Зажигание без аккумулятора, как у драгстеров: искра на любых оборотах","Магнето крутится, свечи жарят в полную."],
+  diff:["Блокировка дифференциала","Оба ведущих колеса тянут вместе, меньше пробуксовка на старте","Дифференциал заблокирован."],
+  drive:["Облегчённая трансмиссия","Карданы и полуоси из карбона: меньше потерь от мотора до колёс","Трансмиссия облегчена, до колёс доходит больше."],
+  buyer:["Снабженец","Сам покупает самый дешёвый апгрейд, свап не трогает. Слушается кнопки «Авто»","Снабженец на складе. Деньги без дела лежать не будут."]},
+en:{tbody:["90 mm throttle body","A bigger butterfly: the engine breathes more air","New throttle body. The engine takes a deep breath."],
+  pulley:["Underdrive pulleys","Accessories spin easier, less power lost to the alternator and water pump","Light pulleys on, the engine revs more eagerly."],
+  studs:["Head studs","The head stays put: the engine wears slower","Studs torqued down. The gasket isn't scared any more."],
+  crank:["Billet crankshaft","Machined crank with knife-edged counterweights, lighter and stronger than cast","New crank. Spins like a top."],
+  damper:["Harmonic damper","Calms crank vibration so the engine lives at high revs","Damper fitted, the crank stopped ringing."],
+  bov:["Blow-off valve","Vents boost when you lift so the turbo keeps spinning, and it's loud","Pssshh! Blow-off valve fitted."],
+  ceramic:["Ceramic coating","Ceramic on the manifold and piston crowns keeps the heat inside","Manifold coated, cooler under the hood."],
+  wgate:["External wastegate","A separate screamer pipe: steady boost, and it bangs on the limiter","Wastegate with a pipe to the sky. The neighbours will love it."],
+  wire:["Mil-spec harness","Braided race loom: clean spark and injector signals","New wiring. Not a single glitch."],
+  ice:["Ice tank","An ice box that chills the charge air before a run","Ice loaded. Boost as cold as a beer."],
+  sleeves:["Cylinder sleeves","Steel sleeves hold huge cylinder pressure","Sleeves pressed in. The block will take anything."],
+  mag:["Magneto","Battery-free ignition like a dragster: spark at any rpm","Magneto spinning, the plugs are on fire."],
+  diff:["Locking differential","Both driven wheels pull together, less wheelspin at launch","Diff locked."],
+  drive:["Lightweight driveline","Carbon driveshafts and axles: less loss between engine and wheels","Driveline lightened, more power reaches the wheels."],
+  buyer:["Parts buyer","Buys the cheapest upgrade by himself, never the swap. Follows the Auto button","The parts buyer is in. Money won't sit idle."]},
+pl:{tbody:["Przepustnica 90 mm","Większa przepustnica: silnik łapie więcej powietrza","Nowa przepustnica. Silnik oddycha pełną piersią."],
+  pulley:["Lekkie koła pasowe","Osprzęt kręci się lżej, mniej mocy ucieka na alternator i pompę","Lekkie koła pasowe, silnik chętniej wchodzi na obroty."],
+  studs:["Szpilki głowicy","Głowica nie puści: silnik zużywa się wolniej","Szpilki dokręcone momentem. Uszczelka się już nie boi."],
+  crank:["Wał z litego kęsa","Frezowany wał z nożowymi przeciwwagami, lżejszy i mocniejszy od odlewu","Nowy wał. Kręci się jak bąk."],
+  damper:["Tłumik drgań skrętnych","Gasi drgania wału, silnik żyje na wysokich obrotach","Tłumik zamontowany, wał przestał dzwonić."],
+  bov:["Blow-off","Upuszcza doładowanie przy odpuszczaniu gazu, turbina się nie dławi, a do tego głośno","Psssz! Blow-off zamontowany."],
+  ceramic:["Powłoka ceramiczna","Ceramika na kolektorze i denkach tłoków trzyma ciepło w środku","Kolektor w ceramice, pod maską chłodniej."],
+  wgate:["Zewnętrzny wastegate","Osobna rura upustowa: równe doładowanie i strzały na odcięciu","Wastegate z rurą do nieba. Sąsiedzi docenią."],
+  wire:["Wiązka Mil-Spec","Wyścigowa wiązka w oplocie: czysta iskra i sterowanie wtryskiem","Nowa wiązka. Zero błędów."],
+  ice:["Zbiornik z lodem","Skrzynia z lodem chłodzi doładowanie przed przejazdem","Lód wsypany. Doładowanie zimne jak piwo."],
+  sleeves:["Tuleje cylindrów","Stalowe tuleje trzymają ogromne ciśnienie w cylindrach","Tuleje wciśnięte. Blok wytrzyma wszystko."],
+  mag:["Iskrownik","Zapłon bez akumulatora jak w dragsterze: iskra na każdych obrotach","Iskrownik kręci się, świece walą pełną mocą."],
+  diff:["Blokada mechanizmu różnicowego","Oba koła napędowe ciągną razem, mniej buksowania na starcie","Dyfer zablokowany."],
+  drive:["Lekki układ napędowy","Wały i półosie z karbonu: mniej strat między silnikiem a kołami","Napęd odchudzony, do kół dociera więcej."],
+  buyer:["Zaopatrzeniowiec","Sam kupuje najtańsze ulepszenie, swapu nie rusza. Słucha przycisku Auto","Zaopatrzeniowiec w magazynie. Pieniądze nie będą leżeć bezczynnie."]}};
+const E2={
+ru:{effWr:p=>`Износ медленнее на ${p}%`,effWr0:'Мотор изнашивается как обычно',effBuyer:x=>`Покупает раз в ${x} с`,effBuyerOff:'Выключен кнопкой «Авто»',effBuyer0:'Будет покупать сам',effDiff:p=>`Сцепление +${p}%`,effDrive:p=>`КПД трансмиссии ${p}%`},
+en:{effWr:p=>`Wears ${p}% slower`,effWr0:'Normal wear',effBuyer:x=>`Buys every ${x}s`,effBuyerOff:'Switched off with the Auto button',effBuyer0:'Will buy by himself',effDiff:p=>`Grip +${p}%`,effDrive:p=>`Driveline efficiency ${p}%`},
+pl:{effWr:p=>`Zużycie wolniejsze o ${p}%`,effWr0:'Normalne zużycie',effBuyer:x=>`Kupuje co ${x} s`,effBuyerOff:'Wyłączony przyciskiem Auto',effBuyer0:'Będzie kupował sam',effDiff:p=>`Przyczepność +${p}%`,effDrive:p=>`Sprawność napędu ${p}%`}};
+for(const k of ['ru','en','pl']){Object.assign(L[k].p,P2[k]);Object.assign(L[k],E2[k])}}
 let LG='en';
 const t=(k,...a)=>{const v=L[LG][k]??L.en[k];return typeof v==='function'?v(...a):v};
 const pn=(id,i)=>L[LG].p[id][i];
@@ -907,7 +990,7 @@ const wSum=()=>hpOpen().reduce((a,p)=>a+p.w,0)||1;
 const prog=p=>{const lo=lstart(p),hi=ncap(p);return hi>lo?Math.min(1,Math.max(0,(lv(p.id)-lo)/(hi-lo))):0};
 const Q=()=>hpOpen().reduce((a,p)=>a+p.w*prog(p),0)/wSum();
 /* сверх полной сборки каждый уровень умножает мощность на (1+RHO·w) */
-const RHO=.0016;
+const RHO=.0013;
 const xtra=p=>endless()?Math.max(0,lv(p.id)-ncap(p)):0;
 const hpM=()=>endless()?Math.exp(hpOpen().reduce((a,p)=>a+xtra(p)*Math.log(1+RHO*p.w),0)):1;
 const hpLin=()=>{const s=st();return s.st+(s.mx-s.st)*Q()};
@@ -924,7 +1007,7 @@ const nCd=()=>[45,45,35,25,15][Math.min(4,lv('anos'))];
 const base=()=>hp()*st().K*repM()*(1+.04*lv('shine'))*garM()*achM()*(1+.1*skl('b1'))*wearM();
 const income=()=>base()*(nosOn()?3:1)*(S.brk?.2:1);
 const clickVal=()=>base()*(1+.06*lv('plugs'));
-const coolK=()=>.12+.05*lv('rad')+.02*lv('ic')+.04*lv('oilc');
+const coolK=()=>.12+.05*lv('rad')+.02*lv('ic')+.04*lv('oilc')+.03*lv('ceramic')+.05*lv('ice');
 const nDur=()=>5+3*lv('nitro');
 /* педаль газа: +5% хода за уровень, на 20-м уровне мотор висит в отсечке */
 const pedal=()=>Math.min(1,lv('auto')*.05);
@@ -1012,7 +1095,7 @@ function toggleAuto(){if(!lv('auto'))return;S.autoOn=!S.autoOn;R.hold=false;R.th
 const needOf=p=>((p.k==='legs'||p.k==='thermo')&&!lv('auto'))||(p.k==='anos'&&!lv('nitro'));
 const NOS_U=PARTS.find(p=>p.id==='nitro').u;
 const autoList=()=>AUTO.filter(a=>a.id!=='anos'||S.stage>=NOS_U||lv('anos')>0);
-const POS={coils:[450,96],port:[450,140],valves:[450,150],oilc:[110,221],meth:[272,450],shine:[450,78],fuel:[316,452],als:[846,440],itb:[450,16],dry:[107,296],blower:[450,13],mech:[50,96],plugs:[450,150],intake:[250,40],rad:[50,300],exhaust:[846,440],inj:[450,140],nitro:[710,488],anos:[650,470],cams:[450,98],forged:[450,230],ecu:[143,448],stroker:[450,338],rods:[450,300],thermo:[50,300],legs:[450,20]};
+const POS={coils:[450,96],port:[450,140],valves:[450,150],oilc:[110,221],meth:[272,450],shine:[450,78],fuel:[316,452],als:[846,440],itb:[450,16],dry:[107,296],blower:[450,13],mech:[50,96],plugs:[450,150],intake:[250,40],rad:[50,300],exhaust:[846,440],inj:[450,140],nitro:[710,488],anos:[650,470],tbody:[400,36],pulley:[220,338],studs:[450,121],crank:[450,338],damper:[220,338],bov:[700,92],ceramic:[640,150],wgate:[760,140],wire:[450,112],ice:[230,488],sleeves:[450,230],mag:[700,90],diff:[450,220],drive:[450,220],buyer:[60,120],cams:[450,98],forged:[450,230],ecu:[143,448],stroker:[450,338],rods:[450,300],thermo:[50,300],legs:[450,20]};
 function buy(id){
   const p=ALL.find(q=>q.id===id);if(!p||!room(p))return;
   if(needOf(p))return;
@@ -1064,6 +1147,9 @@ function buyAll(){
   for(const id of ids){const e=RE[id];if(e){e.row.classList.remove('bump');void e.row.offsetWidth;e.row.classList.add('bump')}}
   refresh();
 }
+function autoBuy(){const lv0={...S.lv},r=bulkRun(1,true);if(!r.n)return;const id=Object.keys(r.got)[0];if(!lv0[id])toast(pn(id,2));if(id==='auto')S.autoOn=true;
+  if(id==='anos'&&lv('anos')>=5){toast(t('nosInfT'));R.nitro=0;R.cd=0}
+  const e=RE[id];if(e){e.row.classList.remove('bump');void e.row.offsetWidth;e.row.classList.add('bump')}const [x,y]=POS[id]||[450,220];if(!calm)burst(x,y,6);refresh()}
 function swap(){
   const cur=st(),nx=ST[S.stage+1];if(!nx||!allMax()||S.money<cur.sw)return;
   const before=dynoState();
@@ -1285,6 +1371,9 @@ function draw(){
   }
   if((S.wear||0)>.25){c.fillStyle=`rgba(10,8,4,${Math.min(.7,(S.wear-.25)*1.1).toFixed(3)})`;c.beginPath();c.ellipse(450,476,30+(S.wear-.25)*BW*.7,5+(S.wear-.25)*6,0,0,7);c.fill();
     c.fillStyle='rgba(255,255,255,.12)';c.beginPath();c.ellipse(440,474,10+(S.wear-.25)*40,1.5,0,0,7);c.fill()}
+  if(lv('ice')){const ic3=tier('ice'),ix=190,iy=476,iw=80,ih=24;c.fillStyle=['','#e9eef2','#5cb6ff','#2f62c9','#d4a63c'][ic3];rr(ix,iy,iw,ih,5);c.fill();
+    c.fillStyle='#bfe3ff';rr(ix+4,iy+3,iw-8,8,3);c.fill();for(let k=0;k<6;k++){c.fillStyle='rgba(255,255,255,.9)';rr(ix+7+k*11,iy+2+(k%2)*2,8,6,2);c.fill()}
+    c.fillStyle=ic3>=2?'#fff':'#1b1d20';c.font='10px "Russo One",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('ICE',ix+iw/2,iy+17)}
   if(lv('batt')){const bt=tier('batt'),bw2=[0,100,124,146,166][bt],bx=380+(166-bw2)/2,by=478,soc=c01(R.soc??.6);
     c.fillStyle=bt===4?CARBON:lg(0,by,0,by+22,['#4a5057','#2b3036']);rr(bx,by,bw2,22,4);c.fill();
     c.fillStyle='#f08a1c';c.fillRect(bx,by+16,bw2,3);c.fillStyle='#14161a';for(let i=0;i<Math.floor((bw2-40)/13);i++)c.fillRect(bx+6+i*13,by+4,9,9);
@@ -1332,8 +1421,9 @@ function draw(){
   {const et=tier('exhaust'),pw=14+Math.min(ex,16)*.5+(s.inf?3:0),col=['#6d6158','#b3bac1','#d9dde1','#8c7cc0','#6a5fa6'][et],hi=['#93867b','#f2f4f6','#ffffff','#f0e4ff','#ffd9a8'][et];
    const man=turbo?[[x1+4,146],[x1+40,150],[tx-40,ty],[tx-22,ty]]:[[x1+4,146],[x1+40,150],[tx,180],[tx,ty+20]];
    const dy0=ty+(turbo?24:18),run=[[tx,dy0],[tx,428],[tx+14,440],[TIPX,440]],dual=et>=3,run2=[[tx+30,440],[tx+50,458],[TIPX,458]];
-   pipe(man,pw,col,hi);
-   if(lv('headers')){const ht=tier('headers'),hc2=['','#c9ced3','#9aa7c9','#8c7cc0','#e0b84a'][ht],np=Math.min(4,Math.max(2,nb));
+   const cerC=lv('ceramic')?['','#e9e4d8','#f1ede4','#cfc8b8','#2a2b2f'][tier('ceramic')]:null;
+   pipe(man,pw,cerC||col,cerC?'#ffffff':hi);
+   if(lv('headers')){const ht=tier('headers'),hc2=cerC||['','#c9ced3','#9aa7c9','#8c7cc0','#e0b84a'][ht],np=Math.min(4,Math.max(2,nb));
      for(let i=0;i<np;i++){const yy=126+i*9;pipe([[x1+2,yy],[x1+22,yy+2],[x1+40+i*3,148+i*2],[turbo?tx-40:tx-2,turbo?ty:176]],5,hc2,'#ffffff')}}
    pipe(run,pw,col,hi);
    if(dual)pipe(run2,pw*.8,col,hi);
@@ -1414,9 +1504,11 @@ function draw(){
   c.fillStyle='#0b0d0f';rr(x0-6,288,BW+12,92,8);c.fill();
   for(let i=0;i<=nb;i++){const bx=x0+cw*i;c.fillStyle='#596067';c.fillRect(bx-5,284,10,32);c.fillStyle=HATCH;c.fillRect(bx-5,284,10,32)}
   for(const k of cyl){c.fillStyle=lg(k.x-bore/2,0,k.x+bore/2,0,['#2e3338','#0f1114','#2e3338']);c.fillRect(k.x-bore/2,168,bore,122)}
-  c.lineCap='round';c.strokeStyle='#737b83';c.lineWidth=9;c.beginPath();c.moveTo(x0-34,yC);c.lineTo(x1+36,yC);c.stroke();
+  if(lv('sleeves')){const slc=['','#9aa1a8','#c9ced3','#8fabcf','#d4a63c'][tier('sleeves')];c.fillStyle=slc;for(const k of cyl){c.fillRect(k.x-bore/2-3,170,3,118);c.fillRect(k.x+bore/2,170,3,118);c.fillRect(k.x-bore/2-5,168,bore+10,3)}}
+  c.lineCap='round';c.strokeStyle=['#737b83','#9aa3ab','#d5d9de','#3a74e0','#e6bd4c'][tier('crank')];c.lineWidth=9;c.beginPath();c.moveTo(x0-34,yC);c.lineTo(x1+36,yC);c.stroke();
   const web=TC('stroker',['#4d545b','#b8923c','#a9b1b9','#2a2d32','#e6bd4c']);
   for(const k of cyl){circ(k.x-k.sn*CRx*.4,yC+k.cs*CRx*.55,CRx*.78,web);c.strokeStyle=web;c.lineWidth=12;c.beginPath();c.moveTo(k.x,yC);c.lineTo(k.cpx,k.cpy);c.stroke()}
+  if(lv('crank')){const ck=tier('crank');c.strokeStyle=['','#c9ced3','#ffffff','#9cc4ff','#ffe9a6'][ck];c.lineWidth=1.6+ck*.3;for(const k of cyl){const wx=k.x-k.sn*CRx*.4,wy=yC+k.cs*CRx*.55,ba=Math.atan2(wy-yC,wx-k.x);c.beginPath();c.arc(wx,wy,CRx*.78-1,ba-1.1,ba+1.1);c.stroke()}}
   const rw=Math.max(5,Math.min(11,bore*.17)),rt=tier('rods');
   c.strokeStyle=['#8b939b','#8fabcf','#bcd0ea','#2c2f35','#e0b84a'][rt];c.lineWidth=rw;
   for(const k of cyl){c.beginPath();c.moveTo(k.x,k.pinY);c.lineTo(k.cpx,k.cpy);c.stroke()}
@@ -1427,6 +1519,7 @@ function draw(){
     c.fillStyle=lg(px,0,px+pw,0,[['#6f767d','#cfd4d8','#7c838a'],['#8e99a6','#ffffff','#a5afba'],['#9fb3c8','#ffffff','#b5c6d8'],['#8e99a6','#ffffff','#a5afba'],['#a8802a','#ffe9a6','#b88f30']][ft]);
     rr(px,k.top,pw,38,[3,3,7,7]);c.fill();
     if(ft>=3){c.fillStyle='#34373c';rr(px,k.top,pw,5,[3,3,0,0]);c.fill()}
+    if(lv('ceramic')){c.fillStyle=['','#e9e4d8','#f1ede4','#cfc8b8','#2a2b2f'][tier('ceramic')];rr(px,k.top,pw,4,[3,3,0,0]);c.fill()}
     c.strokeStyle='rgba(0,0,0,.4)';c.lineWidth=1.2;c.beginPath();
     for(const d of [5,9,13]){c.moveTo(px+1,k.top+d);c.lineTo(px+pw-1,k.top+d)}c.stroke();
     circ(k.x,k.pinY,3.5,'#3d4349');
@@ -1482,6 +1575,14 @@ function draw(){
     }
   }
 
+  if(lv('studs')){const stt=tier('studs'),sc=['','#8d949b','#2c2f35','#c4241b','#d4a63c'][stt];for(const k of cyl)for(const sg of [-1,1]){circ(k.x+sg*bore*.44,121,3.4,sc);circ(k.x+sg*bore*.44,121,1.3,'#e9eef2')}}
+  if(lv('wire')){const wt2=tier('wire'),wc2=['','#1b1d20','#c4241b','#2f62c9','#d4a63c'][wt2];c.lineCap='round';c.strokeStyle=wc2;c.lineWidth=5;c.beginPath();c.moveTo(x0-10,111);c.lineTo(x1+10,111);c.stroke();
+    c.save();c.setLineDash([2,3]);c.strokeStyle='rgba(255,255,255,.28)';c.beginPath();c.moveTo(x0-10,111);c.lineTo(x1+10,111);c.stroke();c.restore();
+    c.lineWidth=2;for(const k of cyl){c.strokeStyle=wc2;c.beginPath();c.moveTo(k.x+bore*.22,111);c.lineTo(k.x+4,104);c.stroke();c.fillStyle='#9aa1a8';c.fillRect(k.x+bore*.22-2,109,4,4)}}
+  if(lv('mag')){const mt2=tier('mag'),mx4=x1+16,my4=78;c.strokeStyle='#ffcf33';c.lineWidth=2.2;for(const k of cyl){c.beginPath();c.moveTo(mx4+7,my4-8);c.quadraticCurveTo((mx4+k.x)/2,my4-30,k.x,96);c.stroke()}
+    c.fillStyle='#5d646b';c.fillRect(mx4+1,my4+20,12,14);c.fillStyle=['','#c4241b','#2f62c9','#1b1d20','#d4a63c'][mt2];rr(mx4-4,my4-8,22,30,5);c.fill();c.fillStyle='#e9eef2';c.fillRect(mx4-2,my4-4,18,3);
+    c.fillStyle='#1b1d20';c.font='8px "Russo One",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('MAG',mx4+7,my4+10)}
+
   // клапанные крышки, впуск
   const col=COVER[S.stage];
   for(let k=g.banks-1;k>=1;k--){const ox=cw*.32*k,yb=46-(k-1)*5,dk=.08*(k-1);c.fillStyle=lg(0,yb,0,yb+26,[shade(col,-.15-dk),shade(col,-.45-dk)]);rr(x0-12+ox,yb,BW+24,26,8);c.fill();
@@ -1501,9 +1602,9 @@ function draw(){
     for(const [cx2,dr] of [[439,1],[461,-1]]){c.save();c.translate(cx2,13);c.rotate(R.spin*.3*dr);c.fillStyle=bt>=3?'#d4a63c':'#c9ced3';for(let k=0;k<3;k++){c.rotate(Math.PI*2/3);c.beginPath();c.ellipse(5,0,6,3,0,0,7);c.fill()}c.restore()}
     c.restore();
     const pxb=bx0-7;circ(pxb,13,9,'#5d646b');circ(pxb,13,5,'#2c3035');c.strokeStyle='#8d949b';c.lineWidth=2;c.beginPath();for(let k=0;k<3;k++){const q=R.A*Math.PI/90+k*2.094;c.moveTo(pxb,13);c.lineTo(pxb+Math.cos(q)*7,13+Math.sin(q)*7)}c.stroke()}
-  {const thr=dead?0:Math.min(1,rrpm),tbx=turbo?x1+6:x0-32;
-   c.fillStyle='#3a4047';rr(tbx,25,26,22,4);c.fill();
-   c.strokeStyle='#c9ced3';c.lineWidth=2;c.beginPath();const a=thr*Math.PI/2.4;c.moveTo(tbx+13-Math.cos(a)*7,36-Math.sin(a)*7);c.lineTo(tbx+13+Math.cos(a)*7,36+Math.sin(a)*7);c.stroke();
+  {const thr=dead?0:Math.min(1,rrpm),tbt=tier('tbody'),tw=26+tbt*4,th2=22+tbt*3,tbx=(turbo?x1+6:x0-32)-tbt*2;
+   c.fillStyle=['#3a4047','#9aa1a8','#d5d9de','#c4241b','#d4a63c'][tbt];rr(tbx,36-th2/2,tw,th2,4);c.fill();if(tbt)circ(tbx+tw/2,36,th2*.38,'#14161a');
+   c.strokeStyle='#c9ced3';c.lineWidth=2+tbt*.5;c.beginPath();const a=thr*Math.PI/2.4,bl=7+tbt*1.5;c.moveTo(tbx+tw/2-Math.cos(a)*bl,36-Math.sin(a)*bl);c.lineTo(tbx+tw/2+Math.cos(a)*bl,36+Math.sin(a)*bl);c.stroke();
    if(lv('auto')){const bx=tbx+3,on=S.autoOn&&!dead;
      c.fillStyle='#9aa1a8';c.fillRect(bx+9,14,3,6+R.push*5);
      const lt=tier('legs');if(lt){const ww=6+lt*3;c.fillStyle=['','#5d646b','#2c2f35','#c4241b','#d4a63c'][lt];rr(bx+10.5-ww/2,15+R.push*3,ww,4,1.5);c.fill()}
@@ -1529,11 +1630,15 @@ function draw(){
   {const px=x0-34,a=R.A*Math.PI/180;
    c.strokeStyle='#121315';c.lineWidth=6;rr(px-21,76,42,yC+24-76,21);c.stroke();
    c.save();c.setLineDash([3,4]);c.lineDashOffset=-R.A*.35;c.strokeStyle='#40464c';c.lineWidth=2;rr(px-21,76,42,yC+24-76,21);c.stroke();c.restore();
+   const plt=tier('pulley'),plc=['#5d646b','#9aa1a8','#c4241b','#2f62c9','#d4a63c'][plt];
    for(const [yy,r,aa] of [[yC,20,a],[98,17,a/2]]){
-     circ(px,yy,r,'#5d646b');circ(px,yy,r-4,'#2c3035');
+     circ(px,yy,r,plc);circ(px,yy,r-4,'#2c3035');
+     if(plt>=2)for(let k=0;k<5;k++){const q=aa+k*1.2566+.6;circ(px+Math.cos(q)*(r-9),yy+Math.sin(q)*(r-9),2,'#15171a')}
      c.strokeStyle='#8d949b';c.lineWidth=3;c.beginPath();for(let k=0;k<3;k++){const q=aa+k*2.094;c.moveTo(px,yy);c.lineTo(px+Math.cos(q)*(r-5),yy+Math.sin(q)*(r-5))}c.stroke();
      circ(px,yy,4,'#bcc3c9');
    }
+   if(lv('damper')){const dmt=tier('damper');c.strokeStyle=['','#c4241b','#2f62c9','#8a5cff','#d4a63c'][dmt];c.lineWidth=5;c.beginPath();c.arc(px,yC,24,0,7);c.stroke();
+     c.strokeStyle='#e9eef2';c.lineWidth=1.2;c.beginPath();for(let k=0;k<12;k++){const q=a+k*.5236;c.moveTo(px+Math.cos(q)*22,yC+Math.sin(q)*22);c.lineTo(px+Math.cos(q)*26,yC+Math.sin(q)*26)}c.stroke()}
    if(lv('vvt')){const vt=tier('vvt'),vcl=['','#5d646b','#c4241b','#2f62c9','#d4a63c'][vt];c.strokeStyle=vcl;c.lineWidth=4;c.beginPath();c.arc(px,98,11,0,7);c.stroke();
      for(let k=0;k<4;k++){const q=a/2+k*1.571+Math.sin(R.t*2)*.3*Math.min(1,R.rpm/st().rl);circ(px+Math.cos(q)*11,98+Math.sin(q)*11,2.2,'#eef1f4')}}
    const fxw=x1+36,fwt=tier('fly'),fwr=38-fwt*1.5;circ(fxw,yC,fwr,['#5f666d','#9aa3ab','#c9ced3','#8fa7c4','#2a2d32'][fwt]);circ(fxw,yC,fwr-8,['#7a8189','#b9c0c7','#e3e7ea','#a9bfdc','#3a3d42'][fwt]);
@@ -1557,6 +1662,7 @@ function draw(){
     const L=lv('turbo'),cy2=ty-58,icOn=lv('ic')>0,heat=dead?0:Math.max(0,rrpm-.4)*1.3;
     const cp=icOn?[[tx,cy2-20],[tx,62]]:[[tx,cy2-20],[tx,48],[tx-12,36],[x1+30,36]];
     pipe(cp,12,'#b9c0c7','#f2f4f6');
+    if(lv('bov')){const bt2=tier('bov');c.fillStyle='#5d646b';c.fillRect(tx+5,88,8,8);c.fillStyle=['','#9aa1a8','#2f62c9','#c4241b','#d4a63c'][bt2];rr(tx+11,80,13+bt2,20,5);c.fill();c.fillStyle='rgba(255,255,255,.35)';c.fillRect(tx+13,83,3,14)}
     if(icOn)pipe([[x1+42,36],[x1+30,36]],12,'#b9c0c7','#f2f4f6');
     if(!dead){c.save();c.setLineDash([5,9]);c.lineDashOffset=-R.t*160*Math.max(.2,rrpm);c.strokeStyle='rgba(120,200,255,.75)';c.lineWidth=3;path(cp);c.stroke();c.restore()}
     if(icOn){
@@ -1588,6 +1694,9 @@ function draw(){
       if(heat>0){c.fillStyle=`rgba(255,80,20,${Math.min(.6,heat)})`;c.beginPath();c.arc(t2x,t2y,18,0,7);c.fill()}
       circ(t2x,t2y,8,'#141517');c.save();c.translate(t2x,t2y);c.rotate(R.spin*1.1);c.strokeStyle='#c9ced3';c.lineWidth=1.3;c.beginPath();
       for(let k=0;k<7;k++){c.rotate(Math.PI*2/7);c.moveTo(2,0);c.lineTo(7,2.5)}c.stroke();c.restore()}
+    if(lv('wgate')){const wt=tier('wgate'),wc=['','#b9c0c7','#d9dde1','#8c7cc0','#6a5fa6'][wt];pipe([[tx+20,ty-4],[tx+50,ty-24],[tx+50,116]],9,wc,'#ffffff');
+      c.fillStyle='#14161a';c.beginPath();c.ellipse(tx+50,115,4.5,2,0,0,7);c.fill();
+      if(!dead&&(R.lim||rrpm>.88)){c.fillStyle=nos?'rgba(140,170,255,.75)':'rgba(255,170,60,.75)';c.beginPath();c.ellipse(tx+50,104-rnd(0,6),3.5,8+rnd(0,10),0,0,7);c.fill()}}
     if(lv('eturbo')){const et3=tier('eturbo'),ey=(cy2+ty)/2;c.fillStyle=lg(tx-15,0,tx+15,0,['#6e757c','#2b3036']);rr(tx-15,ey-11,30,22,5);c.fill();
       c.fillStyle='#f08a1c';c.fillRect(tx-15,ey-2,30,4);if(et3>=3){c.fillStyle='#5cb6ff';c.fillRect(tx-15,ey-9,30,2)}
       c.strokeStyle='#f08a1c';c.lineWidth=3;c.beginPath();c.moveTo(tx+15,ey);c.quadraticCurveTo(tx+34,ey,tx+36,ey+18);c.stroke();c.fillStyle='#1b1d20';c.fillRect(tx+32,ey+16,8,8);
@@ -1641,10 +1750,10 @@ function vDrag(o){const P=o.eta*o.P*.97;let lo=.5,hi=3000;for(let i=0;i<60;i++){
 /* k: 'cur' — как сейчас прокачано, 'stock' — с завода, 'built' — полная сборка шасси */
 function vstats(k,hpv,s){
   s=s??S.stage;const V=VEH[s],E=ST[s],q=id=>k==='stock'?0:k==='built'?1:chP(id,s),mix=(a,x)=>a[0]+(a[1]-a[0])*x;
-  const Q={t:q('tires'),g:q('gbox'),d:q('diet'),s:q('susp'),a:q('aero'),l:q('launch')};
-  const o={type:V.t,P:Math.max(.5,hpv)*745.7,hp:hpv,m:mix(V.m,Q.d),mu:mix(V.mu,Q.t),cd:mix(V.cd,Q.a),df:V.df*Q.a,n:Math.max(1,Math.round(mix(V.g,Q.g))),sh:mix(V.sh,Q.g),
+  const Q={t:q('tires'),g:q('gbox'),d:q('diet'),s:q('susp'),a:q('aero'),l:q('launch'),f:q('diff'),r:q('drive')};
+  const o={type:V.t,P:Math.max(.5,hpv)*745.7,hp:hpv,m:mix(V.m,Q.d),mu:mix(V.mu,Q.t)*(1+.15*Q.f),cd:mix(V.cd,Q.a),df:V.df*Q.a,n:Math.max(1,Math.round(mix(V.g,Q.g))),sh:mix(V.sh,Q.g),
     r:V.r,sp:V.sp,wd:V.wd,tr:V.tr*(1+.7*Q.s),crr:V.crr,bk:V.bk,rl:E.rl,dz:!!E.d,lr:.42+.3*Q.l,tc:Q.l,wl:.85+.45*Q.s,Q,
-    auto:k!=='cur'||Q.g>=1||skl('r4')>0,eta:V.bk?.9:.86};
+    auto:k!=='cur'||Q.g>=1||skl('r4')>0,eta:(V.bk?.9:.86)+.05*Q.r};
   o.vd=vDrag(o);o.vg=Math.min(o.vd*1.06,V.vc?mix(V.vc,Q.g)/3.6:1e9);o.vmax=Math.min(o.vd,o.vg);
   const Gt=(o.rl*Math.PI/30)*o.r/o.vg;o.G=[];for(let i=0;i<o.n;i++)o.G.push(o.n>1?Gt*o.sp**((o.n-1-i)/(o.n-1)):Gt);
   return o;
@@ -1986,7 +2095,7 @@ const svcCost=()=>base()/wearM()*(10+40*(S.wear||0));
 const fixCost=()=>base()/wearM()*60;
 function wearTick(dt){
   if(R.stall>0||S.brk)return;
-  const u=Math.min(1,R.rpm/st().rl),rate=(.00025+.0012*u*u+(R.lim?.0008:0)+(nosOn()?.0006:0))*(1-.15*skl('b4'));
+  const u=Math.min(1,R.rpm/st().rl),rate=(.00025+.0012*u*u+(R.lim?.0008:0)+(nosOn()?.0006:0))*(1-.15*skl('b4'))/(1+.05*lv('studs'));
   S.wear=Math.min(1,(S.wear||0)+rate*dt);
   if(S.wear>=1||(S.wear>.85&&Math.random()<dt*.01)){breakEngine();return}
   const m=lv('mech');if(m>=3&&S.wear>(m>=5?.3:.6))service(true);
@@ -2115,7 +2224,9 @@ function eff(p){
     case 'als':return l?t('effAls',fx(limV())):t('effAls0');
     case 'mech':return t('effMech2',Math.round(offFrac()*100),offH(),t('mechA')[l]);
     case 'ch':{const o=R.cv||curV();switch(p.id){case 'tires':return t('effTires',o.mu);case 'gbox':return t('effGbox',o.n,o.sh,o.Q.g>=1);case 'diet':return t('effDiet',o.m);
-      case 'susp':return t('effSusp',Math.round(o.Q.s*70));case 'aero':return t('effAero',o.cd,o.df);case 'launch':return t('effLaunch',(Math.round(o.rl*o.lr/100)*100).toLocaleString(L[LG].loc))}return ''}
+      case 'susp':return t('effSusp',Math.round(o.Q.s*70));case 'aero':return t('effAero',o.cd,o.df);case 'launch':return t('effLaunch',(Math.round(o.rl*o.lr/100)*100).toLocaleString(L[LG].loc));case 'diff':return t('effDiff',Math.round(o.Q.f*15));case 'drive':return t('effDrive',Math.round(o.eta*100))}return ''}
+    case 'wr':return l?t('effWr',Math.round((1-1/(1+.05*l))*100)):t('effWr0');
+    case 'buyer':return !l?t('effBuyer0'):!S.autoOn?t('effBuyerOff'):t('effBuyer',fx([0,4,2,1,.25][Math.min(4,l)]));
     case 'shine':return l?t('effShine',4*l):t('effShine0');
     case 'cool':return l?t('effCool',fx(coolK()/.12)):t('effCool0');
     case 'nitro':return !l?t('effNos0'):nosInf()?t('effAnosMax'):t('effNos',nDur(),nCd());
@@ -2277,6 +2388,7 @@ function loop(now){
   R.temp+=(88-R.temp)*Math.min(1,dt*coolK()*(R.stall>0?2.4:1));
   R.nitro=Math.max(0,R.nitro-dt);R.cd=Math.max(0,R.cd-dt);
   wearTick(dt);
+  if(lv('buyer')&&S.autoOn&&!RC.on){R.byT=(R.byT||0)+dt;if(R.byT>=[0,4,2,1,.25][Math.min(4,lv('buyer'))]){R.byT=0;autoBuy()}}
   if(lv('batt')){const reg=R.prev>R.rpm+3;R.soc=c01((R.soc??.6)+(reg?dt*(.2+.15*tier('kers')):R.thr>.5?-dt*.05:dt*.02))}
   if(lv('anos')&&!nosInf()&&R.nitro<=0&&R.cd<=0&&R.stall<=0)nitro(true);
   if(nosOn()&&Math.random()<dt*(nosInf()?5:3)){const k=Math.floor(rnd(0,nosCount())),bw=nosCount()===1?140:92;puff('steam',nosX(k)+bw+8,rnd(474,480),rnd(-6,14),rnd(-40,-20),rnd(2,3),rnd(.5,.9))}
@@ -2289,7 +2401,8 @@ function loop(now){
     if(nosOn())R.flame=Math.max(R.flame,rnd(.35,.6));
     if(R.prev>R.rpm+4&&R.rpm>rl*.55&&Math.random()<dt*2.5){R.flame=Math.max(R.flame,.5);bang()}
   }
-  if(lv('turbo')&&R.stall<=0&&!S.brk&&!RC.on&&R.prev>R.rpm+5&&R.rpm>rl*.5&&Math.random()<dt*1.5){const bx=geo().x1+107;for(let i=0;i<6;i++)puff('steam',bx,92,rnd(-25,35),rnd(-55,-20),rnd(2,4),rnd(.4,.8));bov()}
+  if(lv('turbo')&&R.stall<=0&&!S.brk&&!RC.on&&R.prev>R.rpm+5&&R.rpm>rl*.5&&Math.random()<dt*1.5){const bx=geo().x1+(lv('bov')?120:107),n=lv('bov')?12+2*tier('bov'):6;for(let i=0;i<n;i++)puff('steam',bx,90,rnd(-10,50),rnd(-60,-20),rnd(2,5),rnd(.4,.9));bov()}
+  if(lv('ice')&&Math.random()<dt*2.5)puff('steam',rnd(196,264),474,rnd(-6,6),rnd(-22,-10),rnd(2,4),rnd(.8,1.5));
   R.prev=R.rpm;
   for(let i=HL.length-1;i>=0;i--){HL[i].t+=dt*1.3;if(HL[i].t>=1)HL.splice(i,1)}
   if(DY.anim<1){DY.anim=Math.min(1,DY.anim+dt*1.5);drawDyno()}
