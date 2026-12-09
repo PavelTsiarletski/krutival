@@ -113,6 +113,31 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--cy);outline-offset:
 .foot .bar .ghost{height:36px}
 .foot p{margin:0;font-size:12.5px;color:var(--mute)}
 .foot a{color:var(--cy)}
+.ctrl{grid-template-columns:minmax(0,1fr) auto auto}
+.oc{display:grid;grid-template-columns:44px minmax(76px,auto) 44px;align-items:center;gap:4px;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:0 8px;height:64px}
+.oc button{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--pan2);font-size:22px;font-weight:800}
+.oc button:disabled{opacity:.4;cursor:default}
+.oc div{text-align:center;line-height:1.15}.oc small{display:block;font-size:11px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.oc b{display:block;font-family:"JetBrains Mono",monospace;font-size:18px;color:var(--acc)}.oc i{display:block;font-style:normal;font-size:11px;color:var(--mute)}
+.oc.warn b{color:var(--yel)}.oc.bad b{color:var(--bad)}.oc.bad{border-color:#6a2a2a}
+.pwr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.meter{background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.meter small{display:block;font-size:11.5px;color:var(--mute);font-weight:700}.meter b{font-family:"JetBrains Mono",monospace;font-size:13px;white-space:nowrap}
+.meter i{display:block;height:4px;border-radius:2px;background:#0b0f12;margin-top:4px;overflow:hidden}.meter i u{display:block;height:100%;width:0;background:var(--acc)}
+.meter.hot i u{background:var(--yel)}.meter.bad i u{background:var(--bad)}.meter.bad b{color:var(--bad)}
+.warn{margin:0;background:#2a1414;border:1px solid #6a2a2a;color:#ffb3a8;border-radius:10px;padding:8px 10px;font-size:13.5px;font-weight:700}
+.hwc{background:var(--pan2);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.hwh{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;align-items:start}
+.hwh svg{width:38px;height:38px;fill:none;stroke:var(--cy);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;background:#0f1519;border-radius:9px;padding:5px}
+.hwh b{font-size:15px}.hwh .lv{color:var(--yel);font-size:12px;font-weight:800;margin-left:6px}.hwh small{display:block;font-size:12.5px;color:var(--mute);line-height:1.35}.hwh .cur{color:var(--ink);font-weight:700}.hwh .ef{color:#cfe9dc}
+.hwn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:#132a20;border:1px solid #1f5a3f;border-radius:10px;padding:8px 10px}.hwn small{font-size:13px;color:#cfe9dc;font-weight:700}
+.hwc .row{background:var(--pan)}
+.mons{display:flex;gap:4px;margin-top:4px}.mons i{width:22px;height:14px;border-radius:3px;border:1px solid var(--line);background:#0b0f12}.mons i.on{background:var(--cy);border-color:var(--cy)}
+.recb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px}.recb .ghost{height:56px;min-width:70px;font-size:16px}
+#hwcol .cgrid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+#hwf .ghost{height:32px;padding:0 10px;font-size:13px}
+@media (max-width:600px){.tabs button{padding:10px 8px;font-size:14.5px}.meter{padding:5px 6px}.meter b{font-size:10.5px;white-space:normal}.meter small{font-size:10.5px}}
+@media (max-width:600px){.ctrl{grid-template-columns:1fr 1fr}.gas{grid-column:1/-1}}
 @media (max-width:900px){
   body{display:block}
   .wrap{display:block}
@@ -121,7 +146,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--cy);outline-offset:
   .hud{grid-template-columns:repeat(2,minmax(0,1fr))}
   .gas{height:58px}.nos{height:58px;min-width:120px}
 }
-@media (max-width:480px){.toast{font-size:12px;padding:4px 8px}.toast:nth-child(n+3){display:none}.hint{font-size:11.5px}.card{grid-template-columns:1fr}.card .buy{width:100%}.row{grid-template-columns:32px minmax(0,1fr)}.row .buy{grid-column:1/-1;width:100%}.row svg{width:32px;height:32px}.opp{grid-template-columns:1fr}.opp .buy{width:100%}.brand span{display:none}}
+@media (max-width:480px){.toast{font-size:12px;padding:4px 8px}.toast:nth-child(n+3){display:none}.hint{font-size:11.5px}.card{grid-template-columns:1fr}.card .buy{width:100%}.row{grid-template-columns:32px minmax(0,1fr)}.row .buy{grid-column:1/-1;width:100%}.row svg{width:32px;height:32px}.opp{grid-template-columns:1fr}.opp .buy{width:100%}.hwn{grid-template-columns:1fr}.hwn .buy{width:100%}.brand span{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -144,13 +169,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--cy);outline-offset:
       <div class="g" id="gLd"><small data-t="gLd"></small><b id="vLd">0</b><i><u id="bLd"></u></i></div>
       <div class="g" id="gPf"><small data-t="gPf"></small><b id="vPf">0</b><i><u id="bPf"></u></i></div>
     </div>
-    <div class="ctrl"><button class="gas disp" id="gas" data-t="gas"></button><button class="nos" id="turbo"><span data-t="turbo"></span><small id="turboS"></small></button></div>
+    <div class="ctrl"><button class="gas disp" id="gas" data-t="gas"></button><div class="oc" id="ocBox"><button id="ocDn" aria-label="−">−</button><div><small data-t="ocL"></small><b id="ocV">±0%</b><i id="ocS"></i></div><button id="ocUp" aria-label="+">+</button></div><button class="nos" id="turbo"><span data-t="turbo"></span><small id="turboS"></small></button></div>
     <p class="facts" id="facts"></p>
-    <div class="stats"><span><span data-t="sRep"></span> <b class="num" id="sRep">0</b></span><span><span data-t="sCol"></span> <b class="num" id="sCol">0</b></span><span><span data-t="sAch"></span> <b class="num" id="sAch">0</b></span><span><span data-t="sClk"></span> <b class="num" id="sClicks">0</b></span></div>
+    <div class="stats"><span><span data-t="sRep"></span> <b class="num" id="sRep">0</b></span><span><span data-t="sCol"></span> <b class="num" id="sCol">0</b></span><span><span data-t="sAch"></span> <b class="num" id="sAch">0</b></span><span><span data-t="sClk"></span> <b class="num" id="sClicks">0</b></span><span><span data-t="sPwr"></span> <b class="num" id="sPwr">—</b></span></div>
   </section>
   <aside class="shop">
     <div class="tabs" role="tablist" id="tabs">
       <button role="tab" data-tab="build" aria-selected="true"><span data-t="tabBuild"></span><b id="bBuild"></b></button>
+      <button role="tab" data-tab="hw" aria-selected="false"><span data-t="tabHw"></span><b id="bHw"></b></button>
       <button role="tab" data-tab="test" aria-selected="false"><span data-t="tabTest"></span><b id="bTest"></b></button>
       <button role="tab" data-tab="col" aria-selected="false"><span data-t="tabCol"></span><b id="bCol"></b></button>
       <button role="tab" data-tab="ach" aria-selected="false"><span data-t="tabAch"></span><b id="bAch"></b></button>
@@ -161,13 +187,20 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--cy);outline-offset:
       <div id="rows"></div>
       <div class="card rb" id="rbc"><div><h3 data-t="rbH"></h3><p id="rbp"></p></div><button class="buy" id="rbb"><span data-t="rbBtn"></span><small id="rbg"></small></button></div>
     </section>
+    <section class="tabp" id="tp-hw" hidden>
+      <div class="pwr"><div class="meter" id="mPsu"><small data-t="pwrPsu"></small><b></b><i><u></u></i></div><div class="meter" id="mGrid"><small data-t="pwrGrid"></small><b></b><i><u></u></i></div><div class="meter" id="mGpu"><small data-t="pwrGpu"></small><b></b><i><u></u></i></div></div>
+      <p class="warn" id="pwrWarn" hidden></p>
+      <div class="bar" id="hwf"></div>
+      <div class="bar"><span class="lbl" data-t="buyN"></span><button class="ghost" data-n="1">×1</button><button class="ghost" data-n="10">×10</button><button class="ghost" data-n="0" data-t="max"></button><button class="ghost" id="hwBulk" data-t="hwBulk"></button></div>
+      <div id="hwrows" class="tabp"></div>
+    </section>
     <section class="tabp" id="tp-test" hidden>
       <p class="gsum" data-t="duelH"></p>
       <div class="bar prof" id="prof"><span class="lbl" data-t="prof"></span><button class="ghost" data-pf="0" data-t="pf0"></button><button class="ghost" data-pf="1" data-t="pf1"></button><button class="ghost" data-pf="2" data-t="pf2"></button></div>
       <div class="duel" id="duel"></div>
-      <div class="recc" id="recc"><h3 data-t="recH"></h3><p id="recp"></p><div class="big" id="recBig">—</div><div class="risk"><u id="recRisk"></u></div><button class="hold" id="recB" data-t="recBtn"></button></div>
+      <div class="recc" id="recc"><h3 data-t="recH"></h3><p id="recp"></p><div class="big" id="recBig">—</div><div class="risk"><u id="recRisk"></u></div><div class="recb"><button class="ghost" id="recDn" data-t="recDn"></button><button class="hold" id="recUp" data-t="recUp"></button><button class="ghost" id="recV" data-t="recVal"></button></div></div>
     </section>
-    <section class="tabp" id="tp-col" hidden><p class="gsum" id="colsum"></p><div class="cgrid" id="cgrid"></div></section>
+    <section class="tabp" id="tp-col" hidden><p class="gsum" id="colsum"></p><div class="cgrid" id="cgrid"></div><div id="hwcol" class="tabp"></div></section>
     <section class="tabp" id="tp-ach" hidden><p class="gsum" id="achsum"></p><div class="alist" id="alist"></div></section>
     <div class="foot">
       <div class="bar"><button class="ghost" data-lang="en">EN</button><button class="ghost" data-lang="ru">RU</button><button class="ghost" data-lang="pl">PL</button><button class="ghost" id="snd"></button><button class="ghost" id="reset" data-t="reset"></button></div>
@@ -181,7 +214,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--cy);outline-offset:
 'use strict';
 /* ---------- данные: 30 чипов от калькулятора до компьютрониума ---------- */
 /* f0/f1 — сток и потолок разгона в игре, МГц; st/mx — операций в секунду; pm/sw — цены из симуляции темпа */
-const PMS=[1,2,35,400,20000,200000,1.5e6,1e7,8e7,9e8,6.5e9,5e10,4e11,2.5e12,2.5e13,2e14,1.5e15,1e16,1e17,7.5e17,5e18,4.5e19,3e20,5e21,2.5e22,1.5e23,1.5e24,9.5e24,1e26,2e27],SWS=[200,450,20000,250000,1.5e7,1.5e8,1.5e9,2e10,1.5e11,1.5e12,1e13,9e13,1e15,8.5e15,8.5e16,7e17,8e18,5e19,5e20,5e21,3e22,3.5e23,2.5e24,5e25,2.5e26,2.5e27,2.5e28,1.5e29,2e30,0];
+const PMS=[1,2,650,40000,2e06,8e06,9e07,1.5e10,2e11,7e12,1e14,1.5e16,1.5e17,6.5e18,6e19,7.5e20,1.5e22,2.5e23,6.5e24,6.5e25,7.5e26,3e28,5.5e29,1.5e31,3.5e32,1e34,5e35,2.5e37,2.5e39,2e41],SWS=[200,450,250000,2e07,1e09,6e09,7e10,2.5e13,4e14,1.5e16,3.5e17,2.5e19,4.5e20,2e22,2e23,2.5e24,8e25,1.5e27,3.5e28,4e29,5e30,2.5e32,4.5e33,2e35,3.5e36,1.5e38,8e39,4.5e41,5.5e43,0];
 const RAW=[
  ['Intel 4004',1971,.74,1,1,1,2300,10000,'dip16',.125],
  ['Intel 8080',1974,2,3.125,1,1,4500,6000,'dip40',.145],
@@ -223,11 +256,11 @@ const PARTS=[
  {id:'vcore',b:60,g:1.08,k:'oc',w:1.2,u:0,per:4},
  {id:'paste',b:50,g:1.3,k:'cool',u:0,per:2,mx:30,ct:1,cw:.05,tc:30},
  {id:'fan',b:80,g:1.3,k:'cool',u:1,per:2,mx:30,ct:2,cw:.08,tc:30},
- {id:'ram',b:90,g:1.08,k:'oc',w:1,u:1,per:4},
+ {id:'xtal',b:90,g:1.08,k:'oc',w:1,u:1,per:4},
  {id:'bclk',b:140,g:1.08,k:'oc',w:1.4,u:2,per:4},
  {id:'asm',b:160,g:1.08,k:'oc',w:1.1,u:3,per:3,sw:'ASM'},
- {id:'timings',b:220,g:1.08,k:'oc',w:1.3,u:4,per:3},
- {id:'psu',b:200,g:1.08,k:'oc',w:1.2,u:5,per:3},
+ {id:'wait',b:220,g:1.08,k:'oc',w:1.3,u:4,per:3},
+ {id:'fpu',b:200,g:1.08,k:'oc',w:1.2,u:5,per:3},
  {id:'vrm',b:300,g:1.08,k:'oc',w:1.4,u:6,per:3},
  {id:'tower',b:700,g:1.3,k:'cool',u:7,per:2,mx:30,ct:3,cw:.13,tc:30},
  {id:'turbo',b:900,g:1.8,k:'turbo',u:8,per:1,mx:10},
@@ -244,7 +277,7 @@ const PARTS=[
  {id:'chiller',b:2500,g:1.3,k:'cool',u:19,per:2,mx:30,ct:6,cw:.6,tc:5},
  {id:'cache',b:1200,g:1.1,k:'oc',w:1.3,u:20,per:3},
  {id:'dice',b:3000,g:1.3,k:'cool',u:21,per:2,mx:30,ct:7,cw:.8,tc:-78},
- {id:'gpu',b:3000,g:1.12,k:'oc',w:3,u:22,per:2},
+ {id:'pbo',b:3000,g:1.12,k:'oc',w:3,u:22,per:2},
  {id:'ln2',b:4000,g:1.3,k:'cool',u:23,per:2,mx:30,ct:8,cw:1,tc:-196},
  {id:'numa',b:2500,g:1.12,k:'oc',w:2.5,u:24,per:2},
  {id:'lhe',b:6000,g:1.3,k:'cool',u:25,per:2,mx:30,ct:9,cw:1.2,tc:-269},
@@ -252,6 +285,204 @@ const PARTS=[
  {id:'sched',b:5000,g:1.12,k:'oc',w:3,u:27,per:2,sw:'SCHED'},
  {id:'photon',b:8000,g:1.12,k:'oc',w:3,u:28,per:2,sw:'λ'},
  {id:'reverse',b:10000,g:1.12,k:'oc',w:3,u:29,per:2,sw:'⇄'}];
+/*HW{*/
+/* железо помимо процессора: у каждой линейки свои модели и свои апгрейды.
+   модель: [имя (строка или [ru,en,pl]), год, характеристики, эпоха (стадия проца для цены), ватты, доп. параметр]
+   gpu: доп = сколько мегапикселей при 60 Гц тянет; mon: доп = мегапикселей у одного монитора; psu/grid: ватты = мощность */
+const CPUW=[1,1.3,.5,1,1.7,1.4,3,3,5,10,19,65,82,89,65,105,130,95,125,140,95,95,105,253,280,360,24000,42.2e6,2e26,1e36];
+const HZ=[60,75,85,100,120,144,165,240,360,540];
+const PSUEFF=[.6,.65,.68,.7,.75,.82,.87,.9,.92,.94,.96,.97,.98,.99,.995,.999];
+const HWD=[
+ {id:'kb',u:0,A:1.4,F:600,m:[
+  [['Тумблеры на панели','Front-panel switches','Przełączniki na panelu'],1975,'Altair 8800',0,0],
+  [['Клавиатура телетайпа','Teletype keyboard','Klawiatura dalekopisu'],1963,'ASR-33',1.6,0],
+  ['IBM Model M',1985,'buckling spring',6.8,1],
+  [['Шариковая мышь','Ball mouse','Mysz kulkowa'],1985,'2 buttons',7.4,1],
+  [['Оптическая мышь','Optical mouse','Mysz optyczna'],1999,'IntelliMouse Optical',10.5,1],
+  [['Механика Cherry MX','Cherry MX mechanical','Mechanika Cherry MX'],2008,'Cherry MX',15.5,2],
+  [['Мышь 8000 Гц','8000 Hz mouse','Mysz 8000 Hz'],2021,'8000 Hz polling',22.3,2],
+  [['Магнитные свитчи','Magnetic switches','Przełączniki magnetyczne'],2022,'rapid trigger · 0.1 mm',23,3],
+  [['Нейроимплант','Neural implant','Implant neuronowy'],2024,'1024 electrodes',25,1],
+  [['Ввод мыслью','Thought input','Wprowadzanie myślą'],0,'',27,1],
+  [['Ввод из будущего','Input from the future','Wprowadzanie z przyszłości'],0,'−1 s',28.5,1]]},
+ {id:'mon',u:0,A:1,F:2500,m:[
+  [['Телетайп','Teletype','Dalekopis'],1963,'72 columns',0,50,.005],
+  [['Телевизор','TV set','Telewizor'],1982,'256×192',4.5,60,.049],
+  [['Монитор CGA','CGA monitor','Monitor CGA'],1981,'640×200',5.5,60,.128],
+  [['Монохромный монитор','Monochrome monitor','Monitor monochromatyczny'],1981,'720×350',6.1,40,.252],
+  [['Монитор VGA','VGA monitor','Monitor VGA'],1987,'640×480',7.3,80,.307],
+  ['SVGA',1990,'800×600',8,90,.48],
+  ['XGA',1995,'1024×768',9.3,100,.786],
+  [['ЖК SXGA','SXGA LCD','LCD SXGA'],2001,'1280×1024',11.3,40,1.31],
+  ['Full HD',2007,'1920×1080',15,30,2.07],
+  ['QHD',2012,'2560×1440',18,35,3.69],
+  ['4K UHD',2014,'3840×2160',19.5,45,8.29],
+  ['5K',2014,'5120×2880',20.5,60,14.7],
+  ['8K',2017,'7680×4320',22,90,33.2],
+  ['16K',2019,'15360×8640',24,1000,132.7],
+  [['Голографический дисплей','Holographic display','Wyświetlacz holograficzny'],0,'volumetric',26.5,5000,1000],
+  [['Нейроинтерфейс','Neural interface','Interfejs neuronowy'],0,'direct to cortex',27.6,20,1e5],
+  [['Симуляция реальности','Simulated reality','Symulowana rzeczywistość'],0,'',28.8,1e9,1e9]]},
+ {id:'case',u:1,A:1.12,F:2000,m:[
+  [['Открытый стенд','Open bench','Otwarte stanowisko'],0,'',0,0],
+  [['Деревянный ящик','Wooden box','Drewniana skrzynka'],1976,'Apple I',2.5,0],
+  [['Корпус IBM PC','IBM PC desktop case','Obudowa IBM PC'],1981,'desktop',5.5,5],
+  [['Корпус AT Tower','AT tower','Obudowa AT Tower'],1990,'tower',7.8,5],
+  [['Бежевый ATX Midi','Beige ATX midi tower','Beżowa obudowa ATX Midi'],1996,'2 × 80 mm',9.5,4],
+  [['Корпус с окном и неоном','Windowed case with neon','Obudowa z oknem i neonem'],2002,'case mod',11.6,10],
+  [['Full Tower с сеткой','Mesh full tower','Full Tower z siatką'],2010,'6 × 140 mm',16.5,15],
+  [['Стекло и RGB','Tempered glass and RGB','Szkło i RGB'],2017,'9 × 120 mm',20,25],
+  [['Двухкамерный аквариум','Dual-chamber fish tank','Dwukomorowe akwarium'],2022,'10 × 120 mm',22.8,30],
+  [['Серверное шасси 2U','2U server chassis','Obudowa serwerowa 2U'],2022,'2U',24.8,150],
+  [['Шкаф 42U, холодный коридор','42U rack, cold aisle','Szafa 42U, zimny korytarz'],2023,'42U',25.8,2000],
+  [['Иммерсионная ванна','Immersion tank','Wanna immersyjna'],2024,'dielectric fluid',26.3,5000],
+  [['Подводный дата-центр','Underwater datacenter','Podwodne centrum danych'],2018,'Project Natick',26.8,2e4],
+  [['Орбитальный дата-центр','Orbital datacenter','Orbitalne centrum danych'],0,'',27.4,1e6],
+  [['Радиаторы в тени Луны','Radiators in lunar shade','Radiatory w cieniu Księżyca'],0,'−170 °C',28,1e8],
+  [['Пустота между галактиками','Intergalactic void','Pustka międzygalaktyczna'],0,'2.7 K',29,1e10]]},
+ {id:'ram',u:1,A:1.3,F:3000,m:[
+  ['Intel 1103',1970,'1 Kbit DRAM',0,.5],
+  [['4 КБ на плате','4 KB on board','4 KB na płycie'],1977,'4 KB',2.8,1],
+  [['64 КБ','64 KB','64 KB'],1982,'64 KB',5.8,2],
+  [['640 КБ','640 KB','640 KB'],1984,'640 KB',6.5,3],
+  ['30-pin SIMM',1988,'4 MB FPM',7.6,4],
+  ['72-pin SIMM EDO',1995,'32 MB',9.2,5],
+  ['SDRAM PC100',1998,'128 MB',10,5],
+  ['DDR-400',2003,'1 GB',12.5,6],
+  ['DDR2-800',2006,'4 GB',14.5,8],
+  ['DDR3-1600',2011,'8 GB',17,8],
+  ['DDR4-3200',2017,'32 GB',20,10],
+  ['DDR5-6000',2022,'64 GB',22.6,12],
+  ['DDR5-8000',2023,'48 GB',23.6,14],
+  [['Серверная DDR5, 12 каналов','Server DDR5, 12 channels','Serwerowa DDR5, 12 kanałów'],2022,'1.5 TB',24.8,120],
+  ['HBM3e',2024,'192 GB · 8 TB/s',25.4,200],
+  [['Память суперкомпьютера','Supercomputer memory','Pamięć superkomputera'],2026,'11.6 PB DDR5 + 1.5 PB HBM',26.8,3e5],
+  [['Голографическая память','Holographic memory','Pamięć holograficzna'],0,'',27.5,1e4],
+  [['Бит на атом','One bit per atom','Bit na atom'],2017,'1 atom = 1 bit',28.2,1e5],
+  [['Память нейтронной звезды','Neutron-star memory','Pamięć gwiazdy neutronowej'],0,'',29,1e9]]},
+ {id:'ssd',u:2,A:1.25,F:2500,m:[
+  [['Перфолента','Paper tape','Taśma perforowana'],0,'10 B/s',0,0],
+  [['Аудиокассета','Audio cassette','Kaseta magnetofonowa'],1982,'1500 baud',5,5],
+  [['Дискета 5,25″','5.25″ floppy','Dyskietka 5,25″'],1983,'360 KB',6,8],
+  [['Дискета 3,5″','3.5″ floppy','Dyskietka 3,5″'],1987,'1.44 MB',7,8],
+  ['Seagate ST-412',1981,'10 MB',7.4,25],
+  [['Диск IDE','IDE hard drive','Dysk IDE'],1994,'540 MB',9,8],
+  [['Диск 7200 об/мин','7200 rpm drive','Dysk 7200 obr./min'],2000,'40 GB · 7200 rpm',11,8],
+  ['WD Raptor',2003,'36 GB · 10_000 rpm',12.5,9],
+  ['Intel X25-M',2008,'80 GB · 250 MB/s',16,2],
+  ['Samsung 850 Pro',2014,'1 TB · 550 MB/s',19,3],
+  ['Samsung 970 Pro',2018,'1 TB · 3500 MB/s',21,6],
+  ['Samsung 990 Pro',2022,'2 TB · 7450 MB/s',22.8,8],
+  ['Crucial T705',2024,'4 TB · 14_500 MB/s',23.7,12],
+  [['Флеш-массив','All-flash array','Macierz all-flash'],2023,'1 PB',25.8,5000],
+  [['Хранилище суперкомпьютера','Supercomputer storage','Pamięć masowa superkomputera'],0,'100 PB',26.8,1e6],
+  [['5D-кристалл','5D crystal','Kryształ 5D'],2016,'360 TB on glass',27.3,10],
+  [['ДНК-хранилище','DNA storage','Pamięć w DNA'],2017,'215 PB per gram',28,100],
+  [['Горизонт чёрной дыры','Black-hole horizon','Horyzont czarnej dziury'],0,'',29,1e6]]},
+ {id:'mb',u:2,A:1.25,F:2500,m:[
+  [['Макетная плата','Breadboard','Płytka stykowa'],0,'',0,.2],
+  [['Altair 8800 и шина S-100','Altair 8800 and the S-100 bus','Altair 8800 i magistrala S-100'],1975,'S-100',2,5],
+  ['IBM PC 5150',1981,'5 × ISA',5.5,10],
+  ['IBM PC/AT',1984,'16-bit ISA',6.5,12],
+  [['Плата Socket 7','Socket 7 board','Płyta Socket 7'],1996,'Intel 430HX',9.5,12],
+  ['Abit BH6',1998,'Intel 440BX',10,15],
+  ['Abit NF7-S',2002,'nForce2',11.7,18],
+  ['DFI LANParty UT nF4',2005,'nForce4',13.5,20],
+  ['Asus Rampage II Extreme',2008,'Intel X58',16,30],
+  ['Asus Maximus IV Extreme',2011,'Intel P67',17,30],
+  ['Asus Crosshair V Formula',2011,'AMD 990FX',18,30],
+  ['Asus Rampage V Extreme',2014,'Intel X99',19,35],
+  ['ROG Maximus XI Apex',2018,'Intel Z390',21,35],
+  ['ROG Maximus Z790 Apex',2022,'Intel Z790',23,40],
+  [['Двухсокетная серверная плата','Dual-socket server board','Dwuprocesorowa płyta serwerowa'],2022,'2 × SP5',25,80],
+  ['Cerebras WSE-3',2024,'46_225 mm² · 900_000 cores',26,23000],
+  [['Оптическая объединительная плата','Optical backplane','Optyczna płyta bazowa'],0,'',27.3,1e5],
+  [['Плата размером с планету','Planet-sized board','Płyta wielkości planety'],0,'',28.3,1e12],
+  [['Плата в ткани пространства','Board woven into spacetime','Płyta wpleciona w czasoprzestrzeń'],0,'',29.1,1e15]]},
+ {id:'net',u:4,A:1.2,F:2000,m:[
+  [['Нет сети','Offline','Brak sieci'],0,'',0,0],
+  [['Акустический модем','Acoustic coupler','Modem akustyczny'],0,'300 baud',2.5,3],
+  [['Модем 2400','2400 modem','Modem 2400'],0,'2400 baud',6.5,5],
+  [['Модем 56k','56k modem','Modem 56k'],1998,'56 kbit/s',10,5],
+  ['ISDN',0,'128 kbit/s',10.8,6],
+  ['ADSL',0,'8 Mbit/s',12.5,8],
+  [['Кабельный интернет','Cable internet','Internet kablowy'],0,'100 Mbit/s',15.5,10],
+  [['Оптика до квартиры','Fibre to the home','Światłowód do domu'],0,'1 Gbit/s',18,10],
+  ['XGS-PON',0,'10 Gbit/s',21.5,12],
+  [['Магистраль 400G','400G backbone','Szkielet 400G'],0,'400 Gbit/s',24.5,500],
+  [['Кабель MAREA','MAREA cable','Kabel MAREA'],2017,'160 Tbit/s',26,5000],
+  [['Лазерные спутники','Laser satellite mesh','Laserowa sieć satelitów'],0,'',26.8,1e5],
+  [['Межпланетный интернет','Interplanetary internet','Internet międzyplanetarny'],0,'DTN',27.6,1e7],
+  [['Нейтринная связь','Neutrino link','Łącze neutrinowe'],2012,'',28.4,1e9],
+  [['Квантовая запутанность','Quantum entanglement','Splątanie kwantowe'],0,'',29.2,1e3]]},
+ {id:'gpu',u:4,A:1.45,F:5000,m:[
+  [['Текстовый вывод','Text output','Wyjście tekstowe'],0,'80×24',0,0,.05],
+  ['IBM MDA',1981,'4 KB · 720×350 text',5.3,5,.3],
+  ['IBM CGA',1981,'16 KB · 4 colours',5.6,5,.4],
+  ['Hercules',1982,'64 KB · 720×348',6,5,.5],
+  ['IBM EGA',1984,'256 KB · 16 colours',6.6,8,.8],
+  ['IBM VGA',1987,'256 KB · 640×480',7.3,8,1.2],
+  ['S3 Trio64',1995,'2 MB · 2D',9.2,5,3],
+  ['3dfx Voodoo',1996,'4 MB · 3D',9.6,10,6],
+  ['GeForce 256',1999,'32 MB · T&L',10.6,15,12],
+  ['Radeon 9700 Pro',2002,'128 MB · DirectX 9',11.8,40,25],
+  ['GeForce 8800 GTX',2006,'768 MB · 128 SP',14.2,155,60],
+  ['Radeon HD 5870',2009,'1 GB · 1600 SP',16.6,188,100],
+  ['GeForce GTX 1080 Ti',2017,'11 GB · 3584 CUDA',20,250,300],
+  ['GeForce RTX 2080 Ti',2018,'11 GB · ray tracing',21,250,400],
+  ['GeForce RTX 4090',2022,'24 GB · 16_384 CUDA',23,450,1000],
+  ['GeForce RTX 5090',2025,'32 GB · 21_760 CUDA',23.8,575,1500],
+  ['NVIDIA H100',2022,'80 GB HBM3',24.6,700,2500],
+  ['NVIDIA B200',2024,'192 GB HBM3e',25.3,1000,5000],
+  ['GB200 NVL72',2024,'72 GPU · 13.5 TB HBM3e',26,132000,3e5],
+  [['Фотонный ускоритель','Photonic accelerator','Akcelerator fotoniczny'],0,'',27.2,1e6,1e7],
+  [['Квантовый рендер','Quantum renderer','Kwantowy renderer'],0,'',28,1e9,1e10],
+  [['Рендер реальности','Reality renderer','Renderer rzeczywistości'],0,'∞ fps',29,1e20,1e14]]},
+ {id:'psu',u:3,A:1,F:1000,m:[
+  [['Лабораторный блок','Bench supply','Zasilacz laboratoryjny'],0,'5 V · 5 A',0,25],
+  ['IBM PC 5150',1981,'63.5 W',5.5,63.5],
+  ['IBM PC/AT',1984,'192 W',6.5,192],
+  ['ATX',1996,'250 W',9,250],
+  ['ATX',2002,'400 W',11.5,400],
+  ['80 Plus Bronze',2008,'550 W',14.5,550],
+  ['80 Plus Gold',2011,'850 W',17,850],
+  ['80 Plus Platinum',2014,'1200 W',19.5,1200],
+  ['80 Plus Titanium',2018,'1600 W',21.5,1600],
+  [['Серверный CRPS','Server CRPS','Serwerowy CRPS'],2023,'3200 W',24.5,3200],
+  [['Силовые полки стойки','Rack power shelves','Półki zasilające szafy'],2024,'6 × 33 kW',25.6,198000],
+  [['Энергоцентр дата-центра','Datacenter power plant','Siłownia centrum danych'],2026,'60 MW',26.5,6e7],
+  [['Сверхпроводящая шина','Superconducting busbar','Szyna nadprzewodząca'],0,'1 TW',27.4,1e12],
+  [['Звёздный преобразователь','Stellar converter','Przetwornica gwiezdna'],0,'10²⁷ W',27.8,1e27],
+  [['Преобразователь квазара','Quasar converter','Przetwornica kwazara'],0,'10⁴⁰ W',28.6,1e40],
+  [['Генератор на чёрной дыре','Black-hole generator','Generator na czarnej dziurze'],0,'10⁴⁸ W',29.3,1e48]]},
+ {id:'grid',u:6,A:1,F:1000,m:[
+  [['Старая проводка','Old wiring','Stara instalacja'],0,'230 V · 6 A',0,1380],
+  [['Розетка 16 А','16 A socket','Gniazdo 16 A'],0,'230 V · 16 A',14,3680],
+  [['Отдельная линия 32 А','Dedicated 32 A line','Osobna linia 32 A'],0,'230 V · 32 A',21,7360],
+  [['Три фазы','Three-phase','Trzy fazy'],0,'400 V · 32 A',23.5,22200],
+  [['Ввод 400 А','400 A service','Przyłącze 400 A'],0,'400 V · 400 A',25.6,277000],
+  [['Подстанция 110 кВ','110 kV substation','Podstacja 110 kV'],0,'63 MVA',26.5,6.3e7],
+  [['ТЭЦ','Power plant','Elektrociepłownia'],0,'500 MW',26.9,5e8],
+  [['АЭС','Nuclear plant','Elektrownia jądrowa'],0,'4 GW',27.2,4e9],
+  [['Термоядерная станция','Fusion plant','Elektrownia termojądrowa'],0,'100 GW',27.4,1e11],
+  [['Солнечная ферма на орбите','Orbital solar farm','Orbitalna farma słoneczna'],0,'1 PW',27.6,1e15],
+  [['Сфера Дайсона','Dyson sphere','Sfera Dysona'],0,'3.8·10²⁶ W',27.9,3.8e26],
+  [['Квазар','Quasar','Kwazar'],0,'10³⁹ W',28.6,1e39],
+  [['Чёрная дыра Керра','Kerr black hole','Czarna dziura Kerra'],0,'10⁴⁸ W',29.3,1e48]]}];
+/* апгрейды железа: b — доля цены модели, g — рост цены, w — вес, per — уровней на модель, u — с какой модели, mx — потолок */
+const HWT=[
+ {id:'kpoll',c:'kb',b:.12,g:1.15,w:1,per:2},{id:'kmacro',c:'kb',b:.18,g:1.18,w:1.2,per:2,u:2},{id:'kpad',c:'kb',b:.08,g:1.15,w:.8,per:2,u:3},
+ {id:'mcnt',c:'mon',mx:5,cnt:1},{id:'mhz',c:'mon',b:.15,g:1.25,w:1,per:1,u:4,mx:9},{id:'mcal',c:'mon',b:.1,g:1.15,w:1,per:2},{id:'mhdr',c:'mon',b:.2,g:1.18,w:1.2,per:2,u:10},
+ {id:'cfan',c:'case',b:.12,g:1.15,w:1.2,per:3},{id:'cfilt',c:'case',b:.08,g:1.15,w:.8,per:2,u:2},{id:'ccab',c:'case',b:.1,g:1.15,w:1,per:2,u:4},
+ {id:'rxmp',c:'ram',b:.14,g:1.15,w:1.2,per:3},{id:'rtim',c:'ram',b:.12,g:1.15,w:1,per:3},{id:'rch',c:'ram',b:.2,g:1.2,w:1,per:2,u:4},
+ {id:'sraid',c:'ssd',b:.18,g:1.18,w:1.2,per:2,u:4},{id:'scache',c:'ssd',b:.12,g:1.15,w:1,per:3},{id:'strim',c:'ssd',b:.08,g:1.15,w:.8,per:3},
+ {id:'bheat',c:'mb',b:.12,g:1.15,w:1,per:3},{id:'bcap',c:'mb',b:.1,g:1.15,w:1,per:3,u:2},{id:'bpcie',c:'mb',b:.18,g:1.18,w:1.2,per:2,u:3},
+ {id:'nrouter',c:'net',b:.14,g:1.15,w:1,per:3},{id:'nping',c:'net',b:.12,g:1.15,w:1,per:3},
+ {id:'gcore',c:'gpu',b:.15,g:1.15,w:1.2,per:3},{id:'gmem',c:'gpu',b:.12,g:1.15,w:1,per:3},{id:'gpl',c:'gpu',b:.2,g:1.18,w:1,per:2,u:7},
+ {id:'pcap',c:'psu',b:.15,g:1.15,w:1,per:3},{id:'peff',c:'psu',b:.12,g:1.15,w:1,per:3},
+ {id:'gline',c:'grid',b:.15,g:1.15,w:1,per:3},{id:'gstab',c:'grid',b:.1,g:1.15,w:1,per:2},{id:'gups',c:'grid',b:.18,g:1.18,w:1,per:2,u:1}];
+/*}HW*/
+
 const AUTO=[{id:'bg',b:150,g:1.55,max:20},{id:'stress',b:1000,g:1.6,max:30},{id:'thermo',b:1.5e5,g:1,max:1},{id:'admin',b:2e4,g:20,max:5},{id:'aturbo',b:2e9,g:5000,max:5},{id:'buyer',b:5e4,g:40,max:4}];
 const ICON={
  mult:'<path d="M6 26L26 6M8 8l4 4M20 20l4 4"/><circle cx="9" cy="23" r="3"/><circle cx="23" cy="9" r="3"/>',
@@ -293,6 +524,20 @@ const ICON={
  admin:'<circle cx="16" cy="10" r="5"/><path d="M6 28c1-7 5-10 10-10s9 3 10 10"/>',
  aturbo:'<path d="M4 20a12 12 0 0 1 24 0"/><path d="M16 20l6-7"/><path d="M24 26l3 3 3-6"/>',
  buyer:'<path d="M4 6h4l3 14h14l3-10H10"/><circle cx="13" cy="25" r="2"/><circle cx="23" cy="25" r="2"/>'};
+Object.assign(ICON,{
+ xtal:'<rect x="6" y="11" width="20" height="10" rx="5"/><path d="M11 21v6M21 21v6M10 16h12"/>',
+ wait:'<circle cx="16" cy="16" r="11"/><path d="M16 9v7l4 3"/><path d="M6 26L26 6"/>',
+ fpu:'<rect x="8" y="5" width="16" height="22" rx="2"/><path d="M5 9h3M5 14h3M5 19h3M5 24h3M24 9h3M24 14h3M24 19h3M24 24h3"/><path d="M12 13h8M16 9v8M12 21h8"/>',
+ pbo:'<path d="M4 26c6 0 8-16 14-16s6 8 10 8"/><path d="M4 6v20h24"/>',
+ hw_ram:ICON.ram,hw_gpu:ICON.gpu,hw_psu:ICON.psu,
+ hw_kb:'<rect x="3" y="9" width="26" height="14" rx="2"/><path d="M7 13h2M11 13h2M15 13h2M19 13h2M23 13h2M7 17h2M11 17h10M23 17h2"/>',
+ hw_mon:'<rect x="3" y="5" width="26" height="17" rx="2"/><path d="M12 27h8M16 22v5"/>',
+ hw_case:'<rect x="8" y="3" width="16" height="26" rx="2"/><circle cx="16" cy="11" r="4"/><path d="M12 22h8M12 25h8"/>',
+ hw_ssd:'<rect x="4" y="8" width="24" height="16" rx="2"/><circle cx="22" cy="16" r="2"/><path d="M8 13h8M8 17h6"/>',
+ hw_mb:'<rect x="4" y="4" width="24" height="24" rx="2"/><rect x="10" y="10" width="8" height="8"/><path d="M22 8v16M7 22h10"/>',
+ hw_net:'<path d="M5 13a16 16 0 0 1 22 0M9 17a10 10 0 0 1 14 0M13 21a4 4 0 0 1 6 0"/><circle cx="16" cy="25" r="1.5"/>',
+ hw_grid:'<circle cx="16" cy="16" r="12"/><circle cx="11" cy="16" r="2"/><circle cx="21" cy="16" r="2"/><path d="M16 4v4M16 24v4"/>'});
+for(const k of ['ram','timings','psu','gpu'])delete ICON[k];
 /* ---------- тексты на трёх языках ---------- */
 const L={
 ru:{loc:'ru-RU',dec:',',title:'Разгони проц',tag:'idle-кликер про разгон',docTitle:'Разгони проц',
@@ -460,11 +705,104 @@ pl:{loc:'pl-PL',dec:',',title:'Podkręć procka',tag:'klikacz idle o podkręcani
     bsod:v=>v===1?'Niebieski ekran':`${v} niebieskich ekranów`,cold:v=>v<-200?'Helowy chłód':'Azotowy chłód',rb:v=>v===1?'Nowy zestaw':`${v} zestawów`,bg:()=>'Zawsze w pracy',stress:()=>'Test na maksa',aturbo:()=>'Wieczne turbo',col:v=>`Kolekcja: ${v}`},
   achD:{st:v=>`Włóż ${ST[v].n.startsWith('@')?L.pl.names[ST[v].n]:ST[v].n}`,perf:v=>`Rozkręć szybkość do ${fmtP(v)}`,life:v=>`Zarób w sumie $${fmt(v)}`,clk:v=>`Kliknij ${fmt(v)} razy`,win:v=>`Wygraj ${v===1?'pojedynek':v+' pojedynków'} w π`,champ:()=>'Pokonaj mistrza świata w π',ghz:v=>`Ustaw rekord taktowania od ${fmtF(v)}`,wr:()=>'Rekord taktowania powyżej 9 206 MHz',
     bsod:v=>`Złap ${v===1?'niebieski ekran':v+' niebieskich ekranów'}`,cold:v=>`Schłodź procka do ${v} °C`,rb:v=>v===1?'Złóż stanowisko od nowa':`Złóż stanowisko od nowa ${v} razy`,bg:()=>'Zadania w tle na maksa',stress:()=>'Test obciążeniowy do 30',aturbo:()=>'Autoturbo na maksa',col:v=>`Zbierz ${v} chipów`}}};
+/* ---------- тексты железа и ручного разгона ---------- */
+Object.assign(L.ru,{tabHw:'Железо',hwAll:'Всё',hwBulk:'Купить всё',sPwr:'Питание',
+  hwN:{gpu:'Видеокарта',mon:'Мониторы',ram:'Память',mb:'Материнская плата',ssd:'Накопитель',case:'Корпус',kb:'Клавиатура и мышь',net:'Интернет',psu:'Блок питания',grid:'Электросеть'},
+  hwD:{gpu:'Главный множитель дохода. Тянет мониторы: чем больше пикселей и герц, тем ей тяжелее',mon:'До шести экранов. Каждый приносит доход, но нагружает видеокарту',ram:'Доход и скорость расчёта π',mb:'Доход и запас для ручного разгона и рекорда частоты',ssd:'Доход и быстрая загрузка после синего экрана',case:'Обдув: процессору прохладнее',kb:'Клик приносит больше и сильнее грузит проц',net:'Доход и больше часов офлайн-дохода',psu:'Питает всё внутри корпуса. Не тянет — доход падает, система валится',grid:'Розетка и всё, что за ней. Кормит блок питания и мониторы'},
+  hwNext:n=>`Дальше: ${n}`,hwLastM:'Последняя модель',hwT:n=>`Поставил: ${n}`,hwLock:(n,c)=>`${n}: откроется на ${c}`,tLock:n=>`С модели ${n}`,
+  effM:m=>`доход ×${m}`,effGpu:(m,p)=>`доход ×${m} · тянет ${p}`,effMon:(n,hz,b,u)=>`${n} шт. · ${hz} Гц · доход +${b}% · видеокарта ${u}%`,effKb:(m,l)=>`клик ×${m} · нагрузка за клик ${l}%`,
+  effRam:(m,p)=>`доход ×${m} · π быстрее на ${p}%`,effMb:(m,p)=>`доход ×${m} · предел разгона ${p}`,effSsd:(m,s)=>`доход ×${m} · перезагрузка ${s} с`,effNet:(m,h)=>`доход ×${m} · офлайн до ${h} ч`,effCase:(m,p)=>`доход ×${m} · охлаждение ×${p}`,
+  effPsu:(a,b,e)=>`внутри ${a} из ${b} · КПД ${e}%`,effGrid:(a,b)=>`из розетки ${a} из ${b}`,
+  effTq:p=>`модель настроена на ${p}%`,effCnt:n=>`мониторов ${n} из 6`,effHz:h=>`${h} Гц`,effPcap:p=>`мощность +${p}%`,effGline:p=>`сеть держит +${p}%`,effStab:p=>`риск при перегрузке −${p}%`,effUps:p=>`офлайн-доход +${p}%`,effGpl:p=>`потребление +${p}%`,
+  pwrPsu:'Блок питания',pwrGrid:'Розетка',pwrGpu:'Видеокарта',pwrBad:x=>`Не тянет! Доход ×${x}, система может упасть`,gpuBad:'Мониторы перегрузили видеокарту: FPS падает, доход ниже',ovlT:'Питание не тянет!',gpuoT:'Видеокарта не тянет мониторы',
+  ocL:'Разгон',ocSafe:p=>`предел ${p}`,ocCrash:'Нестабильно! BIOS откатил разгон',
+  recP:(b,h)=>`«+» поднимает множитель на 1%, и с каждым шагом риск выше. «−» откатывает. «Записать» гоняет тест стабильности и фиксирует результат. Рекорд на этом чипе: ${b}. Запас: +${h}%`,recUp:'+1%',recDn:'−1%',recVal:'Записать',recValT:'Проверка…',
+  colHw:(n,b)=>`Железо: ${n} моделей · +${b}% к доходу. Модель попадает сюда, когда её ставишь`,
+  tp:{kpoll:['Частота опроса','Мышь и клавиатура отвечают чаще'],kmacro:['Макросы','Один клик жмёт сразу несколько раз'],kpad:['Коврик и хват','Рука не устаёт, клики точнее'],
+    mcnt:['Ещё монитор','До шести экранов, каждый грузит видеокарту'],mhz:['Частота обновления','Больше герц — больше дохода и нагрузки на карту'],mcal:['Калибровка','Цвета точнее, работать приятнее'],mhdr:['HDR','Ярче и контрастнее, но карте тяжелее'],
+    cfan:['Вентиляторы корпуса','Холодный воздух спереди, горячий назад'],cfilt:['Пылевые фильтры','Радиаторы не забиваются пылью'],ccab:['Укладка кабелей','Воздуху ничего не мешает'],
+    rxmp:['XMP-профиль','Память на паспортной частоте'],rtim:['Тайминги памяти','Ужимаешь задержки'],rch:['Многоканальность','Больше каналов — шире шина'],
+    sraid:['RAID 0','Диски работают в паре'],scache:['Кэш','Быстрая память перед медленным носителем'],strim:['Дефрагментация и TRIM','Данные лежат ровно'],
+    bheat:['Радиаторы на плате','Чипсет и фазы не перегреваются'],bcap:['Твердотельные конденсаторы','Никакого «конденсаторного мора»'],bpcie:['Линии PCIe','Шире дорога к видеокарте'],
+    nrouter:['Роутер','Ровный сигнал без обрывов'],nping:['Пинг','Меньше задержка до серверов'],
+    gcore:['Разгон ядра','Графический процессор на частоте выше'],gmem:['Разгон видеопамяти','Память карты быстрее'],gpl:['Лимит мощности','Карта ест больше ватт и работает быстрее'],
+    pcap:['Запас мощности','Блок выдаёт больше ватт'],peff:['КПД','Меньше потерь, меньше тянет из розетки'],
+    gline:['Толстые провода','Сеть держит больше'],gstab:['Стабилизатор','Просадки не роняют систему'],gups:['ИБП','Стенд работает, даже когда тебя нет']},
+  specD:{'buckling spring':'пружинные свитчи','2 buttons':'2 кнопки','polling':'опрос','electrodes':'электродов','columns':'колонки','volumetric':'объёмный','direct to cortex':'прямо в кору мозга','desktop':'настольный','tower':'башня','case mod':'кейсмод','dielectric fluid':'диэлектрическая жидкость','on glass':'на стекле','per gram':'на грамм','ray tracing':'трассировка лучей','1 atom = 1 bit':'1 атом = 1 бит','colours':'цветов','text':'текст','cores':'ядер'},
+  specU:{KB:'КБ',MB:'МБ',GB:'ГБ',TB:'ТБ',PB:'ПБ',Kbit:'Кбит','kbit/s':'кбит/с','Mbit/s':'Мбит/с','Gbit/s':'Гбит/с','Tbit/s':'Тбит/с','MB/s':'МБ/с','TB/s':'ТБ/с','B/s':'Б/с',kW:'кВт',MW:'МВт',GW:'ГВт',TW:'ТВт',PW:'ПВт',W:'Вт',kV:'кВ',MVA:'МВА',V:'В',A:'А',Hz:'Гц',rpm:'об/мин',baud:'бод',mm:'мм','mm²':'мм²',K:'К'}});
+Object.assign(L.ru.units,{w:['Вт','кВт','МВт','ГВт','ТВт','ПВт','ЭВт'],mp:'Мп',hz:'Гц'});
+Object.assign(L.ru.achN,{hw:v=>hwNameV(v),mon:v=>`${v} мониторов`,mres:v=>hwName('mon',v),ovl:()=>'Не тянет',gpuo:()=>'Видеокарта задыхается',moc:v=>`Ручной разгон +${v}%`,hwall:v=>v>=10?'Топовая сборка':'Сбалансированная сборка'});
+Object.assign(L.ru.achD,{hw:v=>`Поставь ${hwNameV(v)}`,mon:v=>`Поставь ${v} мониторов`,mres:v=>`Мониторы класса ${hwName('mon',v)}`,ovl:()=>'Перегрузи блок питания или розетку',gpuo:()=>'Нагрузи видеокарту мониторами больше чем на 100%',moc:v=>`Разгони вручную на +${v}%`,hwall:v=>`Каждый компонент не ниже ${v+1}-й модели`});
+Object.assign(L.ru.p,{xtal:['Кварц побыстрее','Меняешь кварцевый резонатор: тактовый генератор бьёт чаще','Кварц перепаян. Такт пошёл чаще.'],wait:['Ноль тактов ожидания','Процессор не ждёт медленную шину','Такты ожидания убраны.'],
+  fpu:['Математический сопроцессор','Отдельный чип считает плавающую точку','Сопроцессор на месте. Дроби летят.'],pbo:['Precision Boost Overdrive','Плата сама держит частоту выше паспорта','PBO включён. Ядра бустят выше.']});
+for(const k of ['ram','timings','psu','gpu'])delete L.ru.p[k];
+
+Object.assign(L.en,{tabHw:'Hardware',hwAll:'All',hwBulk:'Buy all',sPwr:'Power',
+  hwN:{gpu:'Graphics card',mon:'Monitors',ram:'Memory',mb:'Motherboard',ssd:'Storage',case:'Case',kb:'Keyboard and mouse',net:'Internet',psu:'Power supply',grid:'Mains'},
+  hwD:{gpu:'The main income multiplier. Drives the monitors: more pixels and hertz load it harder',mon:'Up to six screens. Each one earns, but loads the graphics card',ram:'Income and pi speed',mb:'Income and headroom for manual overclocking and clock records',ssd:'Income and fast boot after a blue screen',case:'Airflow: the CPU runs cooler',kb:'Each click earns more and loads the CPU harder',net:'Income and more hours of offline income',psu:'Feeds everything inside the case. If it can’t keep up, income drops and the system crashes',grid:'The wall socket and everything behind it. Feeds the PSU and the monitors'},
+  hwNext:n=>`Next: ${n}`,hwLastM:'Last model',hwT:n=>`Installed: ${n}`,hwLock:(n,c)=>`${n}: unlocks on ${c}`,tLock:n=>`From model ${n}`,
+  effM:m=>`income ×${m}`,effGpu:(m,p)=>`income ×${m} · drives ${p}`,effMon:(n,hz,b,u)=>`${n} pcs · ${hz} Hz · income +${b}% · GPU ${u}%`,effKb:(m,l)=>`click ×${m} · ${l}% load per click`,
+  effRam:(m,p)=>`income ×${m} · pi ${p}% faster`,effMb:(m,p)=>`income ×${m} · overclock limit ${p}`,effSsd:(m,s)=>`income ×${m} · reboot ${s}s`,effNet:(m,h)=>`income ×${m} · offline up to ${h}h`,effCase:(m,p)=>`income ×${m} · cooling ×${p}`,
+  effPsu:(a,b,e)=>`inside ${a} of ${b} · ${e}% efficient`,effGrid:(a,b)=>`from the wall ${a} of ${b}`,
+  effTq:p=>`model tuned ${p}%`,effCnt:n=>`${n} of 6 monitors`,effHz:h=>`${h} Hz`,effPcap:p=>`+${p}% power`,effGline:p=>`mains holds +${p}%`,effStab:p=>`−${p}% overload risk`,effUps:p=>`+${p}% offline income`,effGpl:p=>`+${p}% power draw`,
+  pwrPsu:'Power supply',pwrGrid:'Wall socket',pwrGpu:'Graphics card',pwrBad:x=>`Overloaded! Income ×${x}, the system may crash`,gpuBad:'The monitors overloaded the graphics card: FPS drops, income falls',ovlT:'Power can’t keep up!',gpuoT:'The graphics card can’t drive the monitors',
+  ocL:'Overclock',ocSafe:p=>`limit ${p}`,ocCrash:'Unstable! BIOS rolled the overclock back',
+  recP:(b,h)=>`“+” raises the multiplier by 1% and every step is riskier. “−” rolls back. “Validate” runs a stability test and saves the result. Your record on this chip: ${b}. Headroom: +${h}%`,recUp:'+1%',recDn:'−1%',recVal:'Validate',recValT:'Testing…',
+  colHw:(n,b)=>`Hardware: ${n} models · +${b}% income. A model lands here when you install it`,
+  tp:{kpoll:['Polling rate','Mouse and keyboard report more often'],kmacro:['Macros','One click presses several times'],kpad:['Mouse pad and grip','No tired hand, cleaner clicks'],
+    mcnt:['One more monitor','Up to six screens, each loads the graphics card'],mhz:['Refresh rate','More hertz: more income and more GPU load'],mcal:['Calibration','Accurate colours, nicer to work with'],mhdr:['HDR','Brighter and punchier, harder on the card'],
+    cfan:['Case fans','Cold air in the front, hot air out the back'],cfilt:['Dust filters','Heatsinks stay clean'],ccab:['Cable management','Nothing blocks the airflow'],
+    rxmp:['XMP profile','Memory at its rated speed'],rtim:['Memory timings','Tighten the latencies'],rch:['More channels','More channels, wider bus'],
+    sraid:['RAID 0','Drives work as a pair'],scache:['Cache','Fast memory in front of slow media'],strim:['Defrag and TRIM','Data laid out neatly'],
+    bheat:['Board heatsinks','Chipset and power stages stay cool'],bcap:['Solid capacitors','No capacitor plague'],bpcie:['PCIe lanes','A wider road to the graphics card'],
+    nrouter:['Router','A steady signal without drops'],nping:['Ping','Lower latency to the servers'],
+    gcore:['Core overclock','The graphics chip runs faster'],gmem:['VRAM overclock','Faster graphics memory'],gpl:['Power limit','The card eats more watts and runs faster'],
+    pcap:['Power headroom','The unit delivers more watts'],peff:['Efficiency','Fewer losses, less drawn from the wall'],
+    gline:['Thick wiring','The mains holds more'],gstab:['Voltage stabiliser','Dips don’t crash the system'],gups:['UPS','The bench keeps running while you’re away']},
+  specD:{'colours':'colours'},specU:{}});
+Object.assign(L.en.units,{w:['W','kW','MW','GW','TW','PW','EW'],mp:'MP',hz:'Hz'});
+Object.assign(L.en.achN,{hw:v=>hwNameV(v),mon:v=>`${v} monitors`,mres:v=>hwName('mon',v),ovl:()=>'Overloaded',gpuo:()=>'The GPU is choking',moc:v=>`Manual overclock +${v}%`,hwall:v=>v>=10?'Top-tier build':'Balanced build'});
+Object.assign(L.en.achD,{hw:v=>`Install the ${hwNameV(v)}`,mon:v=>`Run ${v} monitors`,mres:v=>`Monitors of the ${hwName('mon',v)} class`,ovl:()=>'Overload the power supply or the wall socket',gpuo:()=>'Load the graphics card past 100% with monitors',moc:v=>`Overclock by hand to +${v}%`,hwall:v=>`Every component at model ${v+1} or better`});
+Object.assign(L.en.p,{xtal:['Faster crystal','Swap the crystal oscillator: the clock ticks faster','Crystal swapped. The clock ticks faster.'],wait:['Zero wait states','The CPU doesn’t wait for the slow bus','Wait states gone.'],
+  fpu:['Maths coprocessor','A separate chip crunches floating point','Coprocessor in. Fractions fly.'],pbo:['Precision Boost Overdrive','The board keeps clocks above spec on its own','PBO on. Cores boost higher.']});
+for(const k of ['ram','timings','psu','gpu'])delete L.en.p[k];
+
+Object.assign(L.pl,{tabHw:'Sprzęt',hwAll:'Wszystko',hwBulk:'Kup wszystko',sPwr:'Zasilanie',
+  hwN:{gpu:'Karta graficzna',mon:'Monitory',ram:'Pamięć',mb:'Płyta główna',ssd:'Dysk',case:'Obudowa',kb:'Klawiatura i mysz',net:'Internet',psu:'Zasilacz',grid:'Sieć elektryczna'},
+  hwD:{gpu:'Główny mnożnik dochodu. Napędza monitory: im więcej pikseli i herców, tym jej ciężej',mon:'Do sześciu ekranów. Każdy przynosi dochód, ale obciąża kartę',ram:'Dochód i szybkość liczenia π',mb:'Dochód i zapas na ręczne podkręcanie i rekord taktowania',ssd:'Dochód i szybki rozruch po niebieskim ekranie',case:'Przepływ powietrza: procesorowi chłodniej',kb:'Kliknięcie daje więcej i mocniej obciąża procka',net:'Dochód i więcej godzin dochodu offline',psu:'Zasila wszystko w obudowie. Gdy nie daje rady, dochód spada, a system pada',grid:'Gniazdko i wszystko za nim. Zasila zasilacz i monitory'},
+  hwNext:n=>`Dalej: ${n}`,hwLastM:'Ostatni model',hwT:n=>`Zamontowano: ${n}`,hwLock:(n,c)=>`${n}: odblokuje się na ${c}`,tLock:n=>`Od modelu ${n}`,
+  effM:m=>`dochód ×${m}`,effGpu:(m,p)=>`dochód ×${m} · uciągnie ${p}`,effMon:(n,hz,b,u)=>`${n} szt. · ${hz} Hz · dochód +${b}% · karta ${u}%`,effKb:(m,l)=>`klik ×${m} · ${l}% obciążenia za klik`,
+  effRam:(m,p)=>`dochód ×${m} · π szybciej o ${p}%`,effMb:(m,p)=>`dochód ×${m} · limit podkręcania ${p}`,effSsd:(m,s)=>`dochód ×${m} · restart ${s} s`,effNet:(m,h)=>`dochód ×${m} · offline do ${h} h`,effCase:(m,p)=>`dochód ×${m} · chłodzenie ×${p}`,
+  effPsu:(a,b,e)=>`w środku ${a} z ${b} · sprawność ${e}%`,effGrid:(a,b)=>`z gniazdka ${a} z ${b}`,
+  effTq:p=>`model dostrojony w ${p}%`,effCnt:n=>`monitorów ${n} z 6`,effHz:h=>`${h} Hz`,effPcap:p=>`moc +${p}%`,effGline:p=>`sieć trzyma +${p}%`,effStab:p=>`ryzyko przy przeciążeniu −${p}%`,effUps:p=>`dochód offline +${p}%`,effGpl:p=>`pobór +${p}%`,
+  pwrPsu:'Zasilacz',pwrGrid:'Gniazdko',pwrGpu:'Karta graficzna',pwrBad:x=>`Nie daje rady! Dochód ×${x}, system może paść`,gpuBad:'Monitory przeciążyły kartę: FPS spada, dochód niższy',ovlT:'Zasilanie nie daje rady!',gpuoT:'Karta nie uciągnie monitorów',
+  ocL:'Podkręcanie',ocSafe:p=>`limit ${p}`,ocCrash:'Niestabilnie! BIOS cofnął podkręcanie',
+  recP:(b,h)=>`„+” podnosi mnożnik o 1%, a każdy krok to większe ryzyko. „−” cofa. „Zapisz” odpala test stabilności i zapisuje wynik. Rekord na tym chipie: ${b}. Zapas: +${h}%`,recUp:'+1%',recDn:'−1%',recVal:'Zapisz',recValT:'Test…',
+  colHw:(n,b)=>`Sprzęt: ${n} modeli · +${b}% do dochodu. Model trafia tu, gdy go zamontujesz`,
+  tp:{kpoll:['Częstotliwość odpytywania','Mysz i klawiatura raportują częściej'],kmacro:['Makra','Jedno kliknięcie wciska kilka razy'],kpad:['Podkładka i chwyt','Ręka się nie męczy, kliki celniejsze'],
+    mcnt:['Jeszcze jeden monitor','Do sześciu ekranów, każdy obciąża kartę'],mhz:['Odświeżanie','Więcej herców: więcej dochodu i obciążenia karty'],mcal:['Kalibracja','Wierne kolory, przyjemniej się pracuje'],mhdr:['HDR','Jaśniej i z kontrastem, ale karcie ciężej'],
+    cfan:['Wentylatory obudowy','Zimne powietrze z przodu, ciepłe z tyłu'],cfilt:['Filtry przeciwkurzowe','Radiatory się nie zapychają'],ccab:['Kable schowane','Nic nie blokuje przepływu'],
+    rxmp:['Profil XMP','Pamięć na fabrycznym taktowaniu'],rtim:['Timingi pamięci','Ściskasz opóźnienia'],rch:['Więcej kanałów','Więcej kanałów, szersza szyna'],
+    sraid:['RAID 0','Dyski pracują w parze'],scache:['Cache','Szybka pamięć przed wolnym nośnikiem'],strim:['Defragmentacja i TRIM','Dane leżą równo'],
+    bheat:['Radiatory na płycie','Chipset i sekcja zasilania się nie grzeją'],bcap:['Kondensatory polimerowe','Żadnej plagi kondensatorów'],bpcie:['Linie PCIe','Szersza droga do karty'],
+    nrouter:['Router','Równy sygnał bez zrywania'],nping:['Ping','Mniejsze opóźnienie do serwerów'],
+    gcore:['Podkręcanie rdzenia','Układ graficzny na wyższym taktowaniu'],gmem:['Podkręcanie VRAM','Szybsza pamięć karty'],gpl:['Limit mocy','Karta je więcej watów i pracuje szybciej'],
+    pcap:['Zapas mocy','Zasilacz daje więcej watów'],peff:['Sprawność','Mniej strat, mniej z gniazdka'],
+    gline:['Grube przewody','Sieć trzyma więcej'],gstab:['Stabilizator','Spadki napięcia nie kładą systemu'],gups:['UPS','Stanowisko działa, gdy cię nie ma']},
+  specD:{'buckling spring':'sprężyny','2 buttons':'2 przyciski','polling':'odpytywanie','electrodes':'elektrod','columns':'kolumn','volumetric':'wolumetryczny','direct to cortex':'prosto do kory','tower':'wieża','dielectric fluid':'ciecz dielektryczna','on glass':'na szkle','per gram':'na gram','1 atom = 1 bit':'1 atom = 1 bit','colours':'kolorów','text':'tekst','cores':'rdzeni'},
+  specU:{rpm:'obr./min'}});
+Object.assign(L.pl.units,{w:['W','kW','MW','GW','TW','PW','EW'],mp:'Mpx',hz:'Hz'});
+Object.assign(L.pl.achN,{hw:v=>hwNameV(v),mon:v=>`${v} monitorów`,mres:v=>hwName('mon',v),ovl:()=>'Nie daje rady',gpuo:()=>'Karta się dusi',moc:v=>`Ręczne podkręcanie +${v}%`,hwall:v=>v>=10?'Topowy zestaw':'Zrównoważony zestaw'});
+Object.assign(L.pl.achD,{hw:v=>`Zamontuj ${hwNameV(v)}`,mon:v=>`Podłącz ${v} monitorów`,mres:v=>`Monitory klasy ${hwName('mon',v)}`,ovl:()=>'Przeciąż zasilacz albo gniazdko',gpuo:()=>'Obciąż kartę monitorami ponad 100%',moc:v=>`Podkręć ręcznie do +${v}%`,hwall:v=>`Każdy komponent co najmniej na ${v+1}. modelu`});
+Object.assign(L.pl.p,{xtal:['Szybszy kwarc','Wymieniasz rezonator kwarcowy: zegar tyka szybciej','Kwarc przelutowany. Zegar tyka szybciej.'],wait:['Zero cykli oczekiwania','Procesor nie czeka na wolną szynę','Cykle oczekiwania usunięte.'],
+  fpu:['Koprocesor matematyczny','Osobny chip liczy zmiennoprzecinkowo','Koprocesor na miejscu. Ułamki latają.'],pbo:['Precision Boost Overdrive','Płyta sama trzyma zegar ponad specyfikacją','PBO włączone. Rdzenie boostują wyżej.']});
+for(const k of ['ram','timings','psu','gpu'])delete L.pl.p[k];
+
 /* ---------- состояние ---------- */
 const KEY='razgon-v1';
-const fresh=()=>({v:1,money:0,run:0,life:0,stage:0,top:0,lv:{},rep:0,gar:[],ach:{},cnt:{},fr:{},frMax:0,pi:{},rcd:[0,0,0],prof:1,lang:'',snd:false,buy:1,autoOn:true,tab:'build',clicks:0,t:Date.now()});
+const fresh=()=>({v:1,money:0,run:0,life:0,stage:0,top:0,lv:{},rep:0,gar:[],ach:{},cnt:{},fr:{},frMax:0,pi:{},rcd:[0,0,0],prof:1,lang:'',snd:false,buy:1,autoOn:true,tab:'build',clicks:0,hw:Object.fromEntries(HWD.map(c=>[c.id,0])),hwTop:{},hwTab:'all',moc:0,t:Date.now()});
 let S=fresh();
-const R={t:0,load:0,hold:false,T:30,tOn:0,tCd:0,bsod:0,fan:0,flash:0,thr:false,thrT:0,aacc:0,hist:[],pulse:0,click:[],float:[],fog:[],tick:0};
+const R={ovlOn:false,gpuoOn:false,ovlLast:-99,t:0,load:0,hold:false,T:30,tOn:0,tCd:0,bsod:0,fan:0,flash:0,thr:false,thrT:0,aacc:0,hist:[],pulse:0,click:[],float:[],fog:[],tick:0};
 let LG='en';
 const $=s=>document.querySelector(s);
 const t=(k,...a)=>{const v=(L[LG]&&L[LG][k]!==undefined)?L[LG][k]:L.en[k];return typeof v==='function'?v(...a):v};
@@ -505,17 +843,17 @@ const Q=()=>ocOpen().reduce((a,p)=>a+p.w*prog(p),0)/wSum();
 const RHO=.0023;
 const xtra=p=>endless()?Math.max(0,lv(p.id)-ncap(p)):0;
 const pM=()=>endless()?Math.exp(ocOpen().reduce((a,p)=>a+xtra(p)*Math.log(1+RHO*p.w),0)):1;
-const clkN=()=>{const s=st();return s.f0?s.f0+(s.f1-s.f0)*Q():0};
+const clkN=()=>{const s=st();return s.f0?(s.f0+(s.f1-s.f0)*Q())*ocF():0};
 const clk=()=>clkN()*(R.thr?.5:1);
-const perfN=()=>{const s=st();return (s.st+(s.mx-s.st)*Q())*pM()};
+const perfN=()=>{const s=st();return (s.st+(s.mx-s.st)*Q())*pM()*ocF()};
 const perf=()=>perfN()*(R.thr?.5:1);
 /* охлаждение: ступень лучшего кулера, сила всех кулеров, температура хладагента */
 const coolParts=()=>PARTS.filter(p=>p.k==='cool');
 const coolTier=()=>coolParts().reduce((a,p)=>lv(p.id)>0?Math.max(a,p.ct):a,0);
-const coolC=()=>1+coolParts().reduce((a,p)=>a+p.cw*lv(p.id),0);
+const coolC=()=>(1+coolParts().reduce((a,p)=>a+p.cw*lv(p.id),0))*caseCool();
 const Tc=()=>{const ct=coolTier();return ct?coolParts().find(p=>p.ct===ct).tc:35};
 const turboOn=()=>R.tOn>0||lv('aturbo')>=5&&lv('turbo')>0;
-const heat=()=>(18+4.4*S.stage)*(1+1.2*Q())**1.6*(turboOn()?1.6:1)*(lv('reverse')?1/(1+.15*lv('reverse')):1);
+const heat=()=>(18+4.4*S.stage)*(1+1.2*Q())**1.6*(turboOn()?1.6:1)*(lv('reverse')?1/(1+.15*lv('reverse')):1)*Math.max(.5,1+.04*(S.moc||0));
 const Teq=l=>Math.min(125,Tc()+l*heat()/coolC());
 const loadCap=()=>Math.max(0,(92-Tc())*coolC()/heat());
 /* множители дохода */
@@ -525,12 +863,101 @@ const achN=()=>Object.keys(S.ach||{}).length;
 const achM=()=>1+.02*achN();
 const repM=()=>1+.05*S.rep;
 const stressM=()=>R.load>=.895?1+.25*lv('stress'):1;
-const base=()=>perf()*st().K*repM()*colM()*achM();
+const base=()=>perf()*st().K*repM()*colM()*achM()*hwM();
 const incomeNow=()=>R.bsod>0?0:base()*R.load*stressM()*(turboOn()?3:1);
-const offFrac=()=>.25+.1*lv('admin');
-const offH=()=>8+4*lv('admin');
-const rebootT=()=>Math.max(1.5,8-1.3*lv('admin'));
+const offFrac=()=>.25+.1*lv('admin')+.25*tp('gups');
+const offH=()=>8+4*lv('admin')+Math.round(1.5*hm('net'));
+const rebootT=()=>Math.max(1,Math.max(1.5,8-1.3*lv('admin'))/(1+.12*hm('ssd')+.5*hq('ssd')));
 const repGain=()=>Math.floor(Math.cbrt(S.run/1e6));
+/* ---------- железо: модели, апгрейды, питание, мониторы ---------- */
+const HC=Object.fromEntries(HWD.map(c=>[c.id,c])),HTI=Object.fromEntries(HWT.map(t=>[t.id,t])),TBY={};for(const t of HWT)(TBY[t.c]=TBY[t.c]||[]).push(t);
+const HWORD=['gpu','mon','ram','mb','ssd','case','kb','net','psu','grid'];
+const LGI=()=>({ru:0,en:1,pl:2})[LG]??1;
+const hm=id=>(S.hw&&S.hw[id])||0;
+const hmod=id=>HC[id].m[hm(id)];
+const hLast=c=>c.m.length-1;
+const hwOpen=c=>S.top>=c.u;
+const hwName=(id,m)=>{const n=HC[id].m[m][0];return Array.isArray(n)?n[LGI()]:n};
+const hwNameV=v=>{const [c,m]=String(v).split(':');return hwName(c,+m)};
+function hwSpec(s){if(!s)return '';const D=t('specD')||{},U=t('specU')||{};
+  for(const k of Object.keys(D).sort((a,b)=>b.length-a.length))s=s.split(k).join(D[k]);
+  const ks=Object.keys(U).sort((a,b)=>b.length-a.length);
+  if(ks.length)s=s.replace(new RegExp('(?<![A-Za-zА-я])('+ks.map(k=>k.replace(/[.*+?^${}()|[\]\\/]/g,'\\$&')).join('|')+')(?![A-Za-zА-я/])','g'),m=>U[m]);
+  if(LG!=='en')s=s.replace(/(\d)\.(\d)/g,'$1,$2');return s.replace(/_/g,LG==='en'?',':'\u00a0')}
+const hwDesc=(id,m)=>{const x=HC[id].m[m];return [x[1]||'',hwSpec(x[2])].filter(Boolean).join(' · ')};
+/* цены: эпоха модели — точка на кривой цен процессора */
+const EP=x=>{if(x<=0)return PMS[0];if(x>=LAST)return PMS[LAST]*9**(x-LAST);const i=Math.floor(x),f=x-i;return Math.exp(Math.log(PMS[i])*(1-f)+Math.log(PMS[i+1])*f)};
+const hwPrice=(id,m)=>HC[id].F*EP(HC[id].m[m][3]);
+const hwNextCost=id=>hwPrice(id,hm(id)+1)*(id==='mon'?.5+.5*monN():1);
+/* апгрейды железа: потолок растёт с каждой новой моделью */
+const tU=t=>t.u||0;
+const tncap=(t,m)=>t.cnt?t.mx:m<tU(t)?0:Math.min(t.mx||1e9,t.per*(m-tU(t)+1));
+const tlst=(t,m)=>t.cnt||m<=tU(t)?0:Math.min(tncap(t,m-1),tncap(t,m));
+const tprog=t=>{const m=hm(t.c),lo=tlst(t,m),hi=tncap(t,m);return hi>lo?c01((lv(t.id)-lo)/(hi-lo)):0};
+const tp=id=>tprog(HTI[id]);
+const hq=id=>{let n=0,d=0;for(const t of TBY[id]||[]){if(t.cnt||hm(id)<tU(t))continue;d+=t.w;n+=t.w*tprog(t)}return d?n/d:0};
+function costT(t,n){const m=hm(t.c),L=lv(t.id);if(t.cnt)return gsum(.8*hwPrice(t.c,m),2.5,L,n);return gsum(t.b*hwPrice(t.c,Math.max(m,tU(t))),t.g,L-tlst(t,m),n)}
+const roomT=t=>Math.max(0,tncap(t,hm(t.c))-lv(t.id));
+const lockedT=t=>!hwOpen(HC[t.c])||hm(t.c)<tU(t);
+/* эффекты */
+const cM=id=>HC[id].A**hm(id)*(1+.5*hq(id));
+const monN=()=>1+lv('mcnt');
+const hzNow=()=>HZ[Math.min(9,lv('mhz'))];
+const monReq=()=>monN()*hmod('mon')[5]*hzNow()/60*(1+.25*tp('mhdr'));
+const gpuCap=()=>hmod('gpu')[5]*(1+.5*hq('gpu'));
+const gpuU=()=>monReq()/gpuCap();
+const monBonus=()=>{const u=gpuU(),b=monN()*.05*1.4**hm('mon')*(hzNow()/60)**.35*(1+.5*hq('mon'));return u>1?b/u:b};
+const gpuM=()=>{const u=gpuU();return cM('gpu')*(u>1?Math.max(.5,u**-.5):1)};
+const caseM=()=>1.12**hm('case')*(1+.3*hq('case'));
+const netM=()=>1.2**hm('net')*(1+.3*hq('net'));
+const psuM=()=>1+.02*hm('psu')+.15*tp('peff');
+const caseCool=()=>1+.1*hm('case')+.4*hq('case');
+const kbM=()=>1.4**hm('kb')*(1+hq('kb'));
+const kbLoad=()=>.12*(1+.06*hm('kb'));
+const ramPi=()=>1+.025*hm('ram')+.15*hq('ram');
+const hwColN=()=>HWD.reduce((a,c)=>a+((S.hwTop||{})[c.id]||0),0);
+/* питание: внутри корпуса тянет блок питания, из розетки — сеть */
+const ocF=()=>1+.02*(S.moc||0);
+const cpuW=()=>CPUW[S.stage]*(.25+.75*R.load)*(1+.6*Q())*(turboOn()?1.3:1)*Math.max(.5,1+.04*(S.moc||0));
+const gpuW=()=>hmod('gpu')[4]*(1+.5*tp('gpl'));
+const inW=()=>cpuW()+gpuW()+hmod('ram')[4]+hmod('mb')[4]+hmod('ssd')[4]+hmod('case')[4];
+const psuCap=()=>hmod('psu')[4]*(1+.5*tp('pcap'));
+const psuEff=()=>Math.min(.999,PSUEFF[hm('psu')]+.03*tp('peff'));
+const wallW=()=>inW()/psuEff()+monN()*hmod('mon')[4]+hmod('net')[4]+hmod('kb')[4];
+const gridCap=()=>hmod('grid')[4]*(1+.5*tp('gline'));
+const ovlP=()=>inW()/psuCap(),ovlG=()=>wallW()/gridCap(),ovl=()=>Math.max(ovlP(),ovlG());
+const pwrM=()=>{const r=ovl();return r>1?Math.max(.5,1/r):1};
+const hwM=()=>gpuM()*cM('ram')*cM('mb')*cM('ssd')*caseM()*netM()*(1+monBonus())*psuM()*pwrM()*(1+.01*hwColN());
+/* ручной разгон: шаг 2%, безопасный предел даёт охлаждение и материнка */
+const ocSafe=()=>2+coolTier()+Math.floor(hm('mb')/3)+Math.round(2*hq('mb'));
+const ocMax=()=>ocSafe()+6,OCMIN=-10;
+function ocStep(d){const v=Math.max(OCMIN,Math.min(ocMax(),(S.moc||0)+d));if(v===(S.moc||0))return;S.moc=v;S.cnt.moc=Math.max(S.cnt.moc||0,2*v);beep(700+v*30,.04,.04,'square');checkAch()}
+function fmtW(w){const U=t('units').w;if(!(w>0))return '0 '+U[0];const e=Math.min(U.length-1,Math.max(0,Math.floor(Math.log10(w)/3)));if(w>=1e21){const ex=Math.floor(Math.log10(w));return fx(w/10**ex,1)+'·10'+String(ex).split('').map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('')+' '+U[0]}const v=w/10**(3*e);return fx(v,v<10?1:0)+' '+U[e]}
+function fmtMP(mp){const u=t('units').mp;return mp<10?fx(mp,mp<.1?3:mp<1?2:1)+' '+u:fmt(mp)+' '+u}
+/* единый список покупок: апгрейды проца, помощники, модели и апгрейды железа */
+const isT=p=>!!p.c,isM=p=>!!p.mod;
+const MODS=Object.fromEntries(HWD.map(c=>[c.id,{mod:c.id}]));
+const icost=(p,n=1)=>isM(p)?hwNextCost(p.mod):isT(p)?costT(p,n):costRaw(p,n);
+const iroom=p=>isM(p)?(hm(p.mod)<hLast(HC[p.mod])?1:0):isT(p)?roomT(p):room(p);
+const ilocked=p=>isM(p)?!hwOpen(HC[p.mod]):isT(p)?lockedT(p):locked(p);
+const hwItems=()=>{const a=[];for(const c of HWD){if(!hwOpen(c))continue;a.push(MODS[c.id]);for(const t of TBY[c.id]||[])a.push(t)}return a};
+function harmful(p){
+  const mon=(isM(p)&&p.mod==='mon')||p.id==='mcnt'||p.id==='mhz'||p.id==='mhdr';
+  if(!mon)return false;const k=isM(p)?null:p.id,sv=k?lv(k):hm('mon');
+  if(k)S.lv[k]=sv+1;else S.hw.mon=sv+1;const u=gpuU();if(k)S.lv[k]=sv;else S.hw.mon=sv;return u>1}
+function buyModel(id,quiet){const c=HC[id],m=hm(id);if(!hwOpen(c)||m>=hLast(c))return false;const cost=hwNextCost(id);if(S.money<cost)return false;
+  S.money-=cost;S.hw[id]=m+1;S.hwTop[id]=Math.max(S.hwTop[id]||0,m+1);
+  if(!quiet){toast(t('hwT',hwName(id,m+1)));pop(990);R.flash=Math.max(R.flash,.45)}checkAch();return true}
+function buyT(tt,n,quiet){if(lockedT(tt))return false;const r=roomT(tt);if(r<=0)return false;n=Math.min(n||wantNT(tt),r);if(n<=0)return false;const c=costT(tt,n);if(S.money<c)return false;
+  S.money-=c;S.lv[tt.id]=lv(tt.id)+n;if(tt.id==='mcnt')S.cnt.mon=Math.max(S.cnt.mon||1,monN());if(!quiet){toast(t('tp')[tt.id][0]);pop(700);R.flash=Math.max(R.flash,.2)}checkAch();return true}
+function maxNT(tt){const r=roomT(tt);if(r<=0)return 0;let lo=0,hi=Math.min(r,1e4);while(lo<hi){const m=Math.ceil((lo+hi)/2);if(costT(tt,m)<=S.money)lo=m;else hi=m-1}return lo}
+function wantNT(tt){const r=roomT(tt);if(!r)return 0;if(S.buy===0)return Math.max(1,maxNT(tt));return Math.min(S.buy,r)}
+function ibuy(p,quiet){return isM(p)?buyModel(p.mod,quiet):isT(p)?buyT(p,1,quiet):buy(p,1,quiet)}
+/* что покупать дальше: сначала питание, если не тянет; мониторы, которые перегрузят карту, пропускаем */
+function powerFirst(){if(ovl()<=1)return null;const id=ovlP()>=ovlG()?'psu':'grid';const c=HC[id];return hwOpen(c)&&hm(id)<hLast(c)?MODS[id]:null}
+function cheapestOf(list){let best=null,bc=Infinity;for(const p of list){if(ilocked(p)||iroom(p)<=0||harmful(p))continue;const c=icost(p);if(c<bc){bc=c;best=p}}return best}
+function pickNext(scope){const pf=scope!=='cpu'?powerFirst():null;if(pf)return pf;return cheapestOf(scope==='cpu'?allParts():scope==='hw'?hwItems():allParts().concat(hwItems()))}
+
 /* ---------- цены ---------- */
 const gsum=(b,g,l,n)=>n<=0?0:g===1?b*n:b*g**l*(g**n-1)/(g-1);
 function costRaw(p,n){
@@ -551,8 +978,8 @@ function buy(p,n,quiet){
   checkAch();return true;
 }
 const allParts=()=>PARTS.concat(AUTO);
-function cheapest(){let best=null,bc=Infinity;for(const p of allParts()){if(locked(p)||room(p)<=0)continue;const c=costRaw(p,1);if(c<bc){bc=c;best=p}}return best}
-function bulkRun(){let n=0;for(let i=0;i<2000;i++){const p=cheapest();if(!p||S.money<costRaw(p,1))break;buy(p,1,true);n++}if(n){pop(880);toast('+'+n);build();checkAch()}}
+function cheapest(){return pickNext('cpu')}
+function bulkRun(){let n=0;for(let i=0;i<2000;i++){const p=cheapest();if(!p||S.money<icost(p))break;if(!ibuy(p,true))break;n++}if(n){pop(880);toast('+'+n);build();checkAch()}}
 /* ---------- смена чипа и новая сборка ---------- */
 const partsAll=()=>PARTS.filter(p=>p.u<=S.stage);
 const maxedCount=()=>partsAll().filter(p=>lv(p.id)>=ncap(p)).length;
@@ -560,13 +987,16 @@ const canSwap=()=>S.stage<LAST&&maxedCount()===partsAll().length&&S.money>=st().
 function swap(){if(!canSwap())return;S.money-=st().sw;S.gar[S.stage]=1;S.stage++;S.top=Math.max(S.top,S.stage);R.T=Tc();R.flash=1;
   toast(t('swT',chipName(S.stage)));pop(990);build();checkAch();save()}
 function rebuild(){const g=repGain();if(g<1)return;
-  const keep={rep:S.rep+g,life:S.life,gar:S.gar,ach:S.ach,cnt:S.cnt,fr:S.fr,frMax:S.frMax,pi:S.pi,top:S.top,lang:S.lang,snd:S.snd,buy:S.buy,autoOn:S.autoOn,prof:S.prof,clicks:S.clicks,tab:S.tab};
+  const keep={rep:S.rep+g,life:S.life,gar:S.gar,ach:S.ach,cnt:S.cnt,fr:S.fr,frMax:S.frMax,pi:S.pi,top:S.top,hwTop:S.hwTop,hwTab:S.hwTab,lang:S.lang,snd:S.snd,buy:S.buy,autoOn:S.autoOn,prof:S.prof,clicks:S.clicks,tab:S.tab};
   S=Object.assign(fresh(),keep);S.cnt.rb=(S.cnt.rb||0)+1;Object.assign(R,{load:0,T:30,tOn:0,tCd:0,bsod:0,thr:false});
   toast(t('rbT',g));R.flash=1;build();checkAch();save()}
 /* ---------- сохранение ---------- */
 function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){let s=null;try{s=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
   const f=fresh();if(!s)return f;Object.assign(f,s);for(const k of ['lv','ach','cnt','fr','pi'])f[k]=Object.assign({},s[k]||{});
+  const REN={ram:'xtal',timings:'wait',psu:'fpu',gpu:'pbo'};for(const k in REN)if(f.lv[k]!=null){if(f.lv[REN[k]]==null)f.lv[REN[k]]=f.lv[k];delete f.lv[k]}
+  f.hw=Object.assign(Object.fromEntries(HWD.map(c=>[c.id,0])),s.hw||{});for(const c of HWD)f.hw[c.id]=Math.min(c.m.length-1,Math.max(0,f.hw[c.id]|0));
+  f.hwTop=Object.assign({},s.hwTop||{});for(const c of HWD)f.hwTop[c.id]=Math.max(f.hwTop[c.id]|0,f.hw[c.id]);f.moc=Math.max(-10,Math.min(40,f.moc|0));if(!f.hwTab)f.hwTab='all';
   f.stage=Math.min(LAST,Math.max(0,f.stage|0));f.top=Math.max(f.top||0,f.stage);if(!Array.isArray(f.rcd))f.rcd=[0,0,0];return f}
 /* ---------- деньги ---------- */
 const RB={buf:[],acc:0,t:0};
@@ -577,12 +1007,16 @@ const realRate=()=>RB.buf.length?RB.buf.reduce((a,b)=>a+b,0)/RB.buf.length:0;
 const ACH=[['st',1],['st',3],['st',5],['st',8],['st',10],['st',12],['st',14],['st',16],['st',18],['st',20],['st',23],['st',26],['st',27],['st',29],
   ['perf',1e6],['perf',1e9],['perf',1e12],['perf',1e15],['perf',1e18],['life',1e6],['life',1e12],['life',1e18],['life',1e24],['life',1e30],
   ['clk',100],['clk',1000],['clk',10000],['win',1],['win',10],['win',50],['champ',1],['ghz',1000],['ghz',3000],['ghz',5000],['ghz',8000],['wr',1],
-  ['bsod',1],['bsod',25],['cold',-150],['cold',-250],['rb',1],['rb',5],['bg',1],['stress',1],['aturbo',1],['col',10],['col',29]];
+  ['bsod',1],['bsod',25],['cold',-150],['cold',-250],['rb',1],['rb',5],['bg',1],['stress',1],['aturbo',1],['col',10],['col',29],
+  ['hw','kb:2'],['hw','net:3'],['hw','mb:5'],['hw','gpu:7'],['hw','ssd:8'],['hw','psu:8'],['hw','gpu:10'],['hw','ram:11'],['hw','case:12'],['hw','gpu:15'],['hw','grid:3'],['hw','grid:10'],['hw','gpu:21'],
+  ['mon',3],['mon',6],['mres',10],['mres',13],['ovl',1],['gpuo',1],['moc',10],['moc',20],['hwall',5],['hwall',10]];
 const achId=a=>a[0]+'_'+a[1];
 function achTest(a){const [k,v]=a,C=S.cnt;switch(k){
   case 'st':return S.top>=v;case 'perf':return perfN()>=v;case 'life':return S.life>=v;case 'clk':return S.clicks>=v;case 'win':return (C.win||0)>=v;case 'champ':return !!C.champ;
   case 'ghz':return S.frMax>=v;case 'wr':return S.frMax>9206;case 'bsod':return (C.bsod||0)>=v;case 'cold':return (C.cold||99)<=v;case 'rb':return (C.rb||0)>=v;
-  case 'bg':return lv('bg')>=20;case 'stress':return lv('stress')>=30;case 'aturbo':return lv('aturbo')>=5;case 'col':return garN()>=v}return false}
+  case 'bg':return lv('bg')>=20;case 'stress':return lv('stress')>=30;case 'aturbo':return lv('aturbo')>=5;case 'col':return garN()>=v;
+  case 'hw':{const [c,m]=String(v).split(':');return ((S.hwTop||{})[c]||0)>=+m}case 'mon':return (C.mon||1)>=v;case 'mres':return ((S.hwTop||{}).mon||0)>=v;case 'ovl':return !!C.ovl;case 'gpuo':return !!C.gpuo;
+  case 'moc':return (C.moc||0)>=v;case 'hwall':return HWD.every(c=>((S.hwTop||{})[c.id]||0)>=v)}return false}
 function checkAch(){for(const a of ACH){const id=achId(a);if(S.ach[id])continue;if(achTest(a)){S.ach[id]=1;toast(t('achT',t('achN')[a[0]](a[1])));pop(1200)}}}
 /* ---------- рисунок: стенд, кулер, память, монитор ---------- */
 const cv=$('#cv'),cx=cv.getContext('2d');let SC=1,DPR=1;
@@ -601,47 +1035,94 @@ function era(){const s=S.stage;return s<=5?0:s<=9?1:s<=13?2:3}
 function fan(x,y,r,a,col,hub){const c=cx;c.save();c.translate(x,y);c.fillStyle='#14191d';c.beginPath();c.arc(0,0,r,0,7);c.fill();c.strokeStyle='#2b343c';c.lineWidth=2;c.stroke();
   c.rotate(a);c.fillStyle=col;for(let i=0;i<7;i++){c.rotate(Math.PI*2/7);c.beginPath();c.moveTo(r*.18,0);c.quadraticCurveTo(r*.6,-r*.32,r*.9,-r*.08);c.quadraticCurveTo(r*.6,r*.05,r*.18,r*.12);c.fill()}
   c.fillStyle=hub||'#2b343c';c.beginPath();c.arc(0,0,r*.22,0,7);c.fill();c.restore()}
+function dip(x,y,w,h,lb){const c=cx;c.fillStyle='#1b1b1b';rr(x,y,w,h,2);c.fill();c.fillStyle='#9aa1a8';for(let k=0;k<Math.floor((h-6)/6);k++){c.fillRect(x-3,y+4+k*6,3,2);c.fillRect(x+w,y+4+k*6,3,2)}txt(lb,x+w/2,y+h/2,7,'rgba(255,255,255,.55)')}
+function gold(x,y,w){cx.fillStyle='#d4a63c';for(let i=0;i<Math.floor(w/8);i++)cx.fillRect(x+i*8,y,5,4)}
 function board(){
-  const c=cx,e=era(),pcb=['#1e5a3a','#1d5c3c','#1b5637','#111518'][e],edge=['#164a2f','#164a2f','#144429','#0b0e10'][e];
-  rr(24,20,542,480,10);c.fillStyle=edge;c.fill();rr(28,24,534,472,8);c.fillStyle=pcb;c.fill();
-  // дорожки
-  c.strokeStyle=e===3?'rgba(120,140,160,.12)':'rgba(170,220,170,.16)';c.lineWidth=1.4;c.beginPath();
-  for(let i=0;i<14;i++){const y=60+i*30;c.moveTo(CX0+60,CY0-40+i*6);c.lineTo(380,y);c.lineTo(540,y)}
-  for(let i=0;i<10;i++){const x=60+i*44;c.moveTo(CX0-30+i*6,CY0+60);c.lineTo(x,360);c.lineTo(x,480)}c.stroke();
-  // бегущие импульсы, когда проц нагружен
-  if(!calm&&R.load>.05&&R.bsod<=0){c.fillStyle=e===3?'rgba(46,230,255,.8)':'rgba(255,230,120,.85)';const n=Math.round(4+R.load*14);
+  const c=cx,m=hm('mb'),bb=m===0,dark=m>=8&&m<=13||m>=16;
+  const pcb=bb?'#ece7da':m<=1?'#1d4a30':m<=3?'#1e5a3a':m<=7?'#1b5637':m<=13?'#111518':m===14?'#123a4a':m===15?'#1d2128':m===16?'#0c1420':m===17?'#0f2a4a':'#05060b';
+  rr(24,20,542,480,10);c.fillStyle=bb?'#cfc8b6':m<=7?'#144429':m===14?'#0b2630':'#0b0e10';c.fill();rr(28,24,534,472,8);c.fillStyle=pcb;c.fill();
+  if(bb){c.fillStyle='#bdb6a3';for(let y=52;y<462;y+=10)for(let x=40;x<552;x+=10)if(Math.abs(y-252)>6)c.fillRect(x,y,2,2);
+    c.lineWidth=2;for(const [yy,col] of [[34,'#d33'],[40,'#33d'],[470,'#d33'],[476,'#33d']]){c.strokeStyle=col;c.beginPath();c.moveTo(40,yy);c.lineTo(552,yy);c.stroke()}
+    const col=['#e33','#fd3','#3c3','#39f','#f80'];c.lineWidth=2.5;for(let i=0;i<9;i++){c.strokeStyle=col[i%5];const x0=60+i*52,y0=70+(i*37)%360;c.beginPath();c.moveTo(x0,y0);c.quadraticCurveTo(x0+30,y0-40,CX0+(i%3-1)*28,CY0+(i%2?44:-44));c.stroke()}}
+  else if(m===15){const g=c.createRadialGradient(295,260,20,295,260,240);g.addColorStop(0,'#cfc9dd');g.addColorStop(.6,'#8f8aa6');g.addColorStop(1,'#5a5670');c.fillStyle=g;c.beginPath();c.arc(295,260,226,0,7);c.fill();
+    c.strokeStyle='rgba(30,30,50,.3)';c.lineWidth=1;c.beginPath();for(let k=-10;k<=10;k++){c.moveTo(295+k*20,44);c.lineTo(295+k*20,476);c.moveTo(72,260+k*20);c.lineTo(518,260+k*20)}c.stroke();c.fillStyle='rgba(255,255,255,.12)';c.beginPath();c.ellipse(230,160,150,36,-.5,0,7);c.fill()}
+  else if(m===18){c.strokeStyle='rgba(46,230,255,.18)';c.lineWidth=1;c.beginPath();for(let k=0;k<14;k++){const w=Math.sin(R.t*.6+k)*6;c.moveTo(30,40+k*32+w);c.bezierCurveTo(200,40+k*32-20,400,40+k*32+20,560,40+k*32-w);c.moveTo(40+k*38,26);c.bezierCurveTo(40+k*38+16,180,40+k*38-16,340,40+k*38,494)}c.stroke()}
+  else{c.strokeStyle=m===16?'rgba(46,230,255,.25)':m===17?'rgba(120,200,255,.18)':dark?'rgba(120,140,160,.12)':'rgba(170,220,170,.16)';c.lineWidth=1.4;c.beginPath();
+    for(let i=0;i<14;i++){const y=60+i*30;c.moveTo(CX0+60,CY0-40+i*6);c.lineTo(380,y);c.lineTo(540,y)}for(let i=0;i<10;i++){const x=60+i*44;c.moveTo(CX0-30+i*6,CY0+60);c.lineTo(x,360);c.lineTo(x,480)}c.stroke()}
+  if(!calm&&R.load>.05&&R.bsod<=0&&!bb&&m!==15){c.fillStyle=dark||m>=14?'rgba(46,230,255,.8)':'rgba(255,230,120,.85)';const n=Math.round(4+R.load*14);
     for(let i=0;i<n;i++){const u=(R.t*.7*(1+R.load)+i/n)%1,k=i%14;if(i%2){const y=60+k*30,x0=CX0+60,y0=CY0-40+k*6;let px,py;if(u<.5){px=x0+(380-x0)*u*2;py=y0+(y-y0)*u*2}else{px=380+(540-380)*(u-.5)*2;py=y}c.fillRect(px-1.5,py-1.5,3,3)}
       else{const j=k%10,x=60+j*44,x0=CX0-30+j*6;let px,py;if(u<.5){px=x0+(x-x0)*u*2;py=CY0+60+(360-CY0-60)*u*2}else{px=x;py=360+120*(u-.5)*2}c.fillRect(px-1.5,py-1.5,3,3)}}}
-  // шелкография
-  txt(['MICRO KIT','AT BOARD','ATX REV 2','ATX PRO'][e],44,484,10,'rgba(255,255,255,.35)','left');
-  // слоты расширения
-  for(let i=0;i<3;i++){const y=380+i*36;c.fillStyle=e===0?'#1b1b1b':e===1?'#20201e':e===2?'#e8e4da':'#2a2f35';rr(64,y,420,10,3);c.fill();if(e===3&&i===0){c.fillStyle='#8a939c';c.fillRect(64,y,420,2)}}
-  // память
+  if(m>=8&&m<=13){c.fillStyle='#c4241b';c.fillRect(28,24,6,472)}
+  txt(hwName('mb',m),44,484,10,bb?'rgba(0,0,0,.45)':'rgba(255,255,255,.35)','left');
+  if(!bb&&m!==15)for(let i=0;i<3;i++){const y=380+i*36;c.fillStyle=m<=3?'#1b1b1b':m<=7?'#e8e4da':'#2a2f35';rr(64,y,m<=3?420:m<=7?300:420,10,3);c.fill();if(m>=8&&i===0){c.fillStyle='#8a939c';c.fillRect(64,y,420,2)}}
   memory();
-  // питание вокруг сокета
   if(lv('vrm')){const vt=tier('vrm');c.fillStyle='#3a4148';for(let i=0;i<6;i++){rr(162,150+i*24,18,18,3);c.fill()}for(let i=0;i<5;i++){rr(204+i*24,118,18,18,3);c.fill()}
     c.fillStyle=lg(0,140,0,300,[TC4[vt],'#2b3036']);rr(140,140,18,164,4);c.fill();c.fillStyle=lg(196,0,330,0,[TC4[vt],'#2b3036']);rr(196,96,134,18,4);c.fill();
     c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=1;c.beginPath();for(let y=146;y<300;y+=6){c.moveTo(140,y);c.lineTo(158,y)}for(let x=200;x<328;x+=6){c.moveTo(x,96);c.lineTo(x,114)}c.stroke()}
+  if(lv('bcap')||m>=2){const solid=lv('bcap')>0;for(let i=0;i<5;i++){const x=96+i*15,y=344;c.fillStyle=solid?'#9aa1a8':'#2f62c9';c.beginPath();c.arc(x,y,6,0,7);c.fill();c.fillStyle=solid?'#cfd6dc':'#9ab8f0';c.fillRect(x-4,y-1,8,1.5)}}
   if(lv('llc')){c.fillStyle='#1b1d20';rr(138,312,24,16,2);c.fill();txt('LLC',150,320,7,'#9aa1a8')}
-  // BIOS-чип
-  c.fillStyle='#14171a';rr(430,330,34,26,3);c.fill();txt('BIOS',447,343,8,lv('bios')?'#ffd23f':'#7d8a94');if(lv('bios')&&!calm&&Math.sin(R.t*5)>0)circ(458,334,2.5,'#ffd23f');
-  // видеокарта
-  if(lv('gpu')){const gt=tier('gpu',2);c.fillStyle='#1b1f24';rr(56,366,440,44,8);c.fill();c.strokeStyle=TC4[gt];c.lineWidth=2;rr(56,366,440,44,8);c.stroke();
-    for(let i=0;i<3;i++)fan(150+i*120,388,19,R.fan*1.3+i,'#3a434b','#1b1f24');if(gt>=3){c.fillStyle='rgba(46,230,255,.35)';c.fillRect(60,404,432,3)}}
-  // второй сокет
+  if(!bb){c.fillStyle='#14171a';rr(430,330,34,26,3);c.fill();txt('BIOS',447,343,8,lv('bios')?'#ffd23f':'#7d8a94');if(lv('bios')&&!calm&&Math.sin(R.t*5)>0)circ(458,334,2.5,'#ffd23f')}
+  if(lv('bheat')&&!bb){const bt=Math.min(4,Math.ceil(lv('bheat')/4));c.fillStyle=lg(0,400,0,460,[TC4[bt],'#2b3036']);rr(500,396,52,52,6);c.fill();c.strokeStyle='rgba(0,0,0,.3)';c.beginPath();for(let k=0;k<7;k++){c.moveTo(504+k*7,400);c.lineTo(504+k*7,444)}c.stroke()}
+  if(lv('xtal')){const xt=tier('xtal');c.fillStyle=lg(318,0,352,0,['#8d949b','#e9eef2','#8d949b']);rr(318,322,34,15,7);c.fill();c.strokeStyle=TC4[xt];c.lineWidth=1.5;rr(318,322,34,15,7);c.stroke()}
+  if(lv('fpu')&&S.stage<=8)dip(330,118,26,74,'8087');
+  gpuCard();
   if(lv('numa')){c.fillStyle='#2b3036';rr(62,52,72,72,6);c.fill();c.fillStyle='#c8ccd0';rr(70,60,56,56,6);c.fill();c.fillStyle='#8d949b';for(let i=0;i<7;i++)c.fillRect(74,66+i*7,48,3);txt('CPU1',98,128,8,'rgba(255,255,255,.5)')}
-  // сетевая карта
-  if(lv('net')){c.fillStyle='#1b3a2a';rr(392,440,110,22,3);c.fill();for(let i=0;i<4;i++)circ(404+i*12,451,2.5,!calm&&Math.random()<R.load?'#19c37d':'#24413a');
-    c.strokeStyle='#ff8a3c';c.lineWidth=4;c.beginPath();c.moveTo(502,446);c.bezierCurveTo(560,446,560,500,620,506);c.stroke();c.strokeStyle='#2ee6ff';c.beginPath();c.moveTo(502,456);c.bezierCurveTo(550,460,560,510,640,512);c.stroke()}
   pkg();cooler();
 }
 function memory(){
-  const c=cx,s=S.stage,n=Math.min(4,1+Math.floor(lv('ram')/4)),tt=tier('timings');
-  if(s<=5){for(let i=0;i<Math.min(8,2+n*2);i++){const x=392+(i%2)*40,y=120+Math.floor(i/2)*52;c.fillStyle='#1b1b1b';rr(x,y,28,42,2);c.fill();c.fillStyle='#9aa1a8';for(let k=0;k<6;k++){c.fillRect(x-3,y+4+k*6,3,2);c.fillRect(x+28,y+4+k*6,3,2)}txt('RAM',x+14,y+21,7,'rgba(255,255,255,.5)')}return}
-  for(let i=0;i<4;i++){const x=392+i*22;c.fillStyle='#14171a';rr(x,110,12,240,3);c.fill()
-    if(i<n){if(s<=9){c.fillStyle='#1d6b3e';rr(x-2,120,16,210,2);c.fill();c.fillStyle='#14171a';for(let k=0;k<6;k++)c.fillRect(x,130+k*32,12,22)}
-      else{c.fillStyle=s>=14?['#3a4148','#6b7a88','#2f62c9','#c4241b','#d4a63c'][tt]:'#1d6b3e';rr(x-2,116,16,228,3);c.fill();
-        if(s>=19&&!calm){const h=(R.t*60+i*40)%360;c.fillStyle=`hsl(${h},90%,60%)`;c.fillRect(x-2,112,16,6)}else if(s<14){c.fillStyle='#14171a';for(let k=0;k<8;k++)c.fillRect(x,124+k*27,12,18)}}}}
+  const c=cx,m=hm('ram'),tt=Math.min(4,Math.ceil(lv('rtim')/3)),n=lv('rch')>0?4:2;
+  if(m<=3){const k=[2,6,8,8][m];for(let i=0;i<k;i++)dip(392+(i%2)*40,120+Math.floor(i/2)*52,28,42,m===0?'1103':'RAM');return}
+  if(m<=5){for(let i=0;i<4;i++){const x=392+i*22,h=m===4?140:190;c.fillStyle='#14171a';rr(x,110,12,h+10,3);c.fill();if(i<n){c.fillStyle='#1d6b3e';rr(x-2,114,16,h,2);c.fill();c.fillStyle='#14171a';for(let k=0;k<Math.floor(h/32);k++)c.fillRect(x,122+k*32,12,22);c.fillStyle='#d4a63c';c.fillRect(x-2,110+h,16,4)}}return}
+  if(m===14){for(let i=0;i<4;i++){const x=396+(i%2)*46,y=150+Math.floor(i/2)*90;for(let l=0;l<6;l++){c.fillStyle=l%2?'#5d646b':'#8d949b';rr(x,y+l*7,34,7,1);c.fill()}txt('HBM',x+17,y+52,8,'#cfd6dc')}return}
+  if(m>=16){if(m===16)for(let i=0;i<4;i++){const x=396+i*22,g=lg(x,110,x+14,350,['rgba(46,230,255,.85)','rgba(46,230,255,.15)']);c.fillStyle=g;rr(x,110,14,240,4);c.fill()}
+    else if(m===17){for(let i=0;i<12;i++)for(let j=0;j<4;j++)circ(398+j*22,118+i*20,3.2,!calm&&Math.random()<R.load*.3?'#fff':'#2ee6ff')}
+    else{const g=c.createRadialGradient(436,230,4,436,230,60);g.addColorStop(0,'#fff');g.addColorStop(.3,'#9fd8ff');g.addColorStop(1,'rgba(46,120,255,0)');c.fillStyle=g;c.beginPath();c.arc(436,230,60,0,7);c.fill()}return}
+  const cnt=m===13||m===15?8:n,w=cnt>4?8:12,gap=cnt>4?11:22;
+  for(let i=0;i<cnt;i++){const x=392+i*gap;c.fillStyle='#14171a';rr(x,110,w,240,3);c.fill();
+    if(m===6){c.fillStyle='#1d6b3e';rr(x-2,120,w+4,210,2);c.fill();c.fillStyle='#14171a';for(let k=0;k<6;k++)c.fillRect(x,130+k*32,w,22)}
+    else{c.fillStyle=m>=13?'#5d646b':['#3a4148','#6b7a88','#2f62c9','#c4241b','#d4a63c'][tt];rr(x-2,116,w+4,228,3);c.fill();
+      if(m>=11&&m<=12&&!calm){c.fillStyle=`hsl(${(R.t*60+i*40)%360},90%,60%)`;c.fillRect(x-2,112,w+4,6)}else if(m<=8){c.fillStyle='rgba(0,0,0,.25)';for(let k=0;k<8;k++)c.fillRect(x,124+k*27,w,18)}}}
+}
+function gpuCard(){
+  const c=cx,m=hm('gpu');if(m===0)return;const gt=Math.min(4,Math.ceil(lv('gcore')/4)),y=368,nm=hwName('gpu',m).replace(/^(GeForce|NVIDIA|Radeon|IBM) /,'');
+  const bracket=()=>{c.fillStyle='#9aa1a8';rr(52,y-12,8,58,2);c.fill()};
+  if(m<=6){const w=m<=5?360:220;c.fillStyle=m===2?'#20502f':'#1e5a3a';rr(64,y-6,w,42,3);c.fill();gold(70,y+34,w-12);c.fillStyle='#14171a';for(let i=0;i<(m<=5?6:3);i++){rr(90+i*50,y+4,30,20,2);c.fill()}bracket();txt(nm,64+w/2,y+15,9,'rgba(255,255,255,.75)');return}
+  if(m<=9){const pc=m===9?'#7a1c1c':m===7?'#1d2f5a':'#1e5a3a';c.fillStyle=pc;rr(64,y-8,250,46,4);c.fill();gold(72,y+36,236);bracket();
+    if(m===7){c.fillStyle='#14171a';rr(110,y+2,44,26,2);c.fill();txt('3Dfx',132,y+15,8,'#cfd6dc');c.strokeStyle='#2b343c';c.lineWidth=4;c.beginPath();c.moveTo(56,y+4);c.bezierCurveTo(16,y-6,16,y+56,56,y+44);c.stroke()}
+    else{fan(140,y+15,17,R.fan*1.4,'#3a434b');c.fillStyle='#9aa1a8';rr(170,y+2,70,26,3);c.fill()}txt(nm,260,y+15,9,'rgba(255,255,255,.8)');return}
+  if(m<=12){const acc=m===11?'#a01e1e':m===12?'#8d949b':'#3a4148';c.fillStyle='#1b1f24';rr(56,y-10,420,50,6);c.fill();c.fillStyle=acc;rr(60,y-6,412,9,3);c.fill();c.strokeStyle='rgba(255,255,255,.06)';c.lineWidth=2;c.beginPath();for(let i=0;i<14;i++){c.moveTo(150+i*22,y+6);c.lineTo(166+i*22,y+36)}c.stroke();
+    fan(100,y+16,19,R.fan*1.6,'#3a434b','#1b1f24');bracket();txt(nm,330,y+22,11,'#cfd6dc','center','Unbounded',600);return}
+  if(m<=15){const h=m===14?64:54,nf=m===14?3:2;c.fillStyle=m===15?'#2b3036':'#1b1f24';rr(56,y-14,440,h,8);c.fill();c.strokeStyle=TC4[gt];c.lineWidth=2;rr(56,y-14,440,h,8);c.stroke();
+    for(let i=0;i<nf;i++)fan(nf===3?150+i*120:180+i*170,y-14+h/2,h*.4,R.fan*1.3+i,'#3a434b','#1b1f24');if(m>=14&&!calm){c.fillStyle=`hsl(${(R.t*50)%360},80%,60%)`;c.fillRect(70,y-12,410,3)}bracket();txt(nm,276,y+h-22,9,'rgba(255,255,255,.55)');return}
+  if(m<=17){c.fillStyle='#2b3036';rr(70,y-14,400,60,6);c.fill();c.fillStyle=lg(0,y-8,0,y+42,['#e0b85c','#8a6a3a']);rr(90,y-8,360,48,4);c.fill();c.strokeStyle='rgba(0,0,0,.2)';c.lineWidth=1;c.beginPath();for(let i=0;i<40;i++){c.moveTo(94+i*9,y-6);c.lineTo(94+i*9,y+38)}c.stroke();txt(m===16?'H100 SXM':'B200',270,y+16,13,'#2b3036','center','Unbounded',800);return}
+  if(m===18){c.fillStyle='#0b0e10';rr(56,y-16,440,64,6);c.fill();for(let i=0;i<18;i++){c.fillStyle='#1b2026';c.fillRect(62+i*24,y-10,20,52);circ(72+i*24,y+36,2,!calm&&Math.random()<R.load?'#19c37d':'#24313a')}txt('NVL72',276,y-24,11,'#19c37d','center','Unbounded',800);return}
+  if(m===19){c.fillStyle='#0c1420';rr(56,y-12,440,56,8);c.fill();c.strokeStyle='rgba(46,230,255,.8)';c.lineWidth=2;c.beginPath();for(let i=0;i<6;i++){const yy=y-4+i*8;c.moveTo(70,yy);for(let x=70;x<480;x+=10)c.lineTo(x,yy+Math.sin(x*.05+R.t*6+i)*2)}c.stroke();return}
+  if(m===20){c.strokeStyle='#d4a63c';for(let k=0;k<4;k++){const w=300-k*60;c.fillStyle=k%2?'#b8862e':'#e0b85c';rr(276-w/2,y-14+k*15,w,8,3);c.fill()}c.lineWidth=1.5;c.beginPath();for(let i=0;i<10;i++){c.moveTo(150+i*26,y-6);c.lineTo(276+(i-5)*6,y+46)}c.stroke();return}
+  const g=c.createRadialGradient(276,y+14,2,276,y+14,90);g.addColorStop(0,'#fff');g.addColorStop(.25,'#ffd23f');g.addColorStop(1,'rgba(120,60,255,0)');c.fillStyle=g;c.beginPath();c.ellipse(276,y+14,220,34,0,0,7);c.fill();
+  c.strokeStyle='rgba(255,255,255,.4)';c.lineWidth=1;for(let k=0;k<3;k++){c.beginPath();c.ellipse(276,y+14,60+k*50,10+k*7,R.t*.2*(k+1),0,5);c.stroke()}
+}
+/* корпус вокруг стенда */
+const BUB=[];
+function caseDraw(){
+  const c=cx,m=hm('case');if(!m)return;const fr=(col,lw)=>{c.strokeStyle=col;c.lineWidth=lw;rr(18,14,554,492,12);c.stroke()};
+  if(m===1){fr('#8a5a2a',12);c.strokeStyle='rgba(60,30,10,.45)';c.lineWidth=1;c.beginPath();for(let i=0;i<5;i++){c.moveTo(20,11+i*2.5);c.lineTo(570,11+i*2.5);c.moveTo(20,500+i*2.5);c.lineTo(570,500+i*2.5)}c.stroke();return}
+  if(m<=4){fr('#d8d0bd',12);c.fillStyle='#b8b0a0';for(let i=0;i<24;i++)c.fillRect(160+i*10,10,5,8);if(m===4){fan(536,46,13,R.fan,'#8a8f94');fan(536,474,13,R.fan+1,'#8a8f94')}return}
+  if(m===5){fr('#2b3036',10);c.save();if(!calm){c.shadowColor='#2ee6ff';c.shadowBlur=14}c.strokeStyle='rgba(46,230,255,.85)';c.lineWidth=3;rr(32,28,526,464,8);c.stroke();c.restore();return}
+  if(m===6){fr('#14171a',14);c.fillStyle='#2b343c';for(let i=0;i<90;i++)c.fillRect(24+i*6,9,2,2);for(let i=0;i<3;i++)fan(150+i*150,14,11,R.fan+i,'#3a434b');return}
+  if(m<=8){fr('#14171a',10);c.fillStyle='rgba(200,230,255,.05)';rr(24,20,542,480,10);c.fill();c.fillStyle=lg(24,20,260,260,['rgba(255,255,255,.13)','rgba(255,255,255,0)']);c.beginPath();c.moveTo(24,20);c.lineTo(240,20);c.lineTo(24,236);c.fill();
+    const fy=m===8?506:14;for(let i=0;i<3;i++){const x=150+i*150;fan(x,fy,11,R.fan+i,'#3a434b');if(!calm){c.strokeStyle=`hsl(${(R.t*60+i*60)%360},90%,60%)`;c.lineWidth=2;c.beginPath();c.arc(x,fy,12,0,7);c.stroke()}}
+    if(m===8){c.strokeStyle='rgba(200,230,255,.25)';c.lineWidth=2;c.beginPath();c.moveTo(566,20);c.lineTo(566,500);c.stroke()}return}
+  if(m===9){fr('#8d949b',12);for(let i=0;i<8;i++)fan(70+i*64,14,9,R.fan*2+i,'#3a434b');return}
+  if(m===10){fr('#0b0e10',14);for(let i=0;i<20;i++)txt(String(i+1),10,30+i*23.5,7,'#5d646b');return}
+  if(m===11||m===12){c.fillStyle=m===11?'rgba(40,140,255,.16)':'rgba(10,70,90,.3)';rr(24,30,542,470,10);c.fill();
+    c.strokeStyle=m===11?'rgba(120,200,255,.6)':'rgba(120,220,220,.4)';c.lineWidth=2;c.beginPath();for(let x=24;x<=566;x+=6)c.lineTo(x,30+Math.sin(x*.05+R.t*2)*2.5);c.stroke();
+    if(!calm){if(BUB.length<40&&Math.random()<.4+R.load)BUB.push({x:rnd(40,550),y:495,r:rnd(1.5,4),v:rnd(30,70)});for(let i=BUB.length-1;i>=0;i--){const b=BUB[i];b.y-=b.v/60;if(b.y<34){BUB.splice(i,1);continue}c.strokeStyle='rgba(220,240,255,.55)';c.lineWidth=1;c.beginPath();c.arc(b.x+Math.sin(b.y*.1)*2,b.y,b.r,0,7);c.stroke()}}
+    if(m===12){for(let k=0;k<2;k++){const fx2=(R.t*40+k*260)%620-40,fy=120+k*200;c.fillStyle='rgba(255,170,60,.7)';c.beginPath();c.ellipse(fx2,fy,12,5,0,0,7);c.fill();c.beginPath();c.moveTo(fx2-10,fy);c.lineTo(fx2-18,fy-6);c.lineTo(fx2-18,fy+6);c.fill()}}
+    fr(m===11?'#5d646b':'#3a4a55',m===11?8:16);return}
+  if(m===13){fr('#c9ced3',6);c.fillStyle='rgba(255,255,255,.7)';for(let i=0;i<40;i++)c.fillRect((i*137)%560+14,i%2?4:508,1.5,1.5);return}
+  if(m===14){fr('#6b6f75',14);c.fillStyle='rgba(0,0,0,.3)';for(let i=0;i<30;i++){c.beginPath();c.arc(20+(i*97)%550,i%2?12:506,2+i%3,0,7);c.fill()}return}
+  if(m===15){c.save();if(!calm){c.shadowColor='#ffd23f';c.shadowBlur=18}fr('#d4a63c',8);c.restore();return}
+  const g=c.createRadialGradient(295,260,120,295,260,360);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.65)');c.fillStyle=g;c.fillRect(14,10,562,500);
 }
 function pkg(){
   const c=cx,s=st(),pk=s.pk,x=CX0,y=CY0,lbl=s.n.replace(/^(Intel|AMD|MOS|Zilog|Motorola) /,'').replace('Core ','').slice(0,10);
@@ -685,37 +1166,128 @@ function cooler(){
   txt(ct===7?'CO₂':ct===8?'LN₂':'LHe',x,y+pr+14,11,'#e9eef2');
   fogPuff(x,y+pr*.6,ct===7?.25:.45);
 }
+/* справа внизу: блок питания, накопитель, розетка, клавиатура */
+function psuDraw(){
+  const c=cx,m=hm('psu'),x=604,y=332,w=168,h=88,bad=ovlP()>1;
+  if(m===0){c.fillStyle='#5d646b';rr(x+12,y+6,144,76,6);c.fill();c.fillStyle='#0b0f12';rr(x+22,y+16,64,24,3);c.fill();txt('5.00V',x+54,y+28,12,'#ff4d4d');circ(x+108,y+28,9,'#2b3036');circ(x+136,y+28,9,'#2b3036');circ(x+36,y+62,6,'#c4241b');circ(x+60,y+62,6,'#14171a')}
+  else if(m<=2){c.fillStyle='#d8d0bd';rr(x+6,y+4,156,80,6);c.fill();c.fillStyle='#b8b0a0';for(let i=0;i<8;i++)c.fillRect(x+20,y+16+i*7,70,3);if(m===2){c.fillStyle='#c4241b';rr(x+118,y+20,26,40,4);c.fill()}}
+  else if(m<=8){c.fillStyle=m<=4?'#8d949b':'#1b1f24';rr(x,y,w,h,8);c.fill();fan(x+48,y+44,30,R.fan*.8,'#3a434b');
+    if(m>=5){const bc=['#cd7f32','#d4a63c','#e5e4e2','#9aa1a8'][m-5];c.fillStyle=bc;rr(x+100,y+14,56,22,4);c.fill();txt('80+',x+128,y+25,10,'#14171a','center','Unbounded',800)}
+    else{c.fillStyle='#5d646b';for(let i=0;i<5;i++)c.fillRect(x+100,y+16+i*8,54,3)}}
+  else if(m===9){c.fillStyle=lg(x,0,x+w,0,['#8d949b','#d9dde1','#8d949b']);rr(x,y+26,w,34,4);c.fill();fan(x+20,y+43,12,R.fan,'#3a434b');c.fillStyle='#2b3036';rr(x+w-22,y+30,14,26,3);c.fill()}
+  else if(m===10){for(let k=0;k<3;k++){c.fillStyle='#1b1f24';rr(x,y+4+k*28,w,24,3);c.fill();for(let i=0;i<6;i++)circ(x+20+i*24,y+16+k*28,3,'#19c37d')}}
+  else if(m===11){for(let k=0;k<3;k++){c.fillStyle='#5d646b';rr(x+8+k*54,y+8,46,74,4);c.fill();c.fillStyle='#ffd23f';c.beginPath();c.moveTo(x+34+k*54,y+24);c.lineTo(x+24+k*54,y+48);c.lineTo(x+32+k*54,y+48);c.lineTo(x+28+k*54,y+66);c.lineTo(x+42+k*54,y+38);c.lineTo(x+34+k*54,y+38);c.fill()}}
+  else if(m===12){c.fillStyle=lg(x,0,x+w,0,['#1b6b8a','#2ee6ff','#1b6b8a']);rr(x+4,y+32,w-8,24,12);c.fill();c.fillStyle='rgba(230,245,255,.5)';for(let i=0;i<16;i++)c.fillRect(x+10+i*10,y+28+(i%3)*14,3,3)}
+  else{const cx2=x+w/2,cy2=y+h/2;if(m===13){const g=c.createRadialGradient(cx2,cy2,2,cx2,cy2,30);g.addColorStop(0,'#fff');g.addColorStop(.4,'#ffd23f');g.addColorStop(1,'rgba(255,150,40,0)');c.fillStyle=g;c.beginPath();c.arc(cx2,cy2,30,0,7);c.fill();c.strokeStyle='#2ee6ff';c.lineWidth=3;c.beginPath();c.ellipse(cx2,cy2,62,16,-.2,0,7);c.stroke()}
+    else if(m===14){c.strokeStyle='rgba(160,200,255,.8)';c.lineWidth=4;c.beginPath();c.moveTo(cx2-80,cy2-30);c.lineTo(cx2+80,cy2+30);c.stroke();circ(cx2,cy2,10,'#fff');c.strokeStyle='#ffd23f';c.lineWidth=2;c.beginPath();c.ellipse(cx2,cy2,34,9,.36,0,7);c.stroke()}
+    else{c.strokeStyle='#ff7a3c';c.lineWidth=5;c.beginPath();c.ellipse(cx2,cy2,62,14,0,0,7);c.stroke();circ(cx2,cy2,18,'#000');c.strokeStyle='rgba(255,210,63,.6)';c.lineWidth=2;c.beginPath();c.arc(cx2,cy2,21,0,7);c.stroke()}}
+  if(hwOpen(HC.psu))txt(fmtW(inW())+' / '+fmtW(psuCap()),x+w/2,y+h+6,10,bad?'#ff4d4d':'#9aa8b3');
+}
+function storageDraw(){
+  const c=cx,m=hm('ssd'),x=606,y=440,blink=!calm&&R.bsod<=0&&Math.random()<R.load*.6;
+  if(m===0){circ(x+24,y+26,22,'#3a3226');circ(x+24,y+26,6,'#1b1b1b');c.fillStyle='#efe6cf';c.fillRect(x+24,y+18,72,16);c.fillStyle='#3a3226';for(let i=0;i<9;i++)if((i*7+Math.floor(R.t*4))%3)circ(x+30+i*7,y+26,1.6,'#3a3226');return}
+  if(m===1){c.fillStyle='#2b3036';rr(x+6,y+8,86,44,4);c.fill();c.fillStyle='#efe6cf';rr(x+14,y+14,70,18,2);c.fill();for(const k of [0,1]){c.save();c.translate(x+32+k*34,y+38);c.rotate(R.load>.05?R.fan*.3:0);c.fillStyle='#14171a';c.beginPath();c.arc(0,0,8,0,7);c.fill();c.fillStyle='#cfd6dc';for(let i=0;i<6;i++){c.rotate(1.047);c.fillRect(-1,4,2,3)}c.restore()}return}
+  if(m===2){c.fillStyle='#14171a';rr(x+20,y+2,54,54,2);c.fill();circ(x+47,y+29,8,'#5d646b');circ(x+47,y+29,4,'#14171a');c.fillStyle='#3a3226';rr(x+43,y+40,8,14,4);c.fill();return}
+  if(m===3){c.fillStyle='#2f62c9';rr(x+24,y+6,48,48,3);c.fill();c.fillStyle='#c9ced3';rr(x+36,y+6,26,18,2);c.fill();c.fillStyle='#efe6cf';rr(x+30,y+30,36,22,2);c.fill();return}
+  if(m===4){c.fillStyle='#d8d0bd';rr(x,y+4,96,50,4);c.fill();c.fillStyle='#8a8478';rr(x+8,y+14,56,10,2);c.fill();circ(x+82,y+40,3,blink?'#ff4d4d':'#4a1010');return}
+  if(m<=7){c.fillStyle=lg(x+10,0,x+86,0,['#8d949b','#d9dde1','#8d949b']);rr(x+10,y+4,76,50,4);c.fill();c.fillStyle='#efe6cf';rr(x+22,y+14,52,22,2);c.fill();txt(m===7?'Raptor':'IDE',x+48,y+25,8,'#3a3226');circ(x+78,y+46,2.5,blink?'#19c37d':'#123a22');return}
+  if(m<=9){c.fillStyle=m===8?'#8d949b':'#1b1f24';rr(x+10,y+12,76,34,4);c.fill();txt(m===8?'intel':'SSD',x+48,y+29,9,m===8?'#2f62c9':'#cfd6dc','center','Unbounded',700);return}
+  if(m<=12){c.fillStyle='#111518';rr(x+4,y+20,88,18,3);c.fill();c.fillStyle='#2b3036';for(let i=0;i<3;i++){rr(x+16+i*22,y+23,16,12,1);c.fill()}gold(x+84,y+22,8);if(m===12){c.fillStyle='#3a4148';rr(x+4,y+12,80,10,3);c.fill();c.strokeStyle='rgba(0,0,0,.4)';c.beginPath();for(let i=0;i<10;i++){c.moveTo(x+8+i*8,y+12);c.lineTo(x+8+i*8,y+22)}c.stroke()}return}
+  if(m<=14){const k=m===13?1:3,cols=k===1?8:3,rows=k===1?3:4;for(let r=0;r<k;r++){const bx=x+r*33;c.fillStyle='#1b1f24';rr(bx,y,k===1?96:30,56,3);c.fill();for(let i=0;i<cols*rows;i++){c.fillStyle=!calm&&Math.random()<R.load*.4?'#19c37d':'#1b2a22';c.fillRect(bx+4+(i%cols)*(k===1?11:8),y+6+Math.floor(i/cols)*(k===1?16:12),k===1?8:6,k===1?10:8)}}return}
+  if(m===15){const g=c.createLinearGradient(x,y,x+96,y+56);g.addColorStop(0,'rgba(255,120,200,.6)');g.addColorStop(.5,'rgba(120,255,240,.6)');g.addColorStop(1,'rgba(255,240,120,.6)');c.fillStyle=g;c.beginPath();c.arc(x+48,y+28,26,0,7);c.fill();c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=1.5;c.stroke();return}
+  if(m===16){c.lineWidth=2;for(let i=0;i<24;i++){const px=x+4+i*3.8,a=R.t*2+i*.5,y1=y+28+Math.sin(a)*16,y2=y+28-Math.sin(a)*16;c.strokeStyle='rgba(200,210,220,.35)';c.beginPath();c.moveTo(px,y1);c.lineTo(px,y2);c.stroke();circ(px,y1,2,'#ff7a3c');circ(px,y2,2,'#2ee6ff')}return}
+  circ(x+48,y+28,16,'#000');c.strokeStyle='#ff7a3c';c.lineWidth=3;c.beginPath();c.ellipse(x+48,y+28,40,8,0,0,7);c.stroke();
+}
+function gridDraw(){
+  const c=cx,m=hm('grid'),x=716,y=440,bad=ovlG()>1;c.strokeStyle='#14171a';c.lineWidth=5;c.beginPath();c.moveTo(x+28,y+6);c.quadraticCurveTo(x+62,y+4,x+54,412);c.stroke();
+  if(m<=2){c.fillStyle=m===0?'#cfc8b6':'#eef1f4';rr(x+4,y+6,48,48,m===0?24:8);c.fill();if(m){c.fillStyle='#d9dde1';c.beginPath();c.arc(x+28,y+30,17,0,7);c.fill();c.fillStyle='#9aa1a8';c.fillRect(x+26,y+13,4,5);c.fillRect(x+26,y+42,4,5)}circ(x+21,y+30,3,'#14171a');circ(x+35,y+30,3,'#14171a');
+    if(m===0){c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=1;c.beginPath();c.moveTo(x+6,y+12);c.lineTo(x+14,y+20);c.lineTo(x+10,y+26);c.stroke()}if(m===2){c.fillStyle='#2b3036';rr(x-14,y+12,14,30,2);c.fill();c.fillStyle='#19c37d';c.fillRect(x-11,y+18,8,6)}}
+  else if(m===3){c.fillStyle='#c4241b';c.beginPath();c.arc(x+28,y+30,24,0,7);c.fill();c.fillStyle='#7a1414';c.beginPath();c.arc(x+28,y+30,16,0,7);c.fill();for(let i=0;i<5;i++){const a=i*1.256-1.57;circ(x+28+Math.cos(a)*9,y+30+Math.sin(a)*9,2.5,'#d4a63c')}}
+  else if(m===4){c.fillStyle='#8d949b';rr(x+2,y+2,52,54,3);c.fill();c.fillStyle='#ffd23f';c.beginPath();c.moveTo(x+30,y+12);c.lineTo(x+18,y+34);c.lineTo(x+27,y+34);c.lineTo(x+24,y+50);c.lineTo(x+38,y+26);c.lineTo(x+29,y+26);c.fill()}
+  else if(m===5){c.fillStyle='#5d646b';rr(x+6,y+24,44,30,3);c.fill();c.fillStyle='#c9ced3';for(let i=0;i<3;i++){rr(x+12+i*14,y+4,6,22,2);c.fill()}}
+  else if(m===6){c.fillStyle='#8d949b';c.fillRect(x+10,y+14,12,42);c.fillRect(x+26,y+34,26,22);for(let i=0;i<3;i++)circ(x+16+Math.sin(R.t+i)*3,y+8-i*7,4+i,'rgba(200,210,220,.4)')}
+  else if(m===7){c.fillStyle='#c9ced3';c.beginPath();c.moveTo(x+8,y+56);c.quadraticCurveTo(x+22,y+28,x+12,y+8);c.lineTo(x+44,y+8);c.quadraticCurveTo(x+34,y+28,x+48,y+56);c.fill();for(let i=0;i<3;i++)circ(x+28+Math.sin(R.t*.8+i)*4,y+2-i*6,6+i*2,'rgba(230,240,248,.45)')}
+  else if(m===8){c.strokeStyle='#b06cff';c.lineWidth=7;c.beginPath();c.ellipse(x+28,y+30,22,12,0,0,7);c.stroke();c.strokeStyle='rgba(255,180,255,.8)';c.lineWidth=2;c.beginPath();c.ellipse(x+28,y+30,22,12,0,0,7);c.stroke()}
+  else if(m===9){c.fillStyle='#2f62c9';c.fillRect(x-6,y+24,26,12);c.fillRect(x+36,y+24,26,12);circ(x+28,y+30,6,'#c9ced3')}
+  else{const cx2=x+28,cy2=y+30;if(m===10){const g=c.createRadialGradient(cx2,cy2,2,cx2,cy2,18);g.addColorStop(0,'#fff');g.addColorStop(1,'#ffb020');c.fillStyle=g;c.beginPath();c.arc(cx2,cy2,16,0,7);c.fill();c.strokeStyle='rgba(46,230,255,.7)';c.lineWidth=1;for(let k=0;k<3;k++){c.beginPath();c.ellipse(cx2,cy2,24,24*Math.abs(Math.cos(R.t*.3+k)),k,0,7);c.stroke()}}
+    else if(m===11){circ(cx2,cy2,6,'#fff');c.strokeStyle='rgba(160,200,255,.8)';c.lineWidth=3;c.beginPath();c.moveTo(cx2,cy2-30);c.lineTo(cx2,cy2+30);c.stroke()}
+    else{circ(cx2,cy2,10,'#000');c.strokeStyle='#ff7a3c';c.lineWidth=3;c.beginPath();c.ellipse(cx2,cy2,26,6,0,0,7);c.stroke()}}
+  if(bad&&Math.sin(R.t*8)>0)txt('⚡',x+48,y+8,14,'#ff4d4d');
+}
+function kbDraw(){
+  const c=cx,m=hm('kb'),x=598,y=302,hot=R.click.length>0;
+  const keys=(col,kc,rgb)=>{c.fillStyle=col;rr(x,y,168,24,4);c.fill();for(let r=0;r<3;r++)for(let i=0;i<20;i++){const on=hot&&((i*7+r*3+Math.floor(R.t*20))%11===0);c.fillStyle=on?'#ffd23f':rgb&&!calm?`hsl(${(R.t*80+i*12)%360},80%,55%)`:kc;c.fillRect(x+5+i*8,y+4+r*6.5,6,5)}};
+  const mouse=(col,glow)=>{c.fillStyle=col;c.beginPath();c.ellipse(x+184,y+12,9,13,0,0,7);c.fill();if(glow){c.fillStyle=glow;c.fillRect(x+177,y+23,14,2)}c.strokeStyle='#2b343c';c.lineWidth=1.5;c.beginPath();c.moveTo(x+184,y-1);c.quadraticCurveTo(x+180,y-8,x+170,y-4);c.stroke()};
+  if(m===0){c.fillStyle='#2b3036';rr(x,y,184,24,3);c.fill();const b=Math.floor(S.money)%65536;for(let i=0;i<16;i++){const up=(b>>i)&1;circ(x+10+i*11.5,y+6,2.2,up?'#ff4d4d':'#4a1010');c.fillStyle='#c9ced3';c.fillRect(x+8+i*11.5,up?y+11:y+15,4,8)}return}
+  if(m===1){keys('#cfc8b6','#5d646b');return}
+  if(m<=4){keys('#d8d0bd','#b8b0a0');if(m>=3)mouse(m===3?'#d8d0bd':'#3a4148',m===4?'#ff4d4d':0);return}
+  if(m<=7){keys('#14171a','#2b3036',m>=6);mouse('#1b1f24',m>=6&&!calm?`hsl(${(R.t*80)%360},80%,55%)`:'#2ee6ff');return}
+  const g=c.createRadialGradient(x+92,y+12,2,x+92,y+12,30);g.addColorStop(0,m===10?'#ffd23f':'#ff8ad8');g.addColorStop(1,'rgba(255,138,216,0)');c.fillStyle=g;c.beginPath();c.arc(x+92,y+12,30,0,7);c.fill();
+  c.strokeStyle=m===10?'#ffd23f':'#ff8ad8';c.lineWidth=1.5;for(let k=1;k<=3;k++){c.globalAlpha=hot?1:.4;c.beginPath();c.arc(x+92,y+12,8+k*8+(R.t*20)%8,-.6,.6);c.stroke();c.beginPath();c.arc(x+92,y+12,8+k*8+(R.t*20)%8,Math.PI-.6,Math.PI+.6);c.stroke()}c.globalAlpha=1;
+}
 function side(){
   const c=cx,s=S.stage,ct=s<=25?coolTier():0;
-  if(s<=25&&lv('psu')){const pt=Math.min(4,Math.floor(lv('psu')/3));c.fillStyle='#1b1f24';rr(604,332,168,90,8);c.fill();c.strokeStyle=['#8a6a3a','#9aa1a8','#c9ced3','#d4a63c','#e9eef2'][pt];c.lineWidth=2;rr(604,332,168,90,8);c.stroke();
-    fan(650,377,30,R.fan*.8,'#3a434b');txt(['BRONZE','SILVER','GOLD','PLATINUM','TITANIUM'][pt],728,360,9,'#cfd6dc');txt(fmt(300+lv('psu')*150)+' W',728,384,12,'#e8f0f2')}
+  psuDraw();storageDraw();gridDraw();kbDraw();
   if(ct===6){c.fillStyle='#2b3036';rr(790,340,96,90,8);c.fill();c.fillStyle='#0b0f12';rr(800,350,76,26,4);c.fill();txt('5.0°C',838,363,13,'#2ee6ff');for(let i=0;i<4;i++){c.fillStyle='#3a434b';c.fillRect(800,386+i*9,76,4)}}
   if(ct>=8){c.fillStyle=lg(810,0,880,0,['#8d949b','#e9eef2','#8d949b']);rr(812,300,66,180,24);c.fill();c.fillStyle='#5d646b';rr(832,290,26,14,4);c.fill();txt(ct===9?'He':'N₂',845,390,16,'#2b3036');fogPuff(845,300,.1)}
   if(ct===7){c.fillStyle='#e8eef2';rr(790,436,96,52,6);c.fill();txt('CO₂',838,462,12,'#5d646b')}
 }
-function monitor(){
+/* мониторы: до шести, у каждого свой экран; если карта не тянет — кадры дёргаются */
+const MLAY={1:[[592,14,292,250]],2:[[590,8,300,168],[650,184,180,98]],3:[[590,8,300,168],[590,184,146,98],[744,184,146,98]],4:[[590,8,300,162],[590,176,97,86],[691,176,97,86],[792,176,97,86]],
+  5:[[590,8,198,162],[794,8,96,78],[794,92,96,78],[590,176,146,96],[744,176,146,96]],6:[[590,8,198,162],[794,8,96,78],[794,92,96,78],[590,176,97,96],[691,176,97,96],[792,176,97,96]]};
+function dispMode(){const mt=hm('mon'),g=hm('gpu');if(mt===0)return 'paper';if(g<=1)return mt===1?'gray':'green';if(mt===3||g===3)return g===3?'amber':'green';if(g===2||mt===2)return 'cga';return 'color'}
+function applyMode(x,y,w,h){const mode=dispMode(),mt=hm('mon'),c=cx;if(mode!=='color'){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
+    c.globalCompositeOperation='saturation';c.fillStyle='#808080';c.fillRect(x,y,w,h);
+    if(mode==='paper'){c.globalCompositeOperation='difference';c.fillStyle='#fff';c.fillRect(x,y,w,h);c.globalCompositeOperation='multiply';c.fillStyle='#efe6cf';c.fillRect(x,y,w,h)}
+    else if(mode!=='gray'){c.globalCompositeOperation='multiply';c.fillStyle=mode==='green'?'#4dff88':mode==='amber'?'#ffb347':'#66ffff';c.fillRect(x,y,w,h)}c.restore()}
+  if(mt>=1&&mt<=6){c.fillStyle='rgba(0,0,0,.14)';for(let yy=y;yy<y+h;yy+=3)c.fillRect(x,yy,w,1)}
+  if(mt===14){c.fillStyle='rgba(46,230,255,.12)';c.fillRect(x,y,w,h)}}
+function bezel(x,y,w,h){const c=cx,mt=hm('mon');
+  if(mt===14){c.fillStyle='#1b2026';rr(x+w*.3,y+h-6,w*.4,8,3);c.fill();return}
+  if(mt===16){c.strokeStyle='rgba(255,255,255,.25)';c.lineWidth=1;rr(x,y,w,h,6);c.stroke();return}
+  c.fillStyle=mt===0?'#cfc8b6':mt===1?'#6b4423':mt<=5?'#d8d0bd':mt===6?'#3a4148':mt===15?'#3a2440':'#14171a';rr(x,y,w,h,mt<=6?14:mt===13?4:10);c.fill();
+  if(mt===15){c.strokeStyle='rgba(255,138,216,.6)';c.lineWidth=2;rr(x,y,w,h,10);c.stroke()}}
+function monitor(noStand){
   const c=cx,x=592,y=14,w=292,h=250,sx=x+10,sy=y+10,sw=w-20,sh=h-34;
-  c.fillStyle='#2b3036';c.fillRect(728,y+h,24,30);c.beginPath();c.ellipse(740,y+h+32,52,8,0,0,7);c.fill();
-  c.fillStyle='#14171a';rr(x,y,w,h,10);c.fill();c.fillStyle=R.bsod>0?'#1446b8':'#061017';rr(sx,sy,sw,sh,4);c.fill();
+  if(!noStand){c.fillStyle='#2b3036';c.fillRect(728,y+h,24,30);c.beginPath();c.ellipse(740,y+h+32,52,8,0,0,7);c.fill()}
+  bezel(x,y,w,h);c.fillStyle=R.bsod>0?'#1446b8':'#061017';rr(sx,sy,sw,sh,4);c.fill();
+  c.save();c.beginPath();c.rect(sx,sy,sw,sh);c.clip();monContent(sx,sy,sw,sh);c.restore();applyMode(sx,sy,sw,sh);
+}
+function monContent(sx,sy,sw,sh){const c=cx;
   if(R.bsod>0){txt(t('bsodS'),sx+sw/2,sy+70,16,'#fff','center','Unbounded',800);txt(t('bsodR',Math.ceil(R.bsod)),sx+sw/2,sy+110,13,'#dfe8ff');txt('0x0000OC',sx+sw/2,sy+140,11,'rgba(255,255,255,.6)');return}
   const s=st();txt(chipName(S.stage),sx+10,sy+14,12,'#cfe9dc','left','Unbounded',600);txt(turboOn()?'TURBO':s.y?String(s.y):'',sx+sw-10,sy+14,11,turboOn()?'#2ee6ff':'#7d8a94','right',turboOn()?'Unbounded':'JetBrains Mono',800);
   if(BM.on){bmScreen(sx,sy,sw,sh);return}
-  if(REC.on||REC.show>0){recScreen(sx,sy,sw,sh);return}
+  if(REC.on||REC.show>0||REC.val>0){recScreen(sx,sy,sw,sh);return}
   const f=clk();txt(f?fmtF(f):fmtP(perf()),sx+10,sy+44,22,R.thr?'#ff4d4d':'#2ee6ff','left');
   txt(f?fmtP(perf()):'',sx+sw-10,sy+44,11,'#9aa8b3','right');
   const T=R.T;txt(Math.round(T)+'°C',sx+10,sy+70,14,T>90?'#ff4d4d':T>70?'#ff7a3c':T<0?'#2ee6ff':'#cfe9dc','left');
   c.fillStyle='#0f1a22';rr(sx+70,sy+64,sw-80,10,4);c.fill();c.fillStyle=lg(sx+70,0,sx+sw-10,0,['#19c37d','#ffd23f','#ff4d4d']);rr(sx+70,sy+64,(sw-80)*R.load,10,4);c.fill();
-  // ядра
   const n=Math.min(64,Math.max(1,s.c||64)),cols=Math.ceil(Math.sqrt(n*3.2)),rows=Math.ceil(n/cols),gw=sw-20,gh=rows<=2?28:sh-150,cw=gw/cols,ch=Math.min(26,gh/rows);
   for(let i=0;i<n;i++){const cx2=sx+10+(i%cols)*cw,cy2=sy+86+Math.floor(i/cols)*ch,l=c01(R.load*(0.75+.25*Math.sin(R.t*3+i*1.7)));
     c.fillStyle='#0f1a22';c.fillRect(cx2+1,cy2+1,cw-2,ch-2);c.fillStyle=T>90?'#ff4d4d':l>.8?'#ffd23f':'#19c37d';c.fillRect(cx2+1,cy2+1+(ch-2)*(1-l),cw-2,(ch-2)*l)}
   if((s.c||0)>64)txt('×'+fmt(Math.round(s.c/64)),sx+sw-12,sy+86+rows*ch+8,10,'#7d8a94','right');
-  // график нагрузки
   const gy=sy+sh-40;c.strokeStyle='#19c37d';c.lineWidth=1.5;c.beginPath();R.hist.forEach((v,i)=>{const px=sx+10+i*(sw-20)/59,py=gy+18-v*18;i?c.lineTo(px,py):c.moveTo(px,py)});c.stroke();
-  // программы
   const sw2=PARTS.filter(p=>p.sw&&lv(p.id));sw2.forEach((p,i)=>{const bx=sx+10+i*40;c.fillStyle='#0f2a1e';rr(bx,sy+sh-16,36,13,3);c.fill();txt(p.sw,bx+18,sy+sh-9,8,'#19c37d')});
-
 }
+const CODE=['for(i=0;i<n;i++)','  acc+=a[i]*b[i];','mov eax,[esi]','jnz .loop','#pragma omp simd','vfmadd231ps','if(T>95) throttle();','return perf*K;','while(1){load++}','push rbp'];
+function miniMon(i,x,y,w,h){const c=cx,u=gpuU(),hz=hzNow();bezel(x,y,w,h);const sx=x+5,sy=y+5,sw=w-10,sh=h-(hm('mon')<=6?14:10);
+  c.fillStyle=R.bsod>0?'#1446b8':'#061017';c.fillRect(sx,sy,sw,sh);c.save();c.beginPath();c.rect(sx,sy,sw,sh);c.clip();
+  const f=u>1?Math.max(3,60/u):60,tt=calm?0:Math.floor(R.t*f)/f,app=(i-1)%5;
+  if(R.bsod>0){txt(':(',sx+sw/2,sy+sh/2,18,'#fff','center','Unbounded',800)}
+  else if(app===0){for(let k=0;k<10;k++){const yy=sy+8+k*10-(tt*24)%10;txt(CODE[(k+Math.floor(tt*2.4))%CODE.length],sx+4,yy,7,k%3?'#9ed7ad':'#2ee6ff','left')}}
+  else if(app===1){const off=Math.floor(tt*12)%150;for(let k=0;k<6;k++)txt(PI.slice(off+k*18,off+k*18+18),sx+4,sy+8+k*11,8,'#19c37d','left')}
+  else if(app===2){const a=tt*1.4,P=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],E=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]],r=Math.min(sw,sh)*.28;
+    const pr=P.map(([X,Y,Z])=>{const x2=X*Math.cos(a)-Z*Math.sin(a),z2=X*Math.sin(a)+Z*Math.cos(a),y2=Y*Math.cos(a*.7)-z2*Math.sin(a*.7),z3=Y*Math.sin(a*.7)+z2*Math.cos(a*.7),p=3/(3+z3);return [sx+sw/2+x2*r*p,sy+sh/2+y2*r*p]});
+    c.strokeStyle=hm('gpu')>=7?'#ff7a3c':'#2ee6ff';c.lineWidth=1.5;c.beginPath();for(const [a1,b1] of E){c.moveTo(...pr[a1]);c.lineTo(...pr[b1])}c.stroke()}
+  else if(app===3){c.strokeStyle='#ffd23f';c.lineWidth=1.5;c.beginPath();R.hist.forEach((v,k)=>{const px=sx+k*sw/59,py=sy+sh-6-v*(sh-16);k?c.lineTo(px,py):c.moveTo(px,py)});c.stroke();txt(Math.round(R.T)+'°C',sx+4,sy+8,8,'#ff7a3c','left')}
+  else{for(let k=0;k<Math.floor(sw/7);k++){const yy=(tt*60*(1+k%3)+k*37)%(sh+20);txt(String.fromCharCode(0x30A0+((k*13+Math.floor(tt*8))%90)),sx+3+k*7,sy+yy-10,7,'#19c37d','left')}}
+  c.restore();applyMode(sx,sy,sw,sh);
+  if(R.bsod<=0)txt(Math.round(Math.min(hz,hz/Math.max(1,u)))+' FPS',x+w-6,y+9,7,u>1?'#ff4d4d':'#7d8a94','right');
+}
+function monitorsDraw(){const c=cx,n=monN();if(n===1){monitor(false);return}
+  c.fillStyle='#2b3036';c.fillRect(736,268,10,28);c.beginPath();c.ellipse(741,298,46,7,0,0,7);c.fill();
+  const [x,y,w,h]=MLAY[n][0],k=Math.min(w/292,h/250);c.save();c.translate(x+(w-292*k)/2,y+(h-250*k)/2);c.scale(k,k);c.translate(-592,-14);monitor(true);c.restore();
+  for(let i=1;i<n;i++){const [x2,y2,w2,h2]=MLAY[n][i];miniMon(i,x2,y2,w2,h2)}}
 function rack(){const c=cx;
   for(const [x0,w0,dim] of [[60,240,.55],[320,240,1]]){c.fillStyle='#14171a';rr(x0,24,w0,470,8);c.fill();c.strokeStyle='#2b343c';c.lineWidth=2;rr(x0,24,w0,470,8);c.stroke();
     for(let i=0;i<20;i++){const yy=34+i*22.5;c.fillStyle=i%5===0?'#20262c':'#1b2026';c.fillRect(x0+10,yy,w0-20,20);
@@ -740,8 +1312,8 @@ function comp(){const c=cx,x=300,y=262,a=calm?.6:R.t*.4,n=5,s=34,pts=[];for(let 
 }
 function draw(dt){
   const c=cx;c.setTransform(SC,0,0,SC,0,0);c.fillStyle=lg(0,0,0,520,['#11171c','#0b0f12']);c.fillRect(0,0,900,520);c.fillStyle='#1a2026';c.fillRect(0,500,900,20);
-  const s=S.stage;if(s<=25)board();else if(s===26)rack();else if(s===27)superc();else if(s===28)matr();else comp();
-  side();monitor();
+  const s=S.stage;if(s<=25){board();caseDraw()}else if(s===26)rack();else if(s===27)superc();else if(s===28)matr();else comp();
+  side();monitorsDraw();
   // туман
   for(let i=R.fog.length-1;i>=0;i--){const f=R.fog[i];f.l-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.r+=12*dt;if(f.l<=0){R.fog.splice(i,1);continue}const al=Math.min(f.a,f.l*.3);c.fillStyle=`rgba(230,240,248,${al.toFixed(3)})`;c.beginPath();c.arc(f.x,f.y,f.r,0,7);c.fill()}
   // клики и всплывающие суммы
@@ -764,7 +1336,7 @@ function toast(s){const box=$('#toasts'),d=document.createElement('div');d.class
 const PI='3.14159265358979323846264338327950288419716939937510582097494459230781640628620899862803482534211706798214808651328230664709384460955058223172535940812848111745028410270193852110555964462294895493038196';
 const BM={on:false};
 const oppTime=l=>{const s=st();return [60,60*s.st/(s.st+.5*(s.mx-s.st)),60*s.st/s.mx*.97][l]};
-const myTime=()=>60*st().st/(perf()*[.92,1,1.08][S.prof]);
+const myTime=()=>60*st().st/(perf()*[.92,1,1.08][S.prof]*ramPi());
 const oppPrize=l=>base()*[12,35,100][l];
 function duel(l){
   if(BM.on||R.bsod>0||REC.on||Date.now()<(S.rcd[l]||0))return;
@@ -786,19 +1358,17 @@ function bmScreen(sx,sy,sw,sh){const c=cx,slow=Math.max(BM.me,BM.op),u=c01(BM.t/
   const bar=(y,f,lb,col,tm)=>{txt(lb,sx+10,y,11,'#9aa8b3','left');c.fillStyle='#0f1a22';rr(sx+90,y-6,sw-170,12,5);c.fill();c.fillStyle=col;rr(sx+90,y-6,(sw-170)*f,12,5);c.fill();txt(f>=1?fmtT(tm):Math.round(f*100)+'%',sx+sw-10,y,11,'#cfe9dc','right')};
   bar(sy+138,fm,t('slYou'),'#2ee6ff',BM.me);bar(sy+162,fo,t('opp')[BM.l].split(' ')[0],'#ff7a3c',BM.op)}
 /* ---------- рекорд частоты ---------- */
-const REC={on:false,f:0,fc:0,H:1,acc:0,x:0,show:0,res:''};
+const REC={on:false,f:0,fc:0,H:1,acc:0,x:0,show:0,res:'',val:0};
 const recOk=()=>S.stage<=26&&st().f0>0;
-const headroom=()=>1.02+.035*coolTier();
+const headroom=()=>1.02+.035*coolTier()+.004*hm('mb')+.04*hq('mb');
 function recStart(){if(!recOk()||R.bsod>0||BM.on)return;Object.assign(REC,{on:true,fc:clkN(),f:clkN(),H:headroom(),acc:0,x:0,show:0,res:''});pop(400)}
-function recTick(dt){if(REC.show>0)REC.show-=dt;if(!REC.on)return;REC.acc+=dt;
-  while(REC.acc>=.16&&REC.on){REC.acc-=.16;REC.f*=1.006;REC.x=(REC.f/REC.fc-1)/(REC.H-1);const p=REC.x<=1?.01+.3*REC.x**3:.3+(REC.x-1)*1.5;beep(300+REC.x*900,.04,.03,'square');
-    if(Math.random()<p){REC.on=false;REC.res='crash';REC.show=2.5;R.bsod=rebootT();S.cnt.bsod=(S.cnt.bsod||0)+1;toast(t('recCrash'));beep(180,.5,.08,'square');checkAch()}}}
+function recTick(dt){if(REC.show>0)REC.show-=dt;recValTick(dt)}
 function recStop(){if(!REC.on)return;REC.on=false;REC.show=2.5;const s=S.stage,f=REC.f;
   if(f>(S.fr[s]||0)+.001){const pz=base()*30*(1+3*(f/REC.fc-1));earn(pz,true);S.fr[s]=f;S.frMax=Math.max(S.frMax||0,f);REC.res='new';toast(t('recNew',fmtF(f),fmt(pz)));pop(1300)}
   else{REC.res='same';toast(t('recSame',fmtF(f)))}checkAch();save()}
 function recScreen(sx,sy,sw,sh){const c=cx;txt(fmtF(REC.f||clkN()),sx+sw/2,sy+70,30,REC.res==='crash'?'#ff4d4d':'#2ee6ff');
   c.fillStyle='#0f1a22';rr(sx+20,sy+110,sw-40,14,6);c.fill();c.fillStyle=lg(sx+20,0,sx+sw-20,0,['#19c37d','#ffd23f','#ff4d4d']);rr(sx+20,sy+110,(sw-40)*c01(REC.x),14,6);c.fill();
-  txt(REC.res==='new'?'VALID ✓':REC.res==='crash'?'CRASH':REC.res==='same'?'VALID':'×'+fx(REC.f/REC.fc,3),sx+sw/2,sy+150,14,REC.res==='crash'?'#ff4d4d':'#19c37d','center','Unbounded',800)}
+  txt(REC.val>0?t('recValT'):REC.res==='new'?'VALID ✓':REC.res==='crash'?'CRASH':REC.res==='same'?'VALID':'×'+fx(REC.f/REC.fc,3),sx+sw/2,sy+150,14,REC.res==='crash'?'#ff4d4d':'#19c37d','center','Unbounded',800)}
 /* ---------- магазин ---------- */
 const rowEls={};
 function rowHtml(p,lock){const tx=t('p')[p.id];return `<div class="row${lock?' lock':''}" data-row="${p.id}"><svg viewBox="0 0 32 32" aria-hidden="true">${ICON[p.id]}</svg><div><b>${tx[0]}</b><span class="lv" data-lv></span><small>${tx[1]}</small><small class="ef" data-ef>${lock?t('lockAt',chipName(p.u)):''}</small></div>${lock?'':`<button class="buy" data-buy="${p.id}"><span data-pr></span><small data-n></small></button>`}</div>`}
@@ -829,36 +1399,92 @@ function refresh(){
   const g=repGain();$('#rbc').hidden=!(S.top>=5||S.rep>0);$('#rbp').textContent=t('rbP',g,fmt(1e6*(g+1)**3));$('#rbg').textContent=g?'+'+g:'';$('#rbb').disabled=g<1;
   $('#autoB').setAttribute('aria-pressed',String(!!S.autoOn));$('#autoB').hidden=!lv('buyer');
   // бейджи
-  const ch=cheapest();$('#bBuild').textContent=ch&&S.money>=costRaw(ch,1)?'●':'';const now=Date.now();$('#bTest').textContent=[0,1,2].some(l=>now>=(S.rcd[l]||0)&&myTime()<oppTime(l))?'●':'';
+  const ch=cheapest();$('#bBuild').textContent=ch&&S.money>=icost(ch)?'●':'';$('#bHw').textContent=hwBadge();const now=Date.now();$('#bTest').textContent=[0,1,2].some(l=>now>=(S.rcd[l]||0)&&myTime()<oppTime(l))?'●':'';
   $('#bCol').textContent=garN()||'';$('#bAch').textContent=achN()||'';
-  $('#sRep').textContent=S.rep?`${S.rep} (×${fx(repM())})`:'0';$('#sCol').textContent=`${garN()}/30`;$('#sAch').textContent=`${achN()}/${ACH.length}`;$('#sClicks').textContent=fmt(S.clicks);
+  $('#sRep').textContent=S.rep?`${S.rep} (×${fx(repM())})`:'0';$('#sCol').textContent=`${garN()}/30`;$('#sAch').textContent=`${achN()}/${ACH.length}`;$('#sClicks').textContent=fmt(S.clicks);$('#sPwr').textContent=hwOpen(HC.psu)?fmtW(inW())+' / '+fmtW(psuCap())+(ovl()>1?' ⚠':''):'—';
   const tr=s.tr?fmtTr(s.tr):'',pr=fmtNm(s.nm),cores=s.c>1?`${fmt(s.c)} ${t('units').cores}${s.th>s.c?' / '+fmt(s.th)+' '+t('units').thr:''}`:'';
-  $('#facts').innerHTML=`<b>${chipName(S.stage)}</b> · ${[s.y||'',tr,pr,cores].filter(Boolean).join(' · ')}. ${t('facts')[S.stage]}`;
+  const meta=[s.y||'',tr,pr,cores].filter(Boolean).join(' · ');$('#facts').innerHTML=`<b>${chipName(S.stage)}</b>${meta?' · '+meta:''}. ${t('facts')[S.stage]}`;
   renderTab(false);
 }
 /* ---------- вкладки ---------- */
-function setTab(k){S.tab=k;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===k)));for(const x of ['build','test','col','ach'])$('#tp-'+x).hidden=x!==k;renderTab(true)}
-function renderTab(force){if(S.tab==='test')renderTest(force);else if(S.tab==='col')renderCol(force);else if(S.tab==='ach')renderAch(force)}
+function setTab(k){S.tab=k;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===k)));for(const x of ['build','hw','test','col','ach'])$('#tp-'+x).hidden=x!==k;renderTab(true)}
+function renderTab(force){if(S.tab==='hw')hwRefresh(force);else if(S.tab==='test')renderTest(force);else if(S.tab==='col')renderCol(force);else if(S.tab==='ach')renderAch(force)}
 function renderTest(force){
   document.querySelectorAll('[data-pf]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.pf===S.prof)));
   const box=$('#duel'),now=Date.now(),me=myTime(),sig=[S.stage,S.prof,LG,Math.round(Math.log(me)*40),...S.rcd.map(x=>Math.max(0,Math.ceil((x-now)/1000))),BM.on,R.bsod>0].join('|');
   if(force||box.dataset.sig!==sig){box.dataset.sig=sig;
     box.innerHTML=[0,1,2].map(l=>{const op=oppTime(l),cd=Math.max(0,Math.ceil(((S.rcd[l]||0)-now)/1000)),ok=me<op;
       return `<div class="opp"><div><b>${t('opp')[l]}</b><small>${t('oppT',fmtT(op))} · <span class="${ok?'ok':'no'}">${t('youT',fmtT(me))}</span></small><small>${t('prize',fmt(oppPrize(l)))}</small></div><button class="buy" data-duel="${l}" ${cd||BM.on||R.bsod>0?'disabled':''}><span>${cd?t('rest',cd):t('race')}</span></button></div>`}).join('')}
-  const ok=recOk();$('#recB').disabled=!ok||R.bsod>0||BM.on;$('#recp').textContent=ok?t('recP',S.fr[S.stage]?fmtF(S.fr[S.stage]):'—',Math.round((headroom()-1)*100)):t('recNo');
+  const ok=recOk();$('#recUp').disabled=!ok||R.bsod>0||BM.on||REC.val>0;$('#recDn').disabled=!REC.on||REC.val>0;$('#recV').disabled=!REC.on||REC.val>0;$('#recp').textContent=ok?t('recP',S.fr[S.stage]?fmtF(S.fr[S.stage]):'—',Math.round((headroom()-1)*100)):t('recNo');
   $('#recBig').textContent=REC.on||REC.show>0?fmtF(REC.f):(S.fr[S.stage]?fmtF(S.fr[S.stage]):ok?fmtF(clkN()):'—');$('#recRisk').style.width=(REC.on||REC.show>0?c01(REC.x)*100:0)+'%';
 }
-function renderCol(force){const box=$('#cgrid'),sig=(S.gar||[]).join('')+'|'+S.stage+'|'+LG+'|'+JSON.stringify(S.fr).length+JSON.stringify(S.pi).length;$('#colsum').textContent=t('colH',garN(),garN()*3);
+function renderCol(force){renderHwCol(force);const box=$('#cgrid'),sig=(S.gar||[]).join('')+'|'+S.stage+'|'+LG+'|'+JSON.stringify(S.fr).length+JSON.stringify(S.pi).length;$('#colsum').textContent=t('colH',garN(),garN()*3);
   if(!force&&box.dataset.sig===sig)return;box.dataset.sig=sig;
   box.innerHTML=ST.map((s,i)=>{const own=S.gar[i],cur=i===S.stage,seen=own||cur||i<=S.top;return `<div class="chip${cur?' cur':''}${seen?'':' lock'}"><b>${seen?chipName(i):'???'}</b><small>${s.y||''}</small>${seen?`<small>${cur?t('colCur'):''}${S.fr[i]?' '+t('colRec',fmtF(S.fr[i])):''}</small>${S.pi[i]?`<small>${t('colPi',fmtT(S.pi[i]))}</small>`:''}`:`<small>${t('colLock')}</small>`}</div>`}).join('')}
 function renderAch(force){const box=$('#alist'),sig=achN()+'|'+LG;$('#achsum').textContent=t('achH',achN(),ACH.length,achN()*2);if(!force&&box.dataset.sig===sig)return;box.dataset.sig=sig;
   box.innerHTML=ACH.map(a=>`<div class="ach${S.ach[achId(a)]?' got':''}"><b>${t('achN')[a[0]](a[1])}</b><small>${t('achD')[a[0]](a[1])}</small></div>`).join('')}
+/* ---------- вкладка «Железо» ---------- */
+const hwEl={};let hwSig='';
+const fxM=v=>v<1000?fx(v,v<10?2:1):fmt(v);
+function compHtml(id){const tr=(TBY[id]||[]).map(tt=>`<div class="row" data-trow="${tt.id}"><svg viewBox="0 0 32 32" aria-hidden="true">${ICON['hw_'+id]}</svg><div><b>${t('tp')[tt.id][0]}</b><span class="lv" data-lv></span><small>${t('tp')[tt.id][1]}</small><small class="ef" data-ef></small></div><button class="buy" data-hwt="${tt.id}"><span data-pr></span><small data-n2></small></button></div>`).join('');
+  return `<div class="hwc" data-hwc="${id}"><div class="hwh"><svg viewBox="0 0 32 32" aria-hidden="true">${ICON['hw_'+id]}</svg><div><b>${t('hwN')[id]}</b><span class="lv" data-hlv></span><small>${t('hwD')[id]}</small><small class="cur" data-hcur></small><small class="ef" data-hef></small>${id==='mon'?'<span class="mons" data-mons></span>':''}</div></div>`+
+    `<div class="hwn" data-hnx><small data-hnn></small><button class="buy" data-hwm="${id}"><span data-pr></span><small></small></button></div><div class="rows">${tr}</div></div>`}
+function hwBuild(){
+  const open=HWORD.filter(id=>hwOpen(HC[id]));if(S.hwTab!=='all'&&!open.includes(S.hwTab))S.hwTab='all';
+  $('#hwf').innerHTML=['all'].concat(open).map(id=>`<button class="ghost" data-hwf="${id}" aria-pressed="${S.hwTab===id}">${id==='all'?t('hwAll'):t('hwN')[id]}</button>`).join('');
+  let h='';for(const id of open)if(S.hwTab==='all'||S.hwTab===id)h+=compHtml(id);
+  const nx=HWD.filter(c=>!hwOpen(c)).sort((a,b)=>a.u-b.u)[0];if(nx&&S.hwTab==='all')h+=`<p class="gsum">${t('hwLock',t('hwN')[nx.id],chipName(nx.u))}</p>`;
+  const box=$('#hwrows');box.innerHTML=h;for(const k in hwEl)delete hwEl[k];
+  box.querySelectorAll('[data-hwc]').forEach(el=>{hwEl[el.dataset.hwc]={lv:el.querySelector('[data-hlv]'),cur:el.querySelector('[data-hcur]'),ef:el.querySelector('[data-hef]'),nn:el.querySelector('[data-hnn]'),b:el.querySelector('[data-hwm]'),mons:el.querySelector('[data-mons]')}});
+  box.querySelectorAll('[data-trow]').forEach(el=>{hwEl['t_'+el.dataset.trow]={el,lv:el.querySelector('[data-lv]'),ef:el.querySelector('[data-ef]'),b:el.querySelector('[data-hwt]'),pr:el.querySelector('[data-hwt] [data-pr]'),n:el.querySelector('[data-n2]')}})}
+function compEff(id){switch(id){
+  case 'gpu':return t('effGpu',fxM(gpuM()),fmtMP(gpuCap()));case 'mon':return t('effMon',monN(),hzNow(),fmt(Math.round(monBonus()*100)),Math.round(gpuU()*100));
+  case 'ram':return t('effRam',fxM(cM('ram')),Math.round((ramPi()-1)*100));case 'mb':return t('effMb',fxM(cM('mb')),'+'+2*ocSafe()+'%');
+  case 'ssd':return t('effSsd',fxM(cM('ssd')),fx(rebootT(),1));case 'case':return t('effCase',fxM(caseM()),fx(caseCool()));
+  case 'kb':return t('effKb',fxM(kbM()),Math.round(kbLoad()*100));case 'net':return t('effNet',fxM(netM()),offH());
+  case 'psu':return t('effPsu',fmtW(inW()),fmtW(psuCap()),Math.round(psuEff()*100));case 'grid':return t('effGrid',fmtW(wallW()),fmtW(gridCap()))}return ''}
+function tEff(tt){switch(tt.id){case 'mcnt':return t('effCnt',monN());case 'mhz':return t('effHz',hzNow());case 'pcap':return t('effPcap',Math.round(50*tp('pcap')));case 'gline':return t('effGline',Math.round(50*tp('gline')));
+  case 'gstab':return t('effStab',Math.round(80*tp('gstab')));case 'gups':return t('effUps',Math.round(25*tp('gups')));case 'gpl':return t('effGpl',Math.round(50*tp('gpl')))}return t('effTq',Math.round(hq(tt.c)*100))}
+function meter(sel,txt,r,show){const el=$(sel);el.hidden=!show;if(!show)return;el.querySelector('b').textContent=txt;el.querySelector('u').style.width=Math.min(100,r*100)+'%';el.classList.toggle('bad',r>1);el.classList.toggle('hot',r>.85&&r<=1)}
+function pwrRefresh(){const a=ovlP(),g=ovlG(),u=gpuU();
+  meter('#mPsu',fmtW(inW())+' / '+fmtW(psuCap()),a,hwOpen(HC.psu));meter('#mGrid',fmtW(wallW())+' / '+fmtW(gridCap()),g,hwOpen(HC.grid));meter('#mGpu',Math.round(u*100)+'%',u,hwOpen(HC.gpu));
+  const bad=Math.max(a,g)>1,w=$('#pwrWarn');w.hidden=!(bad||u>1);w.textContent=bad?t('pwrBad',fx(pwrM(),2)):t('gpuBad')}
+function hwRefresh(force){
+  const sig=HWORD.map(hm).join(',')+'|'+HWD.filter(hwOpen).length+'|'+LG+'|'+S.hwTab;if(force||sig!==hwSig){hwSig=sig;hwBuild()}
+  pwrRefresh();
+  for(const id of HWORD){const e=hwEl[id];if(!e)continue;const c=HC[id],m=hm(id);
+    e.lv.textContent=`${m+1}/${c.m.length}`;e.cur.textContent=hwName(id,m)+(hwDesc(id,m)?' · '+hwDesc(id,m):'');e.ef.textContent=compEff(id);
+    if(e.mons)e.mons.innerHTML=Array.from({length:6},(_,i)=>`<i class="${i<monN()?'on':''}"></i>`).join('');
+    if(m<hLast(c)){const cost=hwNextCost(id);e.nn.textContent=t('hwNext',hwName(id,m+1)+(hwDesc(id,m+1)?' · '+hwDesc(id,m+1):''));e.b.hidden=false;e.b.querySelector('[data-pr]').textContent='$'+fmt(cost);e.b.disabled=S.money<cost}
+    else{e.nn.textContent=t('hwLastM');e.b.hidden=true}
+    for(const tt of TBY[id]||[]){const r=hwEl['t_'+tt.id];if(!r)continue;const L=lv(tt.id),cp=tncap(tt,m),lk=lockedT(tt);
+      r.lv.textContent=lk?'':`${t('lv')} ${L}/${cp}`;r.el.classList.toggle('lock',lk);
+      if(lk){r.ef.textContent=t('tLock',hwName(id,tU(tt)));r.b.disabled=true;r.pr.textContent='—';r.n.textContent='';continue}
+      r.ef.textContent=tEff(tt);const rm=roomT(tt);
+      if(rm<=0){r.pr.textContent=t('maxed');r.n.textContent='';r.b.disabled=true;r.el.classList.add('max')}
+      else{const n=wantNT(tt),cost=costT(tt,Math.max(1,n));r.pr.textContent='$'+fmt(cost);r.n.textContent=n>1?'×'+n:'';r.b.disabled=S.money<cost;r.el.classList.remove('max')}}}}
+function hwBulk(){let n=0;for(let i=0;i<500;i++){const p=pickNext('hw');if(!p||S.money<icost(p))break;if(!ibuy(p,true))break;n++}if(n){pop(880);toast('+'+n);checkAch();hwRefresh(true)}}
+function hwBadge(){if(ovl()>1||gpuU()>1)return '!';const p=pickNext('hw');return p&&S.money>=icost(p)?'●':''}
+/* ---------- ручной разгон ---------- */
+function ocHud(){const ms=S.moc||0,sf=ocSafe();$('#ocV').textContent=(ms>0?'+':ms<0?'−':'±')+Math.abs(2*ms)+'%';$('#ocS').textContent=t('ocSafe','+'+2*sf+'%');
+  const ob=$('#ocBox');ob.classList.toggle('warn',ms===sf);ob.classList.toggle('bad',ms>sf);$('#ocUp').disabled=ms>=ocMax();$('#ocDn').disabled=ms<=OCMIN}
+/* ---------- рекорд частоты кнопками ---------- */
+function recX(){REC.x=(REC.f/REC.fc-1)/(REC.H-1)}
+function recCrash(){REC.on=false;REC.val=0;REC.res='crash';REC.show=2.5;R.bsod=rebootT();S.cnt.bsod=(S.cnt.bsod||0)+1;toast(t('recCrash'));beep(180,.5,.08,'square');checkAch();renderTest(true)}
+function recUp(){if(!recOk()||R.bsod>0||BM.on||REC.val>0)return;if(!REC.on)recStart();REC.f*=1.01;recX();const p=REC.x<=1?.005+.25*REC.x**3:.25+(REC.x-1)*1.5;beep(300+Math.min(2,REC.x)*900,.05,.04,'square');if(Math.random()<p)recCrash();renderTest(true)}
+function recDn(){if(!REC.on||REC.val>0)return;REC.f=Math.max(REC.fc,REC.f/1.01);recX();beep(260,.04,.03,'square');renderTest(true)}
+function recValidate(){if(!REC.on||REC.val>0)return;REC.val=1.4;pop(500);renderTest(true)}
+function recValTick(dt){if(!(REC.val>0))return;REC.val-=dt;if(REC.val<=0){REC.val=0;const x=REC.x,pv=x<=1?.02+.5*x**3:.6+(x-1);if(Math.random()<pv)recCrash();else{recStop();renderTest(true)}}}
+/* ---------- коллекция железа ---------- */
+function renderHwCol(force){const box=$('#hwcol'),sig=JSON.stringify(S.hwTop)+HWORD.map(hm).join()+LG;if(!force&&box.dataset.sig===sig)return;box.dataset.sig=sig;const n=hwColN();
+  box.innerHTML=`<p class="gsum">${t('colHw',n,n)}</p>`+HWORD.map(id=>{const top=(S.hwTop||{})[id]||0;return `<p class="grp">${t('hwN')[id]} · ${top+1}/${HC[id].m.length}</p><div class="cgrid">${HC[id].m.map((x,i)=>`<div class="chip${i===hm(id)?' cur':''}${i<=top?'':' lock'}"><b>${i<=top?hwName(id,i):'???'}</b><small>${i<=top?hwDesc(id,i):''}</small></div>`).join('')}</div>`}).join('')}
+
 /* ---------- язык ---------- */
 function applyLang(){LG=S.lang||((navigator.language||'en').slice(0,2)==='ru'?'ru':(navigator.language||'').slice(0,2)==='pl'?'pl':'en');document.documentElement.lang=LG;document.title=t('docTitle');
   document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t(el.dataset.t)});document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===LG)));
   $('#snd').textContent=S.snd?t('sndOn'):t('sndOff');$('#hint').textContent=t('hint');cv.setAttribute('aria-label',t('title'));build()}
 /* ---------- нагрузка ---------- */
-function clickLoad(px,py){if(R.bsod>0)return;R.load=Math.min(1,R.load+.12);S.clicks++;const v=base()*.25*stressM()*(turboOn()?3:1);earn(v);
+function clickLoad(px,py){if(R.bsod>0)return;R.load=Math.min(1,R.load+kbLoad());S.clicks++;const v=base()*.25*stressM()*(turboOn()?3:1)*kbM();earn(v);
   if(px!==undefined){R.click.push({x:px,y:py,l:.5});floatTxt(px,py-10,'+$'+fmt(v))}beep(1500+R.load*800,.025,.02,'square');$('#hint').hidden=true}
 function turboPress(){if(!lv('turbo')||R.tOn>0||R.tCd>0||R.bsod>0||turboOn())return;R.tOn=5+3*lv('turbo');beep(500,.25,.06,'sawtooth');toast(t('turbo')+' ×3')}
 const turboCdT=()=>[45,45,35,25,15][Math.min(4,lv('aturbo'))];
@@ -874,9 +1500,13 @@ function sim(dt){
   if(!lv('thermo')&&R.bsod<=0){if(!R.thr&&R.T>95){R.thr=true;toast(t('throt'));beep(240,.2,.05,'square')}else if(R.thr&&R.T<88)R.thr=false}else R.thr=false;
   if(R.T>100&&R.bsod<=0&&Math.random()<(.03+(R.T-100)*.004)*dt){R.bsod=rebootT();S.cnt.bsod=(S.cnt.bsod||0)+1;toast(t('bsodT'));beep(200,.6,.08,'square');checkAch()}
   earn(incomeNow()*dt);rbTick(dt);
+  const ov=ovl();if(ov>1){if(!R.ovlOn){R.ovlOn=true;S.cnt.ovl=1;if(R.t-R.ovlLast>20){R.ovlLast=R.t;toast(t('ovlT'));beep(220,.3,.06,'sawtooth')}checkAch()}
+    if(R.bsod<=0&&Math.random()<.004*Math.min(5,ov)*(1-.8*tp('gstab'))*dt){R.bsod=rebootT();S.cnt.bsod=(S.cnt.bsod||0)+1;toast(t('bsodT'));beep(200,.6,.08,'square');checkAch()}}else R.ovlOn=false;
+  if(gpuU()>1){if(!R.gpuoOn){R.gpuoOn=true;S.cnt.gpuo=1;toast(t('gpuoT'));checkAch()}}else R.gpuoOn=false;
+  {const sf=ocSafe();if((S.moc||0)>sf&&R.bsod<=0&&Math.random()<.015*(S.moc-sf)**1.5*dt){R.bsod=rebootT();S.cnt.bsod=(S.cnt.bsod||0)+1;S.moc=sf;toast(t('ocCrash'));beep(200,.6,.08,'square');checkAch()}}
   histAcc+=dt;if(histAcc>=.25){histAcc=0;R.hist.push(R.load);if(R.hist.length>60)R.hist.shift()}
   if(!calm)R.fan+=dt*(4+26*Math.max(R.load,.15));
-  if(lv('buyer')&&S.autoOn){R.aacc+=dt;if(R.aacc>=4/lv('buyer')){R.aacc=0;const p=cheapest();if(p&&S.money>=costRaw(p,1)){buy(p,1,true)}}}
+  if(lv('buyer')&&S.autoOn){R.aacc+=dt;if(R.aacc>=4/lv('buyer')){R.aacc=0;const p=pickNext('all');if(p&&S.money>=icost(p)){ibuy(p,true);if(isM(p))hwSig=''}}}
   bmTick(dt);recTick(dt);
 }
 function hud(){const T=R.T,f=clk(),q=Q();
@@ -885,7 +1515,7 @@ function hud(){const T=R.T,f=clk(),q=Q();
   $('#vTmp').textContent=Math.round(T)+' °C';$('#bTmp').style.width=c01((T+50)/150)*100+'%';const g=$('#gTmp');g.classList.toggle('crit',T>92);g.classList.toggle('hot',T>70&&T<=92);g.classList.toggle('cold',T<0);
   $('#vLd').textContent=Math.round(R.load*100)+'%';$('#bLd').style.width=R.load*100+'%';$('#vPf').textContent=fmtP(perf());$('#bPf').style.width=(q*100)+'%';
   const tb=$('#turbo'),on=turboOn();tb.disabled=!lv('turbo')||R.bsod>0;tb.classList.toggle('on',on);$('#turboS').textContent=!lv('turbo')?t('turboNo'):lv('aturbo')>=5?t('turboInf'):R.tOn>0?t('turboOn',Math.ceil(R.tOn)):R.tCd>0?t('turboCd',Math.ceil(R.tCd)):t('turboRdy');
-  $('#gas').classList.toggle('on',R.hold)}
+  $('#gas').classList.toggle('on',R.hold);ocHud()}
 function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;R.t+=dt;sim(dt);draw(dt);hud();sndTick();
   acc2+=dt;if(acc2>=.2){acc2=0;refresh()}acc5+=dt;if(acc5>=1){acc5=0;checkAch()}acc10+=dt;if(acc10>=10){acc10=0;save()}requestAnimationFrame(loop)}
 /* ---------- ввод ---------- */
@@ -896,12 +1526,17 @@ for(const ev of ['pointerup','pointerleave','pointercancel'])fig.addEventListene
 const gas=$('#gas');gas.addEventListener('pointerdown',e=>{e.preventDefault();clickLoad(CX0+rnd(-60,60),CY0+rnd(-60,60));R.hold=true;audio()});
 for(const ev of ['pointerup','pointerleave','pointercancel'])gas.addEventListener(ev,()=>{R.hold=false});
 gas.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clickLoad(CX0,CY0)}});
-document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.code==='Space'){e.preventDefault();if(!e.repeat)clickLoad(CX0+rnd(-60,60),CY0+rnd(-60,60));R.hold=true}if((e.key==='t'||e.key==='T'||e.key==='е'||e.key==='Е')&&!e.repeat)turboPress()});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.code==='Space'){e.preventDefault();if(!e.repeat)clickLoad(CX0+rnd(-60,60),CY0+rnd(-60,60));R.hold=true}if((e.key==='t'||e.key==='T'||e.key==='е'||e.key==='Е')&&!e.repeat)turboPress();if(e.key==='+'||e.key==='='){e.preventDefault();ocStep(1)}if(e.key==='-'||e.key==='_'){e.preventDefault();ocStep(-1)}});
 document.addEventListener('keyup',e=>{if(e.code==='Space')R.hold=false});
 $('#turbo').addEventListener('click',turboPress);
 document.querySelector('.shop').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;audio();
   if(b.dataset.tab)setTab(b.dataset.tab);
   else if(b.dataset.buy){const p=allParts().find(x=>x.id===b.dataset.buy);if(p&&buy(p)){refresh();if(p.id==='turbo'||p.id==='bg'||p.id==='buyer')build()}}
+  else if(b.dataset.hwm){if(buyModel(b.dataset.hwm))hwRefresh(true)}
+  else if(b.dataset.hwt){const tt=HTI[b.dataset.hwt];if(tt&&buyT(tt))hwRefresh(false)}
+  else if(b.dataset.hwf){S.hwTab=b.dataset.hwf;hwRefresh(true)}
+  else if(b.id==='hwBulk')hwBulk();
+  else if(b.id==='recUp')recUp();else if(b.id==='recDn')recDn();else if(b.id==='recV')recValidate();
   else if(b.dataset.n!==undefined&&b.closest('.bar')){S.buy=+b.dataset.n;build()}
   else if(b.id==='bulk')bulkRun();
   else if(b.id==='autoB'){S.autoOn=!S.autoOn;refresh()}
@@ -913,8 +1548,7 @@ document.querySelector('.shop').addEventListener('click',e=>{const b=e.target.cl
   else if(b.id==='snd'){S.snd=!S.snd;$('#snd').textContent=S.snd?t('sndOn'):t('sndOff');if(S.snd)audio();save()}
   else if(b.id==='reset'){if(performance.now()-(R.rsA||0)<3000){try{localStorage.removeItem(KEY)}catch(e){}S=fresh();S.lang=LG;Object.assign(R,{load:0,T:30,tOn:0,tCd:0,bsod:0});applyLang();setTab('build');save()}else{R.rsA=performance.now();toast(t('resetQ'))}}
 });
-const recB=$('#recB');recB.addEventListener('pointerdown',e=>{e.preventDefault();recStart()});for(const ev of ['pointerup','pointerleave','pointercancel'])recB.addEventListener(ev,recStop);
-recB.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();recStart()}});recB.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')recStop()});
+$('#ocUp').addEventListener('click',()=>{audio();ocStep(1);ocHud()});$('#ocDn').addEventListener('click',()=>{audio();ocStep(-1);ocHud()});
 $('#slAgain').addEventListener('click',()=>{$('#slip').hidden=true;duel(BM.l)});$('#slOk').addEventListener('click',()=>{$('#slip').hidden=true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});window.addEventListener('beforeunload',save);
 new ResizeObserver(resize).observe(cv);

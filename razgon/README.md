@@ -12,9 +12,19 @@ You start with an Intel 4004 from a 1971 calculator at 740 kHz, load it by click
 - A monitor with a task manager: clock, temperature, load bar, per-core load, a load graph and installed software
 
 **Upgrades**
-- 33 upgrades: multiplier, core voltage, memory clock and timings, base clock, power supply, power stages, LLC, modded BIOS, lapping, binning, delidding, cache, a second socket, GPU compute, fast interconnect, plus software (assembly, an optimising compiler, vector instructions, SMT, a task scheduler, photonics, reversible computing)
+- 33 CPU upgrades: multiplier, core voltage, a faster crystal, base clock, zero wait states, a maths coprocessor, power stages, LLC, modded BIOS, lapping, binning, delidding, cache, Precision Boost Overdrive, a second socket, fast interconnect, plus software (assembly, an optimising compiler, vector instructions, SMT, a task scheduler, photonics, reversible computing)
 - Cooling grows from thermal paste and a clip-on fan to a tower cooler, an AIO, a custom loop, a chiller, dry ice, liquid nitrogen and liquid helium, each drawn on the bench with fans, tubes, frost and fog
 - Turbo mode: ×3 income for a few seconds
+
+**Manual overclock**
+- Minus and plus buttons (or the − and + keys) shift the clock in 2% steps. Each step adds speed and heat. Cooling and the motherboard set the safe limit; past it the system can blue-screen, and the BIOS rolls the overclock back
+
+**Hardware**
+- Ten more components, each upgraded on its own, with real models: graphics card (from text output and the IBM MDA to the RTX 5090, B200 and a GB200 NVL72 rack), memory (Intel 1103 to DDR5, HBM3e and 11.6 PB of supercomputer RAM), motherboard (a breadboard, the Abit BH6, ROG boards, the Cerebras WSE-3), storage (paper tape, cassettes, floppies, the ST-412, Raptor, X25-M, Crucial T705, a 5D crystal, DNA), case, keyboard and mouse, internet (an acoustic coupler to the MAREA cable), power supply and mains (an old socket to three-phase, a substation, a nuclear plant, a Dyson sphere)
+- Every component has its own upgrades, from XMP and RAID 0 to the power limit and a UPS
+- Up to six monitors. Resolution, refresh rate and HDR load the graphics card; past 100% the frame rate drops and income falls
+- The power supply feeds everything in the case, the mains feeds the PSU and the monitors. If either can't keep up, income halves and the system may crash
+- All of it is drawn on the bench: the board, memory sticks, the card in its slot, the case around it, the drive, PSU, wall socket, keyboard and the monitor wall
 
 **Heat and crashes**
 - Temperature depends on load, overclock and cooling. Above 95 °C the chip throttles, above 100 °C it can blue-screen and reboot
@@ -24,12 +34,12 @@ You start with an Intel 4004 from a 1971 calculator at 740 kHz, load it by click
 
 **Tests**
 - Pi duel against a neighbour with a laptop, a forum overclocker and the world champion, with quiet, normal and extreme profiles
-- Frequency record: hold the button to raise the multiplier, let go to validate before it crashes
+- Frequency record: raise the multiplier with + and −, then validate with a stability test before it crashes
 
 **Progression**
-- Collection: every chip you pass gives +3% income
+- Collection: every chip you pass gives +3% income, every hardware model +1%
 - New build: start over for XP, +5% income each
-- 47 awards, each +2% income
+- 70 awards, each +2% income
 - Pacing tuned by simulation to about 10 seconds per purchase
 
 Progress is saved in `localStorage`.
