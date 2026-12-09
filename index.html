@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crank It</title>
-<meta name="description" content="Idle clicker about tuning an engine and the car around it: from a 2.5 hp chainsaw through Top Fuel and ship diesels to an endless warp core. 39 engines and vehicles, an engine factory, a space league on eight planets, new eras with star perks, engine mastery, drag races, garage, skills, awards.">
+<meta name="description" content="Idle clicker about tuning an engine and the car around it: from a 2.5 hp chainsaw through Top Fuel and ship diesels to an endless warp core. 39 engines and vehicles, an engine factory, a space league on eight planets, new eras with star perks, a crew, a lab, engine mastery, drag races, garage, skills, awards.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Russo+One&display=swap" rel="stylesheet">
@@ -205,6 +205,23 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .pcard .buy{min-width:110px;height:48px}
 .erac{border-color:#3b3470;background:linear-gradient(90deg,#1e1b33,var(--pan2))}
 .erac h3{margin:0 0 4px;font-size:16px}.erac p{margin:0;font-size:13px;color:var(--mute);line-height:1.4}
+.wscard{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.wscard h3{margin:0;font-size:16px}
+.wsr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:8px}
+.wsr b{font-size:14px}.wsr .lv{color:var(--yel);font-size:12px;font-weight:800}
+.wsr small{display:block;font-size:12.5px;color:var(--mute);line-height:1.35}
+.wsr .buy{min-width:118px;height:42px}
+.tmlist{display:flex;flex-direction:column;gap:8px}
+.tmc{background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center}
+.tmc.has{border-color:#4b4520}
+.tmc svg{width:48px;height:48px;fill:none;stroke:var(--yel);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;background:#15181b;border-radius:50%;padding:6px}
+.tmb small{display:block;font-size:12.5px;color:var(--mute);line-height:1.35;margin-top:2px}
+.tmb .nx{color:#d3d8dd}
+.tmc .buy{min-width:120px;height:48px}
+.lbc{background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.lbc.run{border-color:#2f4f7a}
+.lbc .buy{min-width:118px;height:46px}
+.lbc .pb{margin-top:6px}
 .epg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
 .epg .skn+.skn::before{display:none}
 .gcar .msl{color:#8fd0ff}.gcar .msl.mx{color:var(--yel)}
@@ -226,7 +243,7 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .ft .pb{margin-top:6px}
 .fb{display:flex;flex-direction:column;gap:6px}
 .fb .buy{min-width:128px;height:44px}
-@media (max-width:600px){.pcard{grid-template-columns:1fr}.pcard .buy{width:100%}.tune label{grid-template-columns:7.5em minmax(0,1fr) 3.4em}.fline{grid-template-columns:1fr}.fb{flex-direction:row}.fb .buy{flex:1;min-width:0}}
+@media (max-width:600px){.tmc{grid-template-columns:40px minmax(0,1fr)}.tmc .buy{grid-column:1/-1;width:100%}.tmc svg{width:40px;height:40px}.pcard{grid-template-columns:1fr}.pcard .buy{width:100%}.tune label{grid-template-columns:7.5em minmax(0,1fr) 3.4em}.fline{grid-template-columns:1fr}.fb{flex-direction:row}.fb .buy{flex:1;min-width:0}}
 .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
 .gcar{background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:1px;opacity:.55}
 .gcar.own,.gcar.cur{opacity:1}
@@ -312,7 +329,7 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
     <div class="mode" id="mode"><button data-m="1" aria-pressed="true">×1</button><button data-m="10" aria-pressed="false">×10</button><button data-m="100" aria-pressed="false">×100</button><button data-m="max" aria-pressed="false" data-t="maxBtn"></button></div>
   </div>
   <button class="bulk" id="bulk"><span data-t="bulk"></span><small id="bulks"></small></button>
-  <div class="tabs" id="tabs" role="tablist"><button role="tab" data-tab="eng" aria-selected="true"><span data-t="tabEng"></span></button><button role="tab" data-tab="car" aria-selected="false"><span data-t="tabCar"></span></button><button role="tab" data-tab="fac" aria-selected="false"><span data-t="tabFac"></span><b id="bfac"></b></button><button role="tab" data-tab="sp" aria-selected="false" hidden><span data-t="tabSp"></span><b id="bsp"></b></button><button role="tab" data-tab="era" aria-selected="false" hidden><span data-t="tabEra"></span><b id="bera"></b></button><button role="tab" data-tab="gar" aria-selected="false"><span data-t="tabGar"></span><b id="bgar"></b></button><button role="tab" data-tab="sk" aria-selected="false"><span data-t="tabSk"></span><b id="bsk"></b></button><button role="tab" data-tab="ach" aria-selected="false"><span data-t="tabAch"></span><b id="bach"></b></button></div>
+  <div class="tabs" id="tabs" role="tablist"><button role="tab" data-tab="eng" aria-selected="true"><span data-t="tabEng"></span></button><button role="tab" data-tab="car" aria-selected="false"><span data-t="tabCar"></span></button><button role="tab" data-tab="fac" aria-selected="false"><span data-t="tabFac"></span><b id="bfac"></b></button><button role="tab" data-tab="sp" aria-selected="false" hidden><span data-t="tabSp"></span><b id="bsp"></b></button><button role="tab" data-tab="era" aria-selected="false" hidden><span data-t="tabEra"></span><b id="bera"></b></button><button role="tab" data-tab="tm" aria-selected="false" hidden><span data-t="tabTm"></span><b id="btm"></b></button><button role="tab" data-tab="lab" aria-selected="false" hidden><span data-t="tabLab"></span><b id="blab"></b></button><button role="tab" data-tab="gar" aria-selected="false"><span data-t="tabGar"></span><b id="bgar"></b></button><button role="tab" data-tab="sk" aria-selected="false"><span data-t="tabSk"></span><b id="bsk"></b></button><button role="tab" data-tab="ach" aria-selected="false"><span data-t="tabAch"></span><b id="bach"></b></button></div>
   <section class="tabp" id="tp-eng">
   <div class="card dyno" id="dyno"><div class="dh"><h3 data-t="dyno"></h3><span class="dd" id="dpk"></span></div><div class="dfig"><svg id="dsvg" aria-hidden="true"></svg></div><div class="dd" id="ddl"></div><div class="trow"><button class="ghost tuneb" id="tuneb"></button></div><div class="tune" id="tune" hidden><label><span data-t="tuneAfr"></span><input type="range" id="tafr" min="10" max="16" step="0.1" value="13"><b id="tafrv"></b></label><label><span data-t="tuneAdv"></span><input type="range" id="tadv" min="0" max="45" step="0.5" value="20"><b id="tadvv"></b></label><div class="tb"><button class="buy" id="tpull"></button><button class="ghost" id="tsave" data-t="tuneSave"></button><button class="ghost" id="tx" data-t="tuneX"></button></div><p id="tbest"></p><ul id="tlog"></ul></div></div>
   <div class="card swap" id="swap"><div><h3 id="swh"></h3><p id="swp"></p></div><button class="buy" data-swap id="swb"><span class="num" id="swc"></span><small id="sws"></small></button><div class="road" id="road"></div></div>
@@ -325,9 +342,11 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
     <div class="card evc"><h3 class="disp" data-t="track"></h3><div class="opps" id="opps"></div><div class="evb"><button class="ghost" data-ev="zero" data-t="zeroB"></button><button class="ghost" data-ev="vmax" data-t="vmaxB"></button></div></div>
     <div class="grp"><div class="gh"><h3 class="disp" data-t="chassis"></h3><span data-t="chassisHint"></span></div><div class="list" id="clist"></div></div>
   </section>
-  <section class="tabp" id="tp-fac" hidden><p class="gsum" id="facsum"></p><canvas id="fcv" aria-hidden="true"></canvas><div class="card facrob" id="facrob"></div><div class="flist" id="flist"></div></section>
-  <section class="tabp" id="tp-sp" hidden><p class="gsum" id="lgsum"></p><div class="plist" id="plist"></div></section>
+  <section class="tabp" id="tp-fac" hidden><p class="gsum" id="facsum"></p><canvas id="fcv" aria-hidden="true"></canvas><div class="card facrob" id="facrob"></div><div class="card wscard" id="wslist"></div><div class="flist" id="flist"></div></section>
+  <section class="tabp" id="tp-sp" hidden><p class="gsum" id="lgsum"></p><div class="card wscard" id="hglist" hidden></div><div class="plist" id="plist"></div></section>
   <section class="tabp" id="tp-era" hidden><p class="gsum" id="erasum"></p><div class="card erac"><div><h3 data-t="eraT2"></h3><p id="erap"></p></div><button class="buy" id="erab"><span data-t="eraBtnL"></span><small id="eran"></small></button></div><div class="epg" id="eplist"></div></section>
+  <section class="tabp" id="tp-tm" hidden><p class="gsum" id="tmsum"></p><div class="tmlist" id="tmlist"></div></section>
+  <section class="tabp" id="tp-lab" hidden><p class="gsum" id="labsum"></p><div class="flist" id="lablist"></div></section>
   <section class="tabp" id="tp-gar" hidden><p class="gsum" id="gsum"></p><p class="gsum" id="msum"></p><div class="ggrid" id="ggrid"></div></section>
   <section class="tabp" id="tp-sk" hidden><p class="gsum" id="sksum"></p><div class="skt" id="skt"></div></section>
   <section class="tabp" id="tp-ach" hidden><p class="gsum" id="achsum"></p><div class="agrid" id="agrid"></div></section>
@@ -362,7 +381,7 @@ const ST=[
   {n:'R5 2.5 Turbo',c:5,b:1,st:360,mx:395,rl:6800,K:1.173e11,pm:4.5e15,sw:1.5e19},
   {n:'R6 6.7 TD',c:6,b:1,st:400,mx:450,rl:3500,K:8.444e11,pm:4.5e16,sw:1.5e20,d:1},
   {n:'V8 5.0',c:8,b:2,st:460,mx:500,rl:7500,K:5.874e12,pm:4e17,sw:1.5e21},
-  {n:'R6 3.0 Biturbo',c:6,b:1,st:510,mx:555,rl:7200,K:4.239e13,pm:3.5e18,sw:1e22},
+  {n:'R6 3.0 Biturbo',c:6,b:1,st:510,mx:555,rl:7200,K:4.239e13,pm:4e18,sw:1.5e22},
   {n:'V6 3.8 TT',c:6,b:2,st:565,mx:620,rl:7100,K:3.061e14,pm:3.5e19,sw:1e23},
   {n:'V10 5.2',c:10,b:2,st:640,mx:705,rl:8500,K:2.162e15,pm:2.5e20,sw:1.5e24},
   {n:'V8 3.9 TT',c:8,b:2,st:720,mx:775,rl:8000,K:1.537e16,pm:2.5e21,sw:1.5e25},
@@ -374,11 +393,11 @@ const ST=[
   {n:'V8 5.9 TT',c:8,b:2,st:1750,mx:1980,rl:8800,K:1.658e21,pm:1e27,sw:7e30},
   {n:'V16 12.3',c:16,b:2,st:2000,mx:2900,rl:7500,K:1.161e22,pm:1.5e28,sw:1e32},
   {n:'V8 10.5 Pro Mod',c:8,b:2,st:3000,mx:3700,rl:8000,K:6.19e22,pm:1e29,sw:7e32},
-  {n:'V8 8.2 Top Alcohol',c:8,b:2,st:3800,mx:4600,rl:8500,K:3.909e23,pm:9e29,sw:6e33},
-  {n:'R6 Pulling Diesel',c:6,b:1,st:4700,mx:7600,rl:5000,K:2.529e24,pm:1e31,sw:7e34,d:1},
-  {n:'V8 8.2 Top Fuel',c:8,b:2,st:8000,mx:11000,rl:8000,K:1.188e25,pm:8e31,sw:5.5e35},
-  {n:'W44 44.0',c:44,b:4,st:12000,mx:16000,rl:7000,K:6.338e25,pm:6.5e32,sw:4.5e36},
-  {n:'V20 2171',c:20,b:2,st:28000,mx:34000,rl:2000,d:1,K:2.173e26,pm:5e33,sw:4.5e37},
+  {n:'V8 8.2 Top Alcohol',c:8,b:2,st:3800,mx:4600,rl:8500,K:3.909e23,pm:8.5e29,sw:6e33},
+  {n:'R6 Pulling Diesel',c:6,b:1,st:4700,mx:7600,rl:5000,K:2.529e24,pm:9e30,sw:6e34,d:1},
+  {n:'V8 8.2 Top Fuel',c:8,b:2,st:8000,mx:11000,rl:8000,K:1.188e25,pm:7e31,sw:5e35},
+  {n:'W44 44.0',c:44,b:4,st:12000,mx:16000,rl:7000,K:6.338e25,pm:6e32,sw:4e36},
+  {n:'V20 2171',c:20,b:2,st:28000,mx:34000,rl:2000,d:1,K:2.173e26,pm:4.5e33,sw:4e37},
   {n:'R14 25480',c:14,b:1,st:80000,mx:109000,rl:1500,d:1,K:6.085e26,pm:4e34,sw:3.5e38},
   {n:'V24 Fusion',c:24,b:2,st:200000,mx:320000,rl:12000,fx:'fus',K:1.947e27,pm:3e35,sw:4e39},
   {n:'X32 Antimatter',c:32,b:4,st:1000000,mx:1600000,rl:15000,fx:'anti',K:3.115e27,pm:2e36,sw:3.5e40},
@@ -438,7 +457,15 @@ const PARTS=[
   {id:'plasma',b:6000,g:1.12,k:'hp',w:3,u:36,per:2},
   {id:'trap',b:6000,g:1.1,k:'hp',w:2.5,u:36,per:2},
   {id:'qecu',b:8000,g:1.12,k:'hp',w:2.5,u:37,per:2},
-  {id:'dark',b:10000,g:1.12,k:'hp',w:3,u:38,per:2}
+  {id:'dark',b:10000,g:1.12,k:'hp',w:3,u:38,per:2},
+  {id:'cdi',b:120,g:1.08,k:'hp',w:.8,u:3,per:2},
+  {id:'gasket',b:160,g:1.08,k:'hp',w:.8,u:4,per:2},
+  {id:'catch',b:300,g:1.25,k:'wr',u:6,per:1,mx:20},
+  {id:'rockers',b:240,g:1.08,k:'hp',w:1,u:7,per:2},
+  {id:'fpump',b:500,g:1.08,k:'hp',w:1.2,u:10,per:2},
+  {id:'billet',b:2000,g:1.1,k:'hp',w:2,u:24,per:2},
+  {id:'chiller',b:2000,g:1.25,k:'cool',u:26,per:1,mx:20},
+  {id:'quad',b:3000,g:1.12,k:'hp',w:3,u:30,per:2}
 ];
 const AUTO=[
   {id:'auto',b:150,g:1.55,k:'auto',max:20},
@@ -518,7 +545,7 @@ const ACH=[['hp',100],['hp',1000],['hp',5000],['hp',20000],['hp',1e6],['eng',10]
   ['lim',100],['lim',10000],['nos',1],['nos',100],['dw',1],['dw',25],['dw',100],['z',10],['z',5],['z',3],['z',2],
   ['q',15],['q',10],['q',8],['q',6],['q',5],['vm',100],['vm',200],['vm',300],['vm',400],['vm',1000],['gar',5],['gar',15],['gar',34],['gar',38],
   ['rb',1],['rb',5],['sk',1],['sk',25],
-  ['fac',10],['fac',1000],['lgw',1],['lgw',10],['lgw',50],['pl',4],['pl',8],['era',1],['era',5],['star',25],['star',100],['msx',10],['msum',50],['msum',200],['gold',1],['gold',50],['gold',500],['u','tune1'],['u','oh1'],['u','brk1'],['u','fix1'],['u','nosinf'],['u','rt'],['u','perf'],['u','hyb'],['u','end100'],['u','bulk100'],['u','dh1'],['u','foul']
+  ['fac',10],['fac',1000],['lgw',1],['lgw',10],['lgw',50],['pl',4],['pl',8],['era',1],['era',5],['star',25],['star',100],['msx',10],['msum',50],['msum',200],['gold',1],['gold',50],['gold',500],['tm',30],['lab',10],['hg',20],['u','tune1'],['u','oh1'],['u','brk1'],['u','fix1'],['u','nosinf'],['u','rt'],['u','perf'],['u','hyb'],['u','end100'],['u','bulk100'],['u','dh1'],['u','foul']
 ].map(([c,v])=>({c,v,id:c==='u'?v:c+v}));
 const ALL=PARTS.concat(AUTO,CH);
 /* вид детали меняется с уровнем: 0 — сток, 1..4 — всё круче */
@@ -583,6 +610,14 @@ const ICON={
   trap:'<ellipse cx="16" cy="16" rx="12" ry="6"/><ellipse cx="16" cy="16" rx="6" ry="12"/>',
   qecu:'<rect x="6" y="6" width="20" height="20" rx="3"/><circle cx="12" cy="12" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="12" cy="20" r="2"/><circle cx="20" cy="20" r="2"/><path d="M12 12l8 8M20 12l-8 8"/>',
   dark:'<path d="M10 4h12v4l3 4v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V12l3-4z"/><path d="M12 18a4 4 0 1 0 8 0 4 4 0 1 0-8 0"/>',
+  cdi:'<rect x="6" y="9" width="20" height="14" rx="2"/><path d="M10 16h3l2-4 2 8 2-4h3"/>',
+  gasket:'<rect x="3" y="10" width="26" height="12" rx="3"/><circle cx="11" cy="16" r="3.5"/><circle cx="21" cy="16" r="3.5"/>',
+  catch:'<rect x="9" y="8" width="14" height="20" rx="4"/><path d="M13 8V4h10"/><path d="M12 20h8"/>',
+  rockers:'<path d="M4 18l24-6"/><circle cx="16" cy="15" r="3"/><path d="M6 18v8M26 12v14"/>',
+  fpump:'<rect x="7" y="10" width="14" height="14" rx="3"/><path d="M21 14h7M21 20h4M14 10V5"/><circle cx="14" cy="17" r="3"/>',
+  billet:'<path d="M4 9h24v15H4z"/><path d="M4 13h24M4 17h24M4 21h24"/>',
+  chiller:'<rect x="5" y="9" width="22" height="14" rx="2"/><path d="M16 4v24M10 7l12 18M22 7L10 25"/>',
+  quad:'<circle cx="10" cy="10" r="5"/><circle cx="22" cy="10" r="5"/><circle cx="10" cy="22" r="5"/><circle cx="22" cy="22" r="5"/>',
   tires:'<circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="5"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l3 3M21.5 21.5l3 3M7.5 24.5l3-3M21.5 10.5l3-3"/>',
   gbox:'<circle cx="8" cy="7" r="2.5"/><circle cx="16" cy="7" r="2.5"/><circle cx="24" cy="7" r="2.5"/><circle cx="8" cy="25" r="2.5"/><circle cx="16" cy="25" r="2.5"/><circle cx="24" cy="25" r="2.5"/><path d="M8 9.5v13M16 9.5v13M24 9.5v13M8 16h16"/>',
   diet:'<path d="M4 26h24M16 26V7M7 7h18M7 7l-4 9h8zM25 7l-4 9h8z"/>',
@@ -1201,6 +1236,91 @@ en:{lgw:v=>`Beat ${v} boss${v===1?'':'es'} in the space league`,pl:v=>`Beat boss
 pl:{lgw:v=>`Pokonaj ${v} ${v===1?'bossa':'bossów'} w lidze kosmicznej`,pl:v=>`Pokonaj bossów na ${v} planetach`,era:v=>v===1?'Zacznij nową erę':`Zacznij nową erę ${v} razy`,star:v=>`Zdobądź ${v} gwiazd`,msx:()=>'Wbij mistrzostwo dowolnego silnika na 10',msum:v=>`Zbierz ${v} poziomów mistrzostwa`,gold:v=>v===1?'Złap złoty wał':`Złap ${v} złotych wałów`}};
 const AU={ru:['Идеальная карта','Найди точку на диностенде: замер на +59% и выше'],en:['Perfect map','Find the sweet spot on the dyno: a pull of +59% or more'],pl:['Idealna mapa','Znajdź punkt na hamowni: pomiar +59% lub więcej']};
 for(const k of ['ru','en','pl']){Object.assign(L[k],EX[k]);Object.assign(L[k].achN,AN[k]);Object.assign(L[k].achD,AD[k]);L[k].achU.tune1=AU[k]}}
+/* тексты четвёртой пачки запчастей */
+{const P4={
+ru:{cdi:["Зажигание CDI","Конденсаторное зажигание: искра жирнее и точнее на любых оборотах","CDI стоит. Искра бьёт как молния."],
+  gasket:["Медная прокладка ГБЦ","Медное кольцо держит давление, которое порвало бы обычную прокладку","Медь между головой и блоком. Прокладку больше не пробьёт."],
+  catch:["Маслоуловитель","Ловит масляный туман из картера: впуск чистый, мотор изнашивается медленнее","Маслоуловитель на месте. Внутри чисто."],
+  rockers:["Роликовые коромысла","Ролики вместо скольжения: клапаны открываются резче и меньше трения","Ролики в головке. Клапаны щёлкают как часы."],
+  fpump:["Насос высокого давления","Топливо подаётся под сотнями бар, форсунки распыляют в туман","ТНВД гудит. Топлива хватит на любую мощность."],
+  billet:["Блок из заготовки","Блок выточен из цельной алюминиевой болванки: не треснет ни при каком давлении","Блок из болванки. Блестит и держит всё."],
+  chiller:["Чиллер наддува","Холодильная машина морозит воздух после интеркулера","Чиллер морозит. На трубах иней."],
+  quad:["Четыре турбины","Ещё две турбины в связке с основными: наддув как из баллона","Четыре улитки свистят хором."]},
+en:{cdi:["CDI ignition","Capacitor discharge ignition: a fatter, more precise spark at any revs","CDI fitted. The spark hits like lightning."],
+  gasket:["Copper head gasket","A copper ring holds pressure that would blow a normal gasket","Copper between head and block. It won't blow again."],
+  catch:["Oil catch can","Catches oil mist from the crankcase: a clean intake and slower wear","Catch can fitted. Clean inside."],
+  rockers:["Roller rockers","Rollers instead of sliding: sharper valve opening, less friction","Rollers in the head. Valves click like a clock."],
+  fpump:["High-pressure fuel pump","Fuel at hundreds of bar, the injectors turn it into mist","The pump hums. Enough fuel for any power."],
+  billet:["Billet block","Machined from a solid aluminium billet: it won't crack under any pressure","Billet block in. Shiny and unbreakable."],
+  chiller:["Charge chiller","A refrigeration unit freezes the air after the intercooler","The chiller is freezing. Frost on the pipes."],
+  quad:["Quad turbo","Two more turbos teamed with the main ones: boost like from a bottle","Four snails whistle in chorus."]},
+pl:{cdi:["Zapłon CDI","Zapłon kondensatorowy: grubsza i dokładniejsza iskra na każdych obrotach","CDI zamontowany. Iskra bije jak piorun."],
+  gasket:["Miedziana uszczelka głowicy","Miedziany pierścień trzyma ciśnienie, które rozerwałoby zwykłą uszczelkę","Miedź między głowicą a blokiem. Już nie przebije."],
+  catch:["Odma z łapaczem oleju","Łapie mgłę olejową ze skrzyni korbowej: czysty dolot i wolniejsze zużycie","Łapacz oleju na miejscu. W środku czysto."],
+  rockers:["Rolkowe dźwigienki","Rolki zamiast ślizgu: ostrzejsze otwarcie zaworów i mniej tarcia","Rolki w głowicy. Zawory klikają jak zegarek."],
+  fpump:["Pompa wysokiego ciśnienia","Paliwo pod setkami barów, wtryskiwacze zamieniają je w mgłę","Pompa buczy. Paliwa starczy na każdą moc."],
+  billet:["Blok z litego aluminium","Wyfrezowany z litego kawałka aluminium: nie pęknie pod żadnym ciśnieniem","Blok z litego. Błyszczy i trzyma wszystko."],
+  chiller:["Chiller doładowania","Agregat chłodniczy mrozi powietrze za intercoolerem","Chiller mrozi. Szron na rurach."],
+  quad:["Cztery turbiny","Jeszcze dwie turbiny w parze z głównymi: doładowanie jak z butli","Cztery ślimaki gwiżdżą chórem."]}};
+for(const k of ['ru','en','pl'])Object.assign(L[k].p,P4[k])}
+/* тексты: ангар, команда, лаборатория, цех */
+{const MX={
+ru:{tabTm:'Команда',tabLab:'Лаба',durU:['ч','мин','с','д'],
+  hgH:'Ангар варп-болида: апгрейды работают только в космосе. Цена — минуты твоего дохода.',hgT:(n,l)=>`${n}: уровень ${l}`,
+  hg:{shield:['Щит от атмосферы',l=>`Сопротивление воздуха −${Math.round((1-.88**l)*100)}%`],hull:['Лёгкий корпус',l=>`Масса −${Math.round((1-.92**l)*100)}%`],
+      boost:['Варп-форсаж',l=>`Мощность в космосе +${8*l}%`],cat:['Катапульта',l=>l?`Старт сразу с ${Math.round(l*80*3.6).toLocaleString('ru')} км/ч`:'Старт с места'],wnos:['Варп-закись',l=>`Закись в космосе ×${fx(1.35+.1*l)}`]},
+  tmH:'Команда остаётся с тобой после капиталки, уходит только с новой эрой. Цена растёт вместе с самым дальним мотором этой эры.',
+  tmT:(n,l)=>`${n}: уровень ${l}`,tmLv:(l,m)=>`ур. ${l}/${m}`,tmNone:'Пока не нанят',tmUp:'Повысить',tmHire:'Нанять',
+  tm:{pil:['Пилот','Едет за тебя в заездах и торгуется за призы',l=>`Реакция быстрее на ${4*l} мс, призы за заезды +${10*l}%`],
+      mec:['Механик','Следит за мотором между заездами',l=>`Износ медленнее на ${4*l}%, ремонт и ТО дешевле на ${3*l}%, мастерство быстрее на ${4*l}%`],
+      eng:['Инженер','Считает, чертит и гоняет стенд',l=>`Мощность +${2*l}%, запчасти дешевле на ${l}%, исследования быстрее на ${2*l}%`]},
+  labH:(n,b)=>`Исследования идут по реальным часам, даже когда игра закрыта. Столов: ${n}, занято: ${b}. Наука не сгорает ни в капиталке, ни в новой эре.`,
+  labT:(n,l)=>`Исследование готово: ${n}, уровень ${l}`,labDur:d=>`Займёт ${d}`,labRun:'Идёт',labBusy:'Столы заняты',labStart:'Исследовать',labLeft:d=>`Осталось ${d}`,
+  lab:{alloy:['Сплавы',l=>`мощность +${4*l}%`],tribo:['Трибология',l=>`износ медленнее на ${5*l}%`],thermo:['Термодинамика',l=>`охлаждение +${8*l}%`],
+       econ:['Экономика',l=>`запчасти дешевле на ${2*l}%`],logi:['Логистика',l=>`моторы с завода дороже на ${10*l}%`],warp:['Варп-физика',l=>`мощность в космосе +${10*l}%`],slot:['Второй стол',l=>`столов: ${1+l}`]},
+  wsH:'Цех',wsT:(n,l)=>`Цех: ${n}, уровень ${l}`,
+  ws:{cnc:['Станки ЧПУ',l=>`все линии быстрее ×${fx(1.15**l)}`],qc:['ОТК',l=>`моторы дороже ×${fx(1.15**l)}`],exp:['Экспорт',l=>`опыт сборки +${10+3*l}% за каждые ×10 моторов`]},
+  fl2:{a57:['Мультибанк A57','Пять рядных шестёрок на одном валу: 30 цилиндров, 20,5 литра. Стоял на танках во Вторую мировую'],
+       xr:['Звезда R36','36 цилиндров в четыре ряда, 127 литров, 5 000 л.с. Самый большой авиационный поршневой мотор']}},
+en:{tabTm:'Crew',tabLab:'Lab',durU:['h','min','s','d'],
+  hgH:'Warp racer hangar: these upgrades only work in space. Prices are minutes of your income.',hgT:(n,l)=>`${n}: level ${l}`,
+  hg:{shield:['Atmosphere shield',l=>`Air drag −${Math.round((1-.88**l)*100)}%`],hull:['Light hull',l=>`Mass −${Math.round((1-.92**l)*100)}%`],
+      boost:['Warp afterburner',l=>`Power in space +${8*l}%`],cat:['Catapult',l=>l?`Launch at ${Math.round(l*80*3.6).toLocaleString('en')} km/h`:'Standing start'],wnos:['Warp nitrous',l=>`Nitrous in space ×${fx(1.35+.1*l)}`]},
+  tmH:'The crew stays after a rebuild and only leaves with a new era. Prices grow with the furthest engine of this era.',
+  tmT:(n,l)=>`${n}: level ${l}`,tmLv:(l,m)=>`lvl ${l}/${m}`,tmNone:'Not hired yet',tmUp:'Promote',tmHire:'Hire',
+  tm:{pil:['Driver','Drives your races and haggles over prizes',l=>`Reaction ${4*l} ms faster, race prizes +${10*l}%`],
+      mec:['Mechanic','Looks after the engine between runs',l=>`${4*l}% slower wear, repairs and service ${3*l}% cheaper, mastery ${4*l}% faster`],
+      eng:['Engineer','Calculates, draws and runs the dyno',l=>`Power +${2*l}%, parts ${l}% cheaper, research ${2*l}% faster`]},
+  labH:(n,b)=>`Research runs on real time, even with the game closed. Desks: ${n}, busy: ${b}. Science never burns, not in a rebuild, not in a new era.`,
+  labT:(n,l)=>`Research done: ${n}, level ${l}`,labDur:d=>`Takes ${d}`,labRun:'Running',labBusy:'Desks busy',labStart:'Research',labLeft:d=>`${d} left`,
+  lab:{alloy:['Alloys',l=>`power +${4*l}%`],tribo:['Tribology',l=>`${5*l}% slower wear`],thermo:['Thermodynamics',l=>`cooling +${8*l}%`],
+       econ:['Economics',l=>`parts ${2*l}% cheaper`],logi:['Logistics',l=>`factory engines worth ${10*l}% more`],warp:['Warp physics',l=>`power in space +${10*l}%`],slot:['Second desk',l=>`desks: ${1+l}`]},
+  wsH:'Workshop',wsT:(n,l)=>`Workshop: ${n}, level ${l}`,
+  ws:{cnc:['CNC machines',l=>`all lines ×${fx(1.15**l)} faster`],qc:['Quality control',l=>`engines worth ×${fx(1.15**l)}`],exp:['Export',l=>`build experience +${10+3*l}% per ×10 engines`]},
+  fl2:{a57:['A57 multibank','Five inline sixes on one crank: 30 cylinders, 20.5 litres. Powered tanks in World War II'],
+       xr:['R36 radial','36 cylinders in four rows, 127 litres, 5,000 hp. The biggest piston aero engine ever built']}},
+pl:{tabTm:'Ekipa',tabLab:'Lab',durU:['h','min','s','d'],
+  hgH:'Hangar bolidu warp: te ulepszenia działają tylko w kosmosie. Ceny to minuty twojego dochodu.',hgT:(n,l)=>`${n}: poziom ${l}`,
+  hg:{shield:['Osłona przed atmosferą',l=>`Opór powietrza −${Math.round((1-.88**l)*100)}%`],hull:['Lekki kadłub',l=>`Masa −${Math.round((1-.92**l)*100)}%`],
+      boost:['Dopalacz warp',l=>`Moc w kosmosie +${8*l}%`],cat:['Katapulta',l=>l?`Start od razu z ${Math.round(l*80*3.6).toLocaleString('pl')} km/h`:'Start z miejsca'],wnos:['Podtlenek warp',l=>`Podtlenek w kosmosie ×${fx(1.35+.1*l)}`]},
+  tmH:'Ekipa zostaje po remoncie, odchodzi dopiero z nową erą. Ceny rosną razem z najdalszym silnikiem tej ery.',
+  tmT:(n,l)=>`${n}: poziom ${l}`,tmLv:(l,m)=>`poz. ${l}/${m}`,tmNone:'Jeszcze nie zatrudniony',tmUp:'Awansuj',tmHire:'Zatrudnij',
+  tm:{pil:['Kierowca','Jeździ za ciebie w wyścigach i targuje się o nagrody',l=>`Reakcja szybsza o ${4*l} ms, nagrody za wyścigi +${10*l}%`],
+      mec:['Mechanik','Pilnuje silnika między przejazdami',l=>`Zużycie wolniejsze o ${4*l}%, naprawy i serwis tańsze o ${3*l}%, mistrzostwo szybsze o ${4*l}%`],
+      eng:['Inżynier','Liczy, rysuje i kręci hamownię',l=>`Moc +${2*l}%, części tańsze o ${l}%, badania szybsze o ${2*l}%`]},
+  labH:(n,b)=>`Badania idą w czasie rzeczywistym, nawet gdy gra jest zamknięta. Stołów: ${n}, zajętych: ${b}. Nauka nie spłonie ani w remoncie, ani w nowej erze.`,
+  labT:(n,l)=>`Badanie gotowe: ${n}, poziom ${l}`,labDur:d=>`Potrwa ${d}`,labRun:'W toku',labBusy:'Stoły zajęte',labStart:'Badaj',labLeft:d=>`Zostało ${d}`,
+  lab:{alloy:['Stopy',l=>`moc +${4*l}%`],tribo:['Tribologia',l=>`zużycie wolniejsze o ${5*l}%`],thermo:['Termodynamika',l=>`chłodzenie +${8*l}%`],
+       econ:['Ekonomia',l=>`części tańsze o ${2*l}%`],logi:['Logistyka',l=>`silniki z fabryki droższe o ${10*l}%`],warp:['Fizyka warp',l=>`moc w kosmosie +${10*l}%`],slot:['Drugi stół',l=>`stołów: ${1+l}`]},
+  wsH:'Warsztat',wsT:(n,l)=>`Warsztat: ${n}, poziom ${l}`,
+  ws:{cnc:['Obrabiarki CNC',l=>`wszystkie linie szybsze ×${fx(1.15**l)}`],qc:['Kontrola jakości',l=>`silniki droższe ×${fx(1.15**l)}`],exp:['Eksport',l=>`doświadczenie +${10+3*l}% za każde ×10 silników`]},
+  fl2:{a57:['Multibank A57','Pięć rzędowych szóstek na jednym wale: 30 cylindrów, 20,5 litra. Napędzał czołgi w II wojnie światowej'],
+       xr:['Gwiazda R36','36 cylindrów w czterech rzędach, 127 litrów, 5 000 KM. Największy lotniczy silnik tłokowy']}}};
+const AN={ru:{tm:v=>`Команда ${v}`,lab:v=>`Учёный ${v}`,hg:v=>`Ангар ${v}`},en:{tm:v=>`Crew ${v}`,lab:v=>`Scientist ${v}`,hg:v=>`Hangar ${v}`},pl:{tm:v=>`Ekipa ${v}`,lab:v=>`Naukowiec ${v}`,hg:v=>`Hangar ${v}`}};
+const AD={ru:{tm:v=>`Набери ${v} уровней команды`,lab:v=>`Закончи ${v} исследований`,hg:v=>`Купи ${v} апгрейдов варп-болида`},
+  en:{tm:v=>`Reach ${v} crew levels`,lab:v=>`Finish ${v} research levels`,hg:v=>`Buy ${v} warp racer upgrades`},
+  pl:{tm:v=>`Zdobądź ${v} poziomów ekipy`,lab:v=>`Ukończ ${v} poziomów badań`,hg:v=>`Kup ${v} ulepszeń bolidu warp`}};
+for(const k of ['ru','en','pl']){const x=MX[k];Object.assign(x.fl=Object.assign({},L[k].fl),x.fl2);delete x.fl2;Object.assign(L[k],x);Object.assign(L[k].achN,AN[k]);Object.assign(L[k].achD,AD[k])}}
 let LG='en';
 const t=(k,...a)=>{const v=L[LG][k]??L.en[k];return typeof v==='function'?v(...a):v};
 const pn=(id,i)=>L[LG].p[id][i];
@@ -1212,7 +1332,7 @@ function pickLang(){
 
 const SAVE='krutival-v6';
 const fresh=()=>({money:0,run:0,life:0,rep:0,stage:0,lv:Object.fromEntries(ALL.map(p=>[p.id,0])),clicks:0,best:0,t:Date.now(),snd:false,buy:1,autoOn:true,lang:null,
-  gar:[],ach:{},rec:{},cnt:{},sk:{},sp:0,wear:0,brk:0,rcd:[0,0,0],bz:0,bq:0,bv:0,tab:'eng',top:0,fac:null,ms:{},lg:null,era:0,stars:0,ssp:0,ep:{},hpE:0,tuneT:0,tuneQ:0,etop:0});
+  gar:[],ach:{},rec:{},cnt:{},sk:{},sp:0,wear:0,brk:0,rcd:[0,0,0],bz:0,bq:0,bv:0,tab:'eng',top:0,fac:null,ms:{},lg:null,era:0,stars:0,ssp:0,ep:{},hpE:0,tuneT:0,tuneQ:0,etop:0,tm:{},lab:null,hg:{}});
 let S=fresh();
 const R={rpm:850,prev:850,temp:88,stall:0,nitro:0,cd:0,A:0,spin:0,fan:0,flash:0,flame:0,lim:false,limT:0,led:0,t:0,acc:0,ui:0,sv:0,last:0,tmax:7000,prA:0,rsA:0,sig:'',thr:0,pacc:0,pt:0,swapT:0,hold:false,push:0,ohT:-1e9,egt:0};
 const P=[],FL=[];
@@ -1236,11 +1356,11 @@ const wSum=()=>hpOpen().reduce((a,p)=>a+p.w,0)||1;
 const prog=p=>{const lo=lstart(p),hi=ncap(p);return hi>lo?Math.min(1,Math.max(0,(lv(p.id)-lo)/(hi-lo))):0};
 const Q=()=>hpOpen().reduce((a,p)=>a+p.w*prog(p),0)/wSum();
 /* сверх полной сборки каждый уровень умножает мощность на (1+RHO·w) */
-const RHO=.001;
+const RHO=.0009;
 const xtra=p=>endless()?Math.max(0,lv(p.id)-ncap(p)):0;
 const hpM=()=>endless()?Math.exp(hpOpen().reduce((a,p)=>a+xtra(p)*Math.log(1+RHO*p.w),0)):1;
 const hpLin=()=>{const s=st();return s.st+(s.mx-s.st)*Q()};
-const hp=()=>hpLin()*hpM()*tuneM();
+const hp=()=>hpLin()*hpM()*tuneM()*(1+.02*tml('eng'))*(1+.04*lbl('alloy'));
 const hpPer=p=>{if(endless()&&lv(p.id)>=ncap(p))return hp()*RHO*p.w;const s=st(),w=ncap(p)-lstart(p);return w>0?(s.mx-s.st)*p.w/(wSum()*w)*hpM():0};
 const hpNow=p=>{const lin=(st().mx-st().st)*p.w*prog(p)/wSum();if(!endless())return lin;return hp()-(hpLin()-lin)*hpM()/(1+RHO*p.w)**xtra(p)};
 const limV=()=>2+.25*lv('als');
@@ -1267,7 +1387,8 @@ const nCd=()=>[45,45,35,25,15][Math.min(4,lv('anos'))];
 const base=()=>hp()*st().K*repM()*(1+.04*lv('shine'))*garM()*achM()*(1+.1*skl('b1'))*wearM()*facM()*metaM()*goldM();
 const income=()=>base()*(nosOn()?3:1)*(S.brk?.2:1);
 const clickVal=()=>base()*(1+.06*lv('plugs'));
-const coolK=()=>.12+.05*lv('rad')+.02*lv('ic')+.04*lv('oilc')+.03*lv('ceramic')+.05*lv('ice');
+const coolK=()=>(.12+.05*lv('rad')+.02*lv('ic')+.04*lv('oilc')+.03*lv('ceramic')+.05*lv('ice')+.04*lv('chiller'))*(1+.08*lbl('thermo'));
+/* охлаждение: база плюс радиаторы, всё умножается на термодинамику из лабы */
 const nDur=()=>5+3*lv('nitro');
 /* педаль газа: +5% хода за уровень, на 20-м уровне мотор висит в отсечке */
 const pedal=()=>Math.min(1,lv('auto')*.05);
@@ -1283,7 +1404,7 @@ const gmax=(m,b,g,j)=>Math.max(0,Math.floor(Math.log(m*(g-1)/(b*g**j)+1)/Math.lo
 /* тяжёлая нога на последнем моторе тоже без предела, но после 30-го уровня по ценам мотора */
 const legsX=p=>p.inf&&!isPart(p)&&endless();
 /* скидки из навыков: «Оптовик» на запчасти мотора, «Шиномонтаж» на шасси */
-const disc=p=>p.ch?1-.08*skl('r2'):isPart(p)?(1-.05*skl('w1'))*(msL(S.stage)>=5?.8:1):1;
+const disc=p=>p.ch?1-.08*skl('r2'):isPart(p)?(1-.05*skl('w1'))*(msL(S.stage)>=5?.8:1)*(1-.01*tml('eng'))*(1-.02*lbl('econ')):1;
 function cost(p,n){return costRaw(p,n)*disc(p)}
 function costRaw(p,n){
   if(p.g===1)return p.b*n;
@@ -1355,7 +1476,7 @@ function toggleAuto(){if(!lv('auto'))return;S.autoOn=!S.autoOn;R.hold=false;R.th
 const needOf=p=>((p.k==='legs'||p.k==='thermo')&&!lv('auto'))||(p.k==='anos'&&!lv('nitro'));
 const NOS_U=PARTS.find(p=>p.id==='nitro').u;
 const autoList=()=>AUTO.filter(a=>a.id!=='anos'||S.stage>=NOS_U||lv('anos')>0);
-const POS={tuner:[372,446],coils:[450,96],port:[450,140],valves:[450,150],oilc:[110,221],meth:[272,450],shine:[450,78],fuel:[316,452],als:[846,440],itb:[450,16],dry:[107,296],blower:[450,13],mech:[50,96],plugs:[450,150],intake:[250,40],rad:[50,300],exhaust:[846,440],inj:[450,140],nitro:[710,488],anos:[650,470],tbody:[400,36],airbox:[300,34],knock:[440,250],tc2:[860,96],xhead:[450,300],plasma:[450,150],trap:[450,140],qecu:[143,449],dark:[317,453],pulley:[220,338],studs:[450,121],crank:[450,338],damper:[220,338],bov:[700,92],ceramic:[640,150],wgate:[760,140],wire:[450,112],ice:[230,488],sleeves:[450,230],mag:[700,90],diff:[450,220],drive:[450,220],buyer:[60,120],cams:[450,98],forged:[450,230],ecu:[143,448],stroker:[450,338],rods:[450,300],thermo:[50,300],legs:[450,20]};
+const POS={cdi:[300,175],gasket:[450,158],catch:[300,110],rockers:[450,102],fpump:[317,430],billet:[450,260],chiller:[700,70],quad:[780,300],tuner:[372,446],coils:[450,96],port:[450,140],valves:[450,150],oilc:[110,221],meth:[272,450],shine:[450,78],fuel:[316,452],als:[846,440],itb:[450,16],dry:[107,296],blower:[450,13],mech:[50,96],plugs:[450,150],intake:[250,40],rad:[50,300],exhaust:[846,440],inj:[450,140],nitro:[710,488],anos:[650,470],tbody:[400,36],airbox:[300,34],knock:[440,250],tc2:[860,96],xhead:[450,300],plasma:[450,150],trap:[450,140],qecu:[143,449],dark:[317,453],pulley:[220,338],studs:[450,121],crank:[450,338],damper:[220,338],bov:[700,92],ceramic:[640,150],wgate:[760,140],wire:[450,112],ice:[230,488],sleeves:[450,230],mag:[700,90],diff:[450,220],drive:[450,220],buyer:[60,120],cams:[450,98],forged:[450,230],ecu:[143,448],stroker:[450,338],rods:[450,300],thermo:[50,300],legs:[450,20]};
 function buy(id){
   const p=ALL.find(q=>q.id===id);if(!p||!room(p))return;
   if(needOf(p))return;
@@ -1424,7 +1545,7 @@ function prestige(){
   const g=repGain();if(g<1)return;
   const w3=skl('w3'),kl={};if(w3>=1){kl.auto=lv('auto');kl.legs=Math.min(30,lv('legs'))}if(w3>=2){kl.thermo=lv('thermo');kl.mech=lv('mech')}if(w3>=3)kl.anos=lv('anos');
   const bpg=bpMul(bpRebuild());facInit().bp+=bpg;
-  const keep={rep:S.rep+g,life:S.life,snd:S.snd,buy:S.buy,clicks:S.clicks,best:S.best,lang:S.lang,autoOn:true,gar:S.gar,ach:S.ach,rec:S.rec,cnt:S.cnt,sk:S.sk,sp:S.sp,bz:S.bz,bq:S.bq,bv:S.bv,tab:S.tab,top:S.top,fac:S.fac,ms:S.ms,lg:S.lg,era:S.era,stars:S.stars,ssp:S.ssp,ep:S.ep,etop:S.etop,hpE:S.hpE,tuneT:S.tuneT,tuneQ:S.tuneQ};
+  const keep={rep:S.rep+g,life:S.life,snd:S.snd,buy:S.buy,clicks:S.clicks,best:S.best,lang:S.lang,autoOn:true,gar:S.gar,ach:S.ach,rec:S.rec,cnt:S.cnt,sk:S.sk,sp:S.sp,bz:S.bz,bq:S.bq,bv:S.bv,tab:S.tab,top:S.top,fac:S.fac,ms:S.ms,lg:S.lg,era:S.era,stars:S.stars,ssp:S.ssp,ep:S.ep,etop:S.etop,hpE:S.hpE,tuneT:S.tuneT,tuneQ:S.tuneQ,tm:S.tm,lab:S.lab,hg:S.hg};
   S=Object.assign(fresh(),keep);S.cnt.rb=(S.cnt.rb||0)+1;
   applyStart(false);
   Object.assign(S.lv,kl);autoPerk();if(RC.on)raceClose();
@@ -1450,7 +1571,7 @@ function load(d){
   const f=fresh();
   if(s&&typeof s==='object'){Object.assign(f,s);f.lv=Object.assign(fresh().lv,s.lv||{});if(!ST[f.stage])f.stage=0;
     if(!Array.isArray(s.gar))f.gar=ST.map((_,i)=>i<f.stage?1:0);
-    for(const k of ['ach','rec','cnt','sk','ms','ep'])f[k]=Object.assign({},s[k]||{});if(s.etop===undefined)f.etop=Math.max(s.top||0,f.stage);f.top=Math.max(f.top||0,f.stage);
+    for(const k of ['ach','rec','cnt','sk','ms','ep','tm','hg'])f[k]=Object.assign({},s[k]||{});if(s.etop===undefined)f.etop=Math.max(s.top||0,f.stage);f.top=Math.max(f.top||0,f.stage);
     if(!s.fac)f.fac={bp:f.top+1,lines:{},rob:0,units:0}}
   return f;
 }
@@ -1624,6 +1745,9 @@ function draw(){
     c.strokeStyle=tl>=5?'#3fe06b':R.tuneFx>0?'#ffcf33':'#5cb6ff';c.lineWidth=1.5;c.beginPath();
     for(let i=0;i<=20;i++){const u=i/20,y=ly+19-17*(1-((u-.8)/.8)**2)*(.55+.45*q)+(tl<5&&!dead?Math.sin(R.t*9+i)*1.2*(1-q):0);if(i)c.lineTo(lx+7+u*38,y);else c.moveTo(lx+7,y)}c.stroke();
     for(let i=0;i<tl;i++)circ(lx+9+i*7,ly+27,1.6,'#3fe06b')}
+  if(lv('fpump')){const fp=tier('fpump');c.strokeStyle=['','#9aa1a8','#c4241b','#2f62c9','#d4a63c'][fp];c.lineWidth=2.5;c.beginPath();c.moveTo(317,426);c.quadraticCurveTo(317,400,x0-10,398);c.stroke();
+    c.fillStyle='#2b3036';rr(304,422,26,14,3);c.fill();c.fillStyle=['','#5d646b','#c4241b','#2f62c9','#d4a63c'][fp];rr(306,424,10,10,2);c.fill();circ(323,429,4,'#9aa1a8');
+    if(!dead){c.save();c.setLineDash([3,5]);c.lineDashOffset=-R.t*90;c.strokeStyle='rgba(255,220,120,.8)';c.lineWidth=1.5;c.beginPath();c.moveTo(317,426);c.quadraticCurveTo(317,400,x0-10,398);c.stroke();c.restore()}}
   if(lv('fuel')||lv('dark')){
     const ft=Math.max(1,tier('fuel')),fx2=300,fy2=436,fc=['','#c4241b','#2f62c9','#7b4bd6','#e0b84a'][ft];
     c.fillStyle='#1b1d20';c.fillRect(fx2+5,fy2-7,13,7);c.fillStyle='#d5d9de';c.fillRect(fx2+24,fy2-6,7,6);
@@ -1769,6 +1893,13 @@ function draw(){
   {const wr=S.wear||0;if(wr>.2){c.fillStyle=`rgba(48,32,14,${((wr-.2)*.5).toFixed(3)})`;rr(x0-18,160,BW+36,222,10);c.fill();
      c.fillStyle=`rgba(25,16,6,${((wr-.2)*.7).toFixed(3)})`;for(let i=0;i<Math.floor(wr*9);i++){const sx2=x0-10+((i*97)%(BW+20)),sl=40+((i*53)%90);rr(sx2,236+((i*31)%60),3+(i%3),sl,2);c.fill()}}
    if(S.brk){c.strokeStyle='#ff3b2e';c.lineWidth=3;c.beginPath();const bx2=x0+BW*.3;c.moveTo(bx2,190);c.lineTo(bx2+14,214);c.lineTo(bx2+4,236);c.lineTo(bx2+22,262);c.lineTo(bx2+12,290);c.stroke()}}
+  if(lv('billet')){const bt3=tier('billet');c.fillStyle=['','rgba(220,226,232,.16)','rgba(235,240,245,.26)','rgba(160,190,230,.22)','rgba(230,200,120,.22)'][bt3];rr(x0-18,160,BW+36,222,10);c.fill();
+    c.strokeStyle='rgba(255,255,255,.09)';c.lineWidth=1;c.beginPath();for(let yy=166;yy<378;yy+=5){c.moveTo(x0-14,yy);c.lineTo(x1+14,yy)}c.stroke();
+    c.fillStyle='rgba(255,255,255,.35)';c.font='11px "Russo One",sans-serif';c.textAlign='left';c.textBaseline='middle';c.fillText('BILLET',x0-8,370)}
+  if(lv('gasket')){const gk=tier('gasket');c.fillStyle=['','#b56a2a','#d48a4a','#e0a46a','#ffd08a'][gk];c.fillRect(x0-18,157,BW+36,4+Math.min(gk,3));c.fillStyle='rgba(255,255,255,.35)';c.fillRect(x0-18,157,BW+36,1)}
+  if(lv('cdi')){const ct=tier('cdi'),cx3=x0-54,cy3=168;c.strokeStyle='#1b1d20';c.lineWidth=2;c.beginPath();c.moveTo(cx3+24,cy3+8);c.quadraticCurveTo(x0-24,cy3-30,x0-10,112);c.stroke();
+    c.fillStyle=['','#5d646b','#c4241b','#2f62c9','#d4a63c'][ct];rr(cx3,cy3,26,18,3);c.fill();c.fillStyle='#fff';c.font='8px "Russo One",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('CDI',cx3+13,cy3+9);
+    if(!dead&&Math.random()<rrpm*.5){c.strokeStyle='rgba(180,220,255,.9)';c.lineWidth=1;c.beginPath();c.moveTo(cx3+26,cy3+4);c.lineTo(cx3+31,cy3);c.lineTo(cx3+29,cy3+6);c.lineTo(cx3+35,cy3+3);c.stroke()}}
   if(lv('knock')){const kt2=tier('knock');for(let i=0;i<Math.min(3,1+kt2);i++){const ky=206+i*46;c.strokeStyle='#1b1d20';c.lineWidth=2;c.beginPath();c.moveTo(x0-22,ky+5);c.quadraticCurveTo(x0-40,ky-30,x0-14,134);c.stroke();
     c.fillStyle=['','#9aa1a8','#c4241b','#2f62c9','#d4a63c'][kt2];rr(x0-28,ky,12,11,2);c.fill();circ(x0-22,ky+5.5,2,!dead&&Math.random()<rrpm*.15?'#ff3b2e':'#2b3036')}}
   const ph=lv('dry')?26:40;
@@ -1853,6 +1984,9 @@ function draw(){
     }
   }
 
+  if(lv('rockers')){const rk=tier('rockers'),rc=['','#9aa1a8','#e9eef2','#2f62c9','#d4a63c'][rk];c.strokeStyle=rc;c.lineCap='round';c.lineWidth=3;
+    for(const k of cyl)for(const sg of [-1,1]){const a=dead?0:Math.sin((k.psi+(sg>0?180:0))*Math.PI/180)*.18,cx4=k.x+sg*bore*.24,l2=bore*.16;
+      c.beginPath();c.moveTo(cx4-Math.cos(a)*l2,100-Math.sin(a)*l2);c.lineTo(cx4+Math.cos(a)*l2,100+Math.sin(a)*l2);c.stroke();circ(cx4,100,2,'#1b1d20')}}
   if(lv('studs')){const stt=tier('studs'),sc=['','#8d949b','#2c2f35','#c4241b','#d4a63c'][stt];for(const k of cyl)for(const sg of [-1,1]){circ(k.x+sg*bore*.44,121,3.4,sc);circ(k.x+sg*bore*.44,121,1.3,'#e9eef2')}}
   if(lv('wire')){const wt2=tier('wire'),wc2=['','#1b1d20','#c4241b','#2f62c9','#d4a63c'][wt2];c.lineCap='round';c.strokeStyle=wc2;c.lineWidth=5;c.beginPath();c.moveTo(x0-10,111);c.lineTo(x1+10,111);c.stroke();
     c.save();c.setLineDash([2,3]);c.strokeStyle='rgba(255,255,255,.28)';c.beginPath();c.moveTo(x0-10,111);c.lineTo(x1+10,111);c.stroke();c.restore();
@@ -1864,6 +1998,8 @@ function draw(){
   if(lv('trap')){const tt3=tier('trap'),tc3=['','#b56a2a','#d4a63c','#5cb6ff','#ff5ad8'][tt3];for(const k of cyl){c.strokeStyle=tc3;c.lineWidth=3+tt3*.5;c.beginPath();c.ellipse(k.x,142,bore*.6,5,0,0,7);c.stroke();
     if(!dead){c.save();c.globalAlpha=.25+.2*Math.sin(R.t*12+k.x);c.strokeStyle='#fff';c.lineWidth=1;c.beginPath();c.ellipse(k.x,142,bore*.6,5,0,0,7);c.stroke();c.restore()}}}
 
+  if(lv('catch')){const cc=tier('catch'),cx5=x0-70,cy5=94;c.strokeStyle='#1b1d20';c.lineWidth=4;c.beginPath();c.moveTo(cx5+9,cy5);c.quadraticCurveTo(cx5+9,cy5-18,x0-12,76);c.stroke();
+    c.fillStyle=['','#5d646b','#c9ced3','#c4241b','#d4a63c'][cc];rr(cx5,cy5,18,30,5);c.fill();c.fillStyle='rgba(0,0,0,.35)';c.fillRect(cx5+3,cy5+18,12,9);c.fillStyle='rgba(255,255,255,.3)';c.fillRect(cx5+3,cy5+4,3,12)}
   // клапанные крышки, впуск
   const col=COVER[S.stage];
   for(let k=g.banks-1;k>=1;k--){const ox=cw*.32*k,yb=46-(k-1)*5,dk=.08*(k-1);c.fillStyle=lg(0,yb,0,yb+26,[shade(col,-.15-dk),shade(col,-.45-dk)]);rr(x0-12+ox,yb,BW+24,26,8);c.fill();
@@ -1940,6 +2076,9 @@ function draw(){
     if(lv('kers')){const kt=tier('kers');c.fillStyle='#1b1d20';rr(mx3+mw3/2-21,my3-17,42,14,3);c.fill();c.fillStyle='#7dff9a';c.font='10px "Russo One",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('KERS',mx3+mw3/2,my3-10);
       if(reg&&lv('batt')&&!dead){c.strokeStyle='rgba(125,255,154,.8)';c.lineWidth=1.5;for(let i=0;i<kt;i++){let px=mx3+mw3/2+rnd(-6,6),py=my3+mh3;c.beginPath();c.moveTo(px,py);for(let j=1;j<=6;j++)c.lineTo(px+rnd(-9,9)+(390-px)*j/6,py+(478-py)*j/6);c.stroke()}}}}
 
+  if(lv('chiller')){const ch=tier('chiller'),hx=x1+40,hy=60;c.fillStyle='#2b3036';rr(hx,hy,40,20,3);c.fill();c.fillStyle=['','#9aa1a8','#5cb6ff','#2f62c9','#d4a63c'][ch];c.fillRect(hx+3,hy+3,34,4);
+    c.fillStyle='rgba(220,240,255,.85)';for(let i=0;i<3+ch*2;i++)c.fillRect(hx+4+((i*13)%32),hy+10+((i*7)%7),2,2);
+    if(!dead&&Math.random()<.4)puff('steam',hx+rnd(4,36),hy+20,rnd(-4,4),rnd(4,12),rnd(1.5,3),rnd(.4,.8))}
   // турбина и интеркулер
   if(turbo){
     const L=lv('turbo'),cy2=ty-58,icOn=lv('ic')>0,heat=dead?0:Math.max(0,rrpm-.4)*1.3;
@@ -1980,6 +2119,9 @@ function draw(){
     if(lv('wgate')){const wt=tier('wgate'),wc=['','#b9c0c7','#d9dde1','#8c7cc0','#6a5fa6'][wt];pipe([[tx+20,ty-4],[tx+50,ty-24],[tx+50,116]],9,wc,'#ffffff');
       c.fillStyle='#14161a';c.beginPath();c.ellipse(tx+50,115,4.5,2,0,0,7);c.fill();
       if(!dead&&(R.lim||rrpm>.88)){c.fillStyle=nos?'rgba(140,170,255,.75)':'rgba(255,170,60,.75)';c.beginPath();c.ellipse(tx+50,104-rnd(0,6),3.5,8+rnd(0,10),0,0,7);c.fill()}}
+    if(lv('quad')){const qt=tier('quad');for(const [qx,qy] of [[tx+46,292],[tx+46,342]]){pipe([[qx-14,qy],[tx+6,qy]],8,'#8d949b','#c9ced3');
+      c.fillStyle=lg(qx-14,0,qx+14,0,[null,['#eef1f4','#b9c0c7','#8d949b'],['#ffffff','#dfe3e7','#a9b0b7'],['#9cc4ff','#3a74e0','#1f3f8a'],['#3a3d42','#1b1c1f','#0f1012']][qt]);c.beginPath();c.arc(qx,qy,15,0,7);c.fill();
+      circ(qx,qy,8,'#1a1c1f');c.save();c.translate(qx,qy);c.rotate(R.spin*1.4);c.strokeStyle='#e8ecef';c.lineWidth=1.3;c.beginPath();for(let k=0;k<7;k++){c.rotate(Math.PI*2/7);c.moveTo(1,0);c.lineTo(7,2)}c.stroke();c.restore()}}
     if(lv('tc2')){const t2t=tier('tc2'),gx=tx+76,gy2=96,gr=24+t2t*2;pipe([[gx,gy2+gr-4],[gx,cy2+18],[tx+20,cy2+18]],11,'#b9c0c7','#f2f4f6');
       c.fillStyle=lg(gx-gr,0,gx+gr,0,[null,['#eef1f4','#b9c0c7','#8d949b'],['#ffffff','#dfe3e7','#a9b0b7'],['#9cc4ff','#3a74e0','#1f3f8a'],['#3a3d42','#1b1c1f','#0f1012']][t2t]);c.beginPath();c.arc(gx,gy2,gr,0,7);c.fill();
       circ(gx,gy2,gr*.55,'#1a1c1f');c.save();c.translate(gx,gy2);c.rotate(-R.spin*.7);c.strokeStyle='#e8ecef';c.lineWidth=1.6;c.beginPath();for(let k=0;k<9;k++){c.rotate(Math.PI*2/9);c.moveTo(2,0);c.lineTo(gr*.5,3)}c.stroke();c.restore()}
@@ -2056,7 +2198,7 @@ const newCar=()=>({x:0,v:0,gi:0,sh:0,t:0,a:0,rpm:900,go:0,lim:false,limT:0,spin:
 const rpmOf=(o,c)=>c.v*o.G[c.gi]*30/(Math.PI*o.r);
 function vstep(o,c,dt){
   /* варп-тяга: колёса не нужны, мощность идёт прямо в скорость, тормозит только атмосфера */
-  if(o.th){const P=c.go?o.P*o.eta*(c.nos>0?1.35:1):0,v0=c.v,Fd=.5*o.rho*o.cd*v0*v0+o.crr*o.m*o.g+c.brake*o.m*40;
+  if(o.th){if(c.go&&!c.st0){c.st0=1;if(o.v0)c.v=Math.max(c.v,o.v0)}const P=c.go?o.P*o.eta*(c.nos>0?o.nb||1.35:1):0,v0=c.v,Fd=.5*o.rho*o.cd*v0*v0+o.crr*o.m*o.g+c.brake*o.m*40;
     const E=Math.max(0,.5*o.m*v0*v0+(P-Fd*v0)*dt);c.v=Math.sqrt(2*E/o.m);c.a=(c.v-v0)/dt;c.x+=(v0+c.v)/2*dt;if(c.go)c.t+=dt;
     c.rpm=c.go?o.rl*(.45+.55*Math.min(1,c.t/1.2)):c.rpm;c.lim=false;c.spin=false;if(c.nos>0)c.nos-=dt;c.ang+=c.v/o.r*dt;return}
   const G=o.G[c.gi],rv=rpmOf(o,c);let rpm=rv,P=0;
@@ -2080,7 +2222,7 @@ function autoShift(o,c){return c.go&&c.sh<=0&&c.gi<o.n-1&&rpmOf(o,c)>=o.rl*.985?
 /* расчётный заезд с идеальными переключениями: 18 м, 0–100, 201 м, 402 м, скорость на финише, след для соперника */
 const PC=new Map();
 function predict(o,D){
-  D=D||402.34;const key=[D,o.g,o.rho,o.type,o.P|0,o.m|0,o.mu.toFixed(3),o.cd.toFixed(3),o.df,o.n,o.sh.toFixed(3),o.lr.toFixed(2),o.tr.toFixed(3),o.wl.toFixed(2),o.vg.toFixed(1)].join('|');
+  D=D||402.34;const key=[D,o.g,o.rho,o.type,o.P|0,o.m|0,o.mu.toFixed(3),o.cd.toFixed(3),o.df,o.n,o.sh.toFixed(3),o.lr.toFixed(2),o.tr.toFixed(3),o.wl.toFixed(2),o.vg.toFixed(1),o.v0||0,o.nb||0].join('|');
   if(PC.has(key))return PC.get(key);
   const c=newCar();c.go=1;const r={t60:0,t100:0,t201:0,t402:0,trap:0,tD:0,trapD:0,vmax:o.vmax,tr:[],tv:0};let ns=0;
   while(c.t<240){vstep(o,c,.01);autoShift(o,c);
@@ -2096,15 +2238,15 @@ function predict(o,D){
 }
 const curV=()=>vstats('cur',hp()*wearM());
 const oppTargets=()=>{const E=st(),a=predict(vstats('stock',E.st)).t402,b=predict(vstats('built',E.mx)).t402;return [a*1.03,a+(b-a)*.55,b*.995]};
-const oppPrize=l=>income()*[12,35,100][l]*(1+.25*skl('r1'));
-const recPrize=()=>income()*20*(1+.25*skl('r1'));
+const oppPrize=l=>income()*[12,35,100][l]*(1+.25*skl('r1'))*prizeM();
+const recPrize=()=>income()*20*(1+.25*skl('r1'))*prizeM();
 
 /* ---------- заезды: драг на 402 м, замер 0–100, замер максималки ---------- */
 const RC={on:false};const RP=[];
 function raceOpen(mode,lvl){
   if(S.brk){toast(t('brkA',t('brk')[S.brk-1]));return}
   const lg=mode==='lg',env=lg?lgEnv(lvl):null,D=lg?PLAN[lvl].D:402.34;
-  const o=lg?vstats('cur',hp()*wearM(),S.stage,env):curV(),pr=predict(o,D),Lm=VLEN(o.type);if(mode==='vmax')o.auto=true;
+  const o=lg?lgMods(vstats('cur',hp()*wearM(),S.stage,env)):curV(),pr=predict(o,D),Lm=VLEN(o.type);if(mode==='vmax')o.auto=true;
   Object.assign(RC,{on:true,mode,lvl:lvl||0,ph:'pre',t:0,rc:0,tg:0,rt:null,o,pr,me:newCar(),opp:null,res:null,msg:'',msgT:0,perf:0,nosUsed:false,
     k:Math.max(14,Math.min(70,210/Lm)),flat:0,t0:mode==='drag'||lg?rnd(1.2,2.1):0,tEnd:0,done:false,col:COVER[S.stage],D,pl:lg?lvl:-1});
   if(mode==='drag'){const ets=oppTargets(),ob=vstats('built',st().mx),bp=predict(ob);RC.opp={lvl:RC.lvl,et:ets[RC.lvl],rt:[.32,.22,.14][RC.lvl],tr:bp.tr,tb:bp.t402,x:0,v:0,ang:0}}
@@ -2124,7 +2266,7 @@ function racePress(){
   if(RC.ph==='pre'){
     if((RC.mode==='drag'||RC.mode==='lg')&&!RC.tg){RC.ph='end';RC.res={foul:1};RC.tEnd=RC.t;RC.msg=t('foul');RC.msgT=1.6;S.cnt.foul=1;return}
     if(RC.mode!=='drag'&&RC.mode!=='lg'){RC.tg=RC.t;RC.rc=0}
-    RC.rt=RC.mode==='drag'?Math.max(0,RC.t-RC.tg-.02*skl('r3')):RC.mode==='lg'?Math.max(0,RC.t-RC.tg-.02*skl('r3'))*RC.ts:0;
+    RC.rt=RC.mode==='drag'?Math.max(0,RC.t-RC.tg-.02*skl('r3')-.004*tml('pil')):RC.mode==='lg'?Math.max(0,RC.t-RC.tg-.02*skl('r3')-.004*tml('pil'))*RC.ts:0;
     m.go=1;RC.ph='run';
     return;
   }
@@ -2428,11 +2570,11 @@ const garM=()=>1+(.03+.01*skl('b3'))*(garN()+gar10());
 const achN=()=>Object.keys(S.ach||{}).length;
 const achM=()=>1+.02*achN();
 const skTotal=()=>Object.values(S.sk||{}).reduce((a,b)=>a+b,0);
-const svcCost=()=>base()/wearM()*(10+40*(S.wear||0));
-const fixCost=()=>base()/wearM()*60;
+const svcCost=()=>base()/wearM()*(10+40*(S.wear||0))*(1-.03*tml('mec'));
+const fixCost=()=>base()/wearM()*60*(1-.03*tml('mec'));
 function wearTick(dt){
   if(R.stall>0||S.brk)return;
-  const u=Math.min(1,R.rpm/st().rl),rate=(.00025+.0012*u*u+(R.lim?.0008:0)+(nosOn()?.0006:0))*(1-.15*skl('b4'))/(1+.05*lv('studs'));
+  const u=Math.min(1,R.rpm/st().rl),rate=(.00025+.0012*u*u+(R.lim?.0008:0)+(nosOn()?.0006:0))*(1-.15*skl('b4'))/(1+.05*(lv('studs')+lv('catch')))/(1+.04*tml('mec'))/(1+.05*lbl('tribo'));
   S.wear=Math.min(1,(S.wear||0)+rate*dt);
   if(S.wear>=1||(S.wear>.85&&Math.random()<dt*.01)){breakEngine();return}
   const m=lv('mech');if(m>=3&&S.wear>(m>=5?.3:.6))service(true);
@@ -2450,7 +2592,7 @@ function repair(auto){if(!S.brk)return;const c=fixCost();if(S.money<c)return;S.m
 function achTest(a){const v=a.v,C=S.cnt||{};switch(a.c){
   case 'hp':return S.best>=v;case 'eng':return Math.max(S.top||0,S.stage)>=v;case 'clk':return S.clicks>=v;case 'mon':return S.life>=v;
   case 'lim':return (C.lim||0)>=v;case 'nos':return (C.nos||0)>=v;case 'dw':return (C.dw||0)>=v;
-  case 'z':return S.bz>0&&S.bz<v;case 'q':return S.bq>0&&S.bq<v;case 'vm':return (S.bv||0)>=v;case 'gar':return garN()>=v;case 'rb':return (C.rb||0)>=v;case 'sk':return skTotal()>=v;case 'fac':return ((S.fac&&S.fac.units)||0)>=v;case 'lgw':return lgW()>=v;case 'pl':return PLAN.filter((_,i)=>lgTier(i)>=1).length>=v;case 'era':return (C.era||0)>=v;case 'star':return (S.stars||0)>=v;case 'msx':return ST.some((_,i)=>msL(i)>=10);case 'msum':return msSum()>=v;case 'gold':return (C.gold||0)>=v;
+  case 'z':return S.bz>0&&S.bz<v;case 'q':return S.bq>0&&S.bq<v;case 'vm':return (S.bv||0)>=v;case 'gar':return garN()>=v;case 'rb':return (C.rb||0)>=v;case 'sk':return skTotal()>=v;case 'fac':return ((S.fac&&S.fac.units)||0)>=v;case 'lgw':return lgW()>=v;case 'pl':return PLAN.filter((_,i)=>lgTier(i)>=1).length>=v;case 'era':return (C.era||0)>=v;case 'star':return (S.stars||0)>=v;case 'msx':return ST.some((_,i)=>msL(i)>=10);case 'msum':return msSum()>=v;case 'gold':return (C.gold||0)>=v;case 'tm':return tmSum()>=v;case 'lab':return lbSum()>=v;case 'hg':return hgSum()>=v;
   case 'u':return v==='nosinf'?nosInf():v==='hyb'?lv('emotor')>0:v==='end100'?endless()&&PARTS.some(p=>xtra(p)>=100):!!C[v]}}
 const achName=a=>a.c==='u'?t('achU')[a.v][0]:t('achN')[a.c](a.v);
 const achDesc=a=>a.c==='u'?t('achU')[a.v][1]:t('achD')[a.c](a.v);
@@ -2469,7 +2611,9 @@ function setTab(k){S.tab=k;for(const b of document.querySelectorAll('#tabs butto
 function renderTab(force){const k=S.tab||'eng';
   {const sp=$('[data-tab=sp]'),er=$('[data-tab=era]');sp.hidden=!((S.top||0)>=LAST);er.hidden=!((S.top||0)>=LAST||(S.era||0)>0);
    $('#bsp').textContent=lgReady()&&PLAN.some((P,i)=>lgOpen(i)&&hp()*wearM()>bossHp(i,lgTier(i)))?'●':'';$('#bera').textContent=eraGain()>0||EP.some(e=>pk(e.id)<e.max&&starAvail()>=e.c(pk(e.id)))?'●':''}
-  if(k==='sp')renderSp(force);else if(k==='era')renderEra(force);else if(k==='fac')renderFac(force);else if(k==='car')renderCar(force);else if(k==='gar')renderGar(force);else if(k==='sk')renderSk(force);else if(k==='ach')renderAch(force);
+  {const tb=$('[data-tab=tm]'),lb=$('[data-tab=lab]'),top=Math.max(S.top||0,S.stage);tb.hidden=top<2&&!tmSum();lb.hidden=top<5&&!lbSum();
+   $('#btm').textContent=TM.some(m=>tml(m.id)<TMX&&S.money>=tmCost(m))?'●':'';const A=S.lab;$('#blab').textContent=A&&A.q.length?A.q.length+'/'+lbSlots():(LB.some(b=>lbl(b.id)<b.max&&S.money>=lbCost(b))?'●':'')}
+  if(k==='tm')renderTm(force);else if(k==='lab')renderLab(force);else if(k==='sp')renderSp(force);else if(k==='era')renderEra(force);else if(k==='fac')renderFac(force);else if(k==='car')renderCar(force);else if(k==='gar')renderGar(force);else if(k==='sk')renderSk(force);else if(k==='ach')renderAch(force);
   $('#bach').textContent=achN()?achN():'';$('#bsk').textContent=SK.some(s=>skOpen(s)&&skl(s.id)<s.max&&skAvail()>=skCost(s))?'●':'';$('#bgar').textContent=garN()||'';{const F=S.fac;$('#bfac').textContent=F&&(FLN.some(f=>!F.lines[f.id]&&F.bp>=f.ub)||FLN.some(f=>F.lines[f.id]&&(F.bp>=fSpdC(F.lines[f.id].spd)&&F.lines[f.id].spd<10||F.bp>=fQC(F.lines[f.id].q)&&F.lines[f.id].q<10))||F.rob<ROBMX&&F.bp>=fRobC(F.rob))?'●':''}}
 let VPS='';
 function renderCar(force){
@@ -2515,16 +2659,17 @@ function renderAch(force){
 /* ---------- завод моторов: линии собирают классических гигантов и приносят деньги, пока ты крутишь вал ---------- */
 /* v: сколько секунд твоего дохода стоит один мотор с линии, t: секунд на партию */
 const FLN=[{id:'radial',ub:3,t:60,v:3,col:'#c9ced3',tag:'R28'},{id:'tank',ub:5,t:75,v:4,col:'#6b7a4a',tag:'V12'},{id:'deltic',ub:8,t:90,v:6,col:'#2f62c9',tag:'Δ18'},
-  {id:'loco',ub:12,t:110,v:8,col:'#c4241b',tag:'V16'},{id:'mine',ub:18,t:130,v:10,col:'#e0b84a',tag:'V20'},{id:'gas',ub:25,t:160,v:14,col:'#00b3a4',tag:'G20'}];
+  {id:'loco',ub:12,t:110,v:8,col:'#c4241b',tag:'V16'},{id:'mine',ub:18,t:130,v:10,col:'#e0b84a',tag:'V20'},{id:'gas',ub:25,t:160,v:14,col:'#00b3a4',tag:'G20'},
+  {id:'a57',ub:35,t:190,v:18,col:'#8a6a3a',tag:'A57'},{id:'xr',ub:50,t:220,v:24,col:'#8a94a8',tag:'R36'}];
 const facInit=()=>{if(!S.fac)S.fac={bp:(S.top||S.stage)+1,lines:{},rob:0,units:0};return S.fac};
 const flv=id=>(S.fac&&S.fac.lines[id])||null;
-const flT=f=>f.t*.9**(flv(f.id)?.spd||0)/1.25**pk('fac');
-const flV=f=>f.v*1.1**(flv(f.id)?.q||0);
+const flT=f=>f.t*.9**(flv(f.id)?.spd||0)/1.25**pk('fac')/1.15**fml('cnc');
+const flV=f=>f.v*1.1**(flv(f.id)?.q||0)*1.15**fml('qc')*(1+.1*lbl('logi'));
 /* доля дохода, которую даёт завод: нужна, чтобы считать от дохода без самого завода и не разгонять его по кругу */
 const facShare=()=>{const F=S.fac;if(!F)return 0;let a=0;for(const f of FLN)if(F.lines[f.id])a+=flV(f)*facN()/flT(f);return a};
 const facX=()=>Math.max(income(),realRate()/(1+facShare()));
 const facN=()=>1+((S.fac&&S.fac.rob)||0);
-const facM=()=>1+.1*Math.log10(1+((S.fac&&S.fac.units)||0));
+const facM=()=>1+(.1+.03*fml('exp'))*Math.log10(1+((S.fac&&S.fac.units)||0));
 const bpRebuild=()=>Math.floor((S.stage+1)/2);
 const fSpdC=l=>Math.ceil(1.5**l),fQC=l=>Math.ceil(2*1.5**l),fRobC=l=>6*4**l,ROBMX=3;
 const FP=[];let FPA=0;
@@ -2550,8 +2695,9 @@ function facBuy(kind,id){
 function renderFac(force){
   const F=facInit(),box=$('#flist');
   $('#facsum').textContent=t('facH',fmt(F.bp),fmt(Math.floor(F.units)),Math.round((facM()-1)*100),bpRebuild());
-  const sig=JSON.stringify(F.lines)+'|'+F.rob+'|'+F.bp+'|'+LG;
+  const sig=JSON.stringify(F.lines)+'|'+JSON.stringify(F.ws||{})+'|'+F.rob+'|'+F.bp+'|'+LG;
   if(force||box.dataset.sig!==sig){box.dataset.sig=sig;
+    $('#wslist').innerHTML=`<h3>${t('wsH')}</h3>`+FM.map(m=>{const l=fml(m.id),mx=l>=m.max,c=fmCost(l),tx=t('ws')[m.id];return `<div class="wsr"><div><b>${tx[0]} <span class="lv">${l}/${m.max}</span></b><small>${tx[1](l)}${mx?'':' → '+tx[1](l+1)}</small></div><button class="buy" data-ws="${m.id}" ${mx||F.bp<c?'disabled':''}><span>${mx?t('facMax'):c+' '+t('bpUnit')}</span></button></div>`}).join('');
     $('#facrob').innerHTML=`<div><h3>${t('facRob')}</h3><p>${t('facRobD',F.rob)}</p></div><button class="buy" data-fk="rob" ${F.rob>=ROBMX||F.bp<fRobC(F.rob)?'disabled':''}><span>${F.rob>=ROBMX?t('facMax'):fmt(fRobC(F.rob))+' '+t('bpUnit')}</span><small>${F.rob}/${ROBMX}</small></button>`;
     box.innerHTML=FLN.map(f=>{const L2=F.lines[f.id],nm=t('fl')[f.id];
       if(!L2)return `<div class="fline lock"><div class="ft"><b>${nm[0]}</b><small>${nm[1]}</small></div><button class="buy" data-fk="open" data-fid="${f.id}" ${F.bp<f.ub?'disabled':''}><span>${t('facLock',f.ub)}</span></button></div>`;
@@ -2605,19 +2751,19 @@ const lgTier=i=>(S.lg&&S.lg.p[PLAN[i].id])||0;
 const lgOpen=i=>i===0||lgTier(i-1)>=3;
 const lgEnv=i=>({g:PLAN[i].g,rho:PLAN[i].rho,th:1});
 const bossHp=(i,n)=>8e6*PLAN[i].pk*1.4**n;
-const lgPrize=(i,n)=>income()*(60+20*n)*(1+.5*i)*2**pk('lg');
+const lgPrize=(i,n)=>income()*(60+20*n)*(1+.5*i)*2**pk('lg')*prizeM();
 const lgBp=n=>bpMul(1+Math.floor(n/5)+pk('lg'));
 const lgReady=()=>S.stage===LAST;
 const bpMul=n=>Math.round(n*(1+.5*pk('bp')));
 const gar10=()=>(S.gar||[]).reduce((a,g,i)=>a+(g&&msL(i)>=10?1:0),0);
 /* прогноз заезда для карточки планеты: твоё время против босса */
-function lgPreview(i){const env=lgEnv(i),D=PLAN[i].D,me=predict(vstats('cur',hp()*wearM(),S.stage,env),D).tD,bs=predict(vstats('built',bossHp(i,lgTier(i)),S.stage,env),D).tD;return {me,bs}}
+function lgPreview(i){const env=lgEnv(i),D=PLAN[i].D,me=predict(lgMods(vstats('cur',hp()*wearM(),S.stage,env)),D).tD,bs=predict(vstats('built',bossHp(i,lgTier(i)),S.stage,env),D).tD;return {me,bs}}
 
 /* ---------- мастерство: опыт идёт, пока мотор крутится, быстрее на высоких оборотах ---------- */
 function msTick(dt){
   if(RC.on||R.stall>0||S.brk||R.rpm<900)return;
   S.ms=S.ms||{};const i=S.stage,x0=S.ms[i]||0,cap=msNeed(10);if(x0>=cap)return;
-  const x=Math.min(cap,x0+dt*c01(R.rpm/st().rl)*1.5**pk('mast')*(R.msBT>0?10:1)),l0=msLvOf(x0),l1=msLvOf(x);S.ms[i]=x;
+  const x=Math.min(cap,x0+dt*c01(R.rpm/st().rl)*1.5**pk('mast')*(R.msBT>0?10:1)*(1+.04*tml('mec'))),l0=msLvOf(x0),l1=msLvOf(x);S.ms[i]=x;
   if(l1>l0){toast(t('msUp',st().n,l1));floatTxt(450,120,t('msLbl',l1),'#8fd0ff',18);checkAch()}
 }
 
@@ -2694,8 +2840,8 @@ function newEra(){
   const g=eraGain();if(g<1)return;
   const kp=pk('keep'),F=S.fac||{units:0};
   const keep={life:S.life,snd:S.snd,buy:S.buy,clicks:S.clicks,best:S.best,lang:S.lang,autoOn:true,ach:S.ach,rec:S.rec,cnt:S.cnt,bz:S.bz,bq:S.bq,bv:S.bv,tab:'era',top:S.top,
-    ms:S.ms,lg:S.lg,era:(S.era||0)+1,stars:(S.stars||0)+g,ssp:S.ssp||0,ep:S.ep||{},fac:{bp:0,lines:{},rob:0,units:F.units||0},etop:0,hpE:0};
-  if(kp)Object.assign(keep,{rep:S.rep,sk:S.sk,sp:S.sp});
+    ms:S.ms,lg:S.lg,era:(S.era||0)+1,stars:(S.stars||0)+g,ssp:S.ssp||0,ep:S.ep||{},fac:{bp:0,lines:{},rob:0,units:F.units||0},etop:0,hpE:0,lab:S.lab,hg:S.hg};
+  if(kp)Object.assign(keep,{rep:S.rep,sk:S.sk,sp:S.sp,tm:S.tm});
   S=Object.assign(fresh(),keep);S.cnt.era=(S.cnt.era||0)+1;
   applyStart(true);autoPerk();if(RC.on)raceClose();
   Object.assign(R,{flash:1,temp:88,rpm:850,stall:0,nitro:0,cd:0,hold:false,aacc:0,gfT:0,msBT:0});
@@ -2706,8 +2852,9 @@ function newEra(){
 function renderSp(force){
   const box=$('#plist');
   $('#lgsum').textContent=!lgReady()?(S.top>=LAST?t('lgNeedW64'):t('lgLock')):t('lgH',lgW(),Math.round((lgM()-1)*100));
-  const sig=JSON.stringify(S.lg||{})+'|'+lgReady()+'|'+LG+'|'+Math.round(Math.log(hp())*20)+'|'+!!S.brk+'|'+RC.on;
+  const sig=JSON.stringify(S.lg||{})+'|'+JSON.stringify(S.hg||{})+'|'+lgReady()+'|'+LG+'|'+Math.round(Math.log(hp())*20)+'|'+!!S.brk+'|'+RC.on+'|'+Math.floor(Math.log10(S.money+1)*4);
   if(!force&&box.dataset.sig===sig)return;box.dataset.sig=sig;
+  {const hb=$('#hglist');hb.hidden=!lgReady();if(lgReady())hb.innerHTML=`<h3>${t('hgH')}</h3>`+HG.map(h=>{const l=hgl(h.id),mx=l>=h.max,c=hgCost(h),tx=t('hg')[h.id];return `<div class="wsr"><div><b>${tx[0]} <span class="lv">${l}/${h.max}</span></b><small>${tx[1](l)}${mx?'':' → '+tx[1](l+1)}</small></div><button class="buy" data-hg="${h.id}" ${mx||S.money<c||RC.on?'disabled':''}><span>${mx?t('skMaxed'):'$'+fmt(c)}</span></button></div>`}).join('')}
   if(!lgReady()){box.innerHTML='';return}
   box.innerHTML=PLAN.map((P,i)=>{const nm=t('pl')[P.id],op=lgOpen(i),n=lgTier(i);
     if(!op)return `<div class="pcard lock"><div class="pt"><b>${nm[0]}</b><small>${nm[1]}</small></div><small class="pl">${t('lgLockP',t('pl')[PLAN[i-1].id][0])}</small></div>`;
@@ -2787,6 +2934,66 @@ function drawSpace(){
   if(RC.msgT>0){c.save();c.globalAlpha=Math.min(1,RC.msgT*2);c.font='40px "Russo One",sans-serif';c.textAlign='center';c.lineWidth=6;c.strokeStyle='rgba(0,0,0,.6)';
     const col=RC.msg===t('win')?'#3fe06b':RC.msg===t('foul')||RC.msg===t('lose')?'#ff3b2e':'#ffcf33';c.fillStyle=col;c.strokeText(RC.msg,450,230);c.fillText(RC.msg,450,230);c.restore()}
 }
+/* ---------- ангар варп-болида: апгрейды работают только в космосе, цена в минутах дохода ---------- */
+const HG=[{id:'shield',max:15,b:2},{id:'hull',max:15,b:3},{id:'boost',max:25,b:5},{id:'cat',max:10,b:4},{id:'wnos',max:10,b:6}];
+const hgl=id=>(S.hg&&S.hg[id])||0;
+const hgCost=h=>income()*60*h.b*1.7**hgl(h.id);
+const hgSum=()=>HG.reduce((a,h)=>a+hgl(h.id),0);
+function lgMods(o){o.cd*=.88**hgl('shield');o.m*=.92**hgl('hull');o.P*=(1+.08*hgl('boost'))*(1+.1*lbl('warp'));o.v0=80*hgl('cat');o.nb=1.35+.1*hgl('wnos');return o}
+function hgBuy(id){const h=HG.find(x=>x.id===id);if(!h||hgl(id)>=h.max)return;const c=hgCost(h);if(S.money<c)return;S.money-=c;S.hg=S.hg||{};S.hg[id]=hgl(id)+1;
+  toast(t('hgT',t('hg')[id][0],hgl(id)));checkAch();renderSp(true);save()}
+
+/* ---------- команда: пилот, механик, инженер; не уходит при капиталке ---------- */
+const TM=[{id:'pil',b:40},{id:'mec',b:30},{id:'eng',b:60}],TMX=25;
+const tml=id=>(S.tm&&S.tm[id])||0;
+const tmCost=m=>m.b*ST[Math.max(S.stage,S.etop||0)].pm*4**tml(m.id);
+const tmSum=()=>TM.reduce((a,m)=>a+tml(m.id),0);
+const prizeM=()=>1+.1*tml('pil');
+function tmBuy(id){const m=TM.find(x=>x.id===id);if(!m||tml(id)>=TMX)return;const c=tmCost(m);if(S.money<c)return;S.money-=c;S.tm=S.tm||{};S.tm[id]=tml(id)+1;
+  toast(t('tmT',t('tm')[id][0],tml(id)));if(!calm)burst(450,220,10);checkAch();renderTm(true);refresh();save()}
+const TMI={pil:'<circle cx="16" cy="12" r="8"/><path d="M8 12h16M10 8h12"/><path d="M5 30c1-7 6-10 11-10s10 3 11 10"/>',
+  mec:'<circle cx="16" cy="11" r="6"/><path d="M5 30c1-7 6-10 11-10s10 3 11 10"/><path d="M22 4l5 5-3 3-5-5z"/>',
+  eng:'<circle cx="16" cy="11" r="6"/><path d="M5 30c1-7 6-10 11-10s10 3 11 10"/><path d="M10 9h12M12 13h2M18 13h2"/>'};
+function renderTm(force){
+  $('#tmsum').textContent=t('tmH');
+  const box=$('#tmlist'),sig=JSON.stringify(S.tm||{})+'|'+LG+'|'+Math.floor(Math.log10(S.money+1)*4);if(!force&&box.dataset.sig===sig)return;box.dataset.sig=sig;
+  box.innerHTML=TM.map(m=>{const l=tml(m.id),mx=l>=TMX,c=tmCost(m),tx=t('tm')[m.id];
+    return `<div class="tmc${l?' has':''}"><svg viewBox="0 0 32 32" aria-hidden="true">${TMI[m.id]}</svg><div class="tmb"><div class="skh"><b>${tx[0]}</b><span class="lv">${t('tmLv',l,TMX)}</span></div><small>${tx[1]}</small>
+      <small class="nx">${l?tx[2](l):t('tmNone')}</small>${!mx?`<small>→ ${tx[2](l+1)}</small>`:''}</div>
+      <button class="buy" data-tm="${m.id}" ${mx||S.money<c?'disabled':''}><span>${mx?t('skMaxed'):'$'+fmt(c)}</span><small>${mx?'':l?t('tmUp'):t('tmHire')}</small></button></div>`}).join('');
+}
+
+/* ---------- лаборатория: исследования по реальным часам, наука не сгорает никогда ---------- */
+const LB=[{id:'alloy',max:20,k:1},{id:'tribo',max:15,k:1},{id:'thermo',max:15,k:1},{id:'econ',max:15,k:1.2},{id:'logi',max:20,k:1},{id:'warp',max:20,k:1.5},{id:'slot',max:2,k:20}];
+const lbl=id=>(S.lab&&S.lab.lv&&S.lab.lv[id])||0;
+const lbSlots=()=>1+lbl('slot');
+const lbTime=b=>60*b.k*1.6**lbl(b.id)/(1+.02*tml('eng'));
+const lbCost=b=>Math.max(50,income()*30*b.k*1.5**lbl(b.id));
+const lbSum=()=>LB.reduce((a,b)=>a+lbl(b.id),0);
+const labInit=()=>{if(!S.lab)S.lab={lv:{},q:[]};return S.lab};
+function dur(s){const u=t('durU');s=Math.max(0,Math.ceil(s));if(s<60)return s+' '+u[2];const m=Math.floor(s/60);if(m<60)return m+' '+u[1]+(s%60&&m<10?' '+s%60+' '+u[2]:'');const h=Math.floor(m/60);if(h<48)return h+' '+u[0]+(m%60?' '+m%60+' '+u[1]:'');return Math.floor(h/24)+' '+u[3]+(h%24?' '+h%24+' '+u[0]:'')}
+function lbStart(id){const A=labInit(),b=LB.find(x=>x.id===id);if(!b||lbl(id)+A.q.filter(q=>q.id===id).length>=b.max||A.q.length>=lbSlots()||A.q.some(q=>q.id===id))return;
+  const c=lbCost(b);if(S.money<c)return;S.money-=c;A.q.push({id,end:Date.now()+lbTime(b)*1000,len:lbTime(b)});renderLab(true);save()}
+function labTick(){const A=S.lab;if(!A||!A.q.length)return;const now=Date.now();for(let i=A.q.length-1;i>=0;i--){const q=A.q[i];if(now>=q.end){A.q.splice(i,1);A.lv[q.id]=(A.lv[q.id]||0)+1;
+  toast(t('labT',t('lab')[q.id][0],A.lv[q.id]));floatTxt(450,120,'🧪 '+t('lab')[q.id][0],'#8fd0ff',18);checkAch();if(S.tab==='lab')renderLab(true);save()}}}
+function renderLab(force){
+  const A=labInit();$('#labsum').textContent=t('labH',lbSlots(),A.q.length);
+  const box=$('#lablist'),sig=JSON.stringify(A)+'|'+LG+'|'+Math.floor(Math.log10(S.money+1)*4);
+  if(force||box.dataset.sig!==sig){box.dataset.sig=sig;
+    box.innerHTML=LB.map(b=>{const l=lbl(b.id),run=A.q.find(q=>q.id===b.id),mx=l>=b.max,c=lbCost(b),tx=t('lab')[b.id],busy=A.q.length>=lbSlots();
+      return `<div class="lbc${run?' run':''}"><div class="ft"><div class="skh"><b>${tx[0]}</b><span class="lv">${l}/${b.max}</span></div><small>${tx[1](l)}${!mx?` → ${tx[1](l+1)}`:''}</small>
+        ${run?`<div class="pb"><i data-lp="${b.id}"></i></div><small class="fr" data-lt="${b.id}"></small>`:`<small class="fr">${mx?'':t('labDur',dur(lbTime(b)))}</small>`}</div>
+        <button class="buy" data-lab="${b.id}" ${mx||run||busy||S.money<c?'disabled':''}><span>${mx?t('skMaxed'):run?t('labRun'):'$'+fmt(c)}</span><small>${mx||run?'':busy?t('labBusy'):t('labStart')}</small></button></div>`}).join('')}
+  const now=Date.now();for(const q of A.q){const p=box.querySelector(`[data-lp="${q.id}"]`),tt=box.querySelector(`[data-lt="${q.id}"]`);
+    if(p)p.style.width=Math.min(100,100*(1-(q.end-now)/1000/q.len))+'%';if(tt)tt.textContent=t('labLeft',dur((q.end-now)/1000))}
+}
+
+/* ---------- цех завода: станки за чертежи ---------- */
+const FM=[{id:'cnc',max:5},{id:'qc',max:5},{id:'exp',max:5}];
+const fml=id=>(S.fac&&S.fac.ws&&S.fac.ws[id])||0;
+const fmCost=l=>8*2**l;
+function wsBuy(id){const F=facInit(),m=FM.find(x=>x.id===id);if(!m||fml(id)>=m.max)return;const c=fmCost(fml(id));if(F.bp<c)return;F.bp-=c;F.ws=F.ws||{};F.ws[id]=fml(id)+1;
+  toast(t('wsT',t('ws')[id][0],fml(id)));renderFac(true);save()}
 /* ---------- UI ---------- */
 const UI={money:$('#money'),rate:$('#rate'),hp:$('#hp'),clk:$('#clk'),repv:$('#repv'),tbar:$('#tbar'),tval:$('#tval'),bbar:$('#bbar'),bval:$('#bval'),
   arow:$('#arow'),abar:$('#abar'),aval:$('#aval'),auto:$('#auto'),agrp:$('#agrp'),alist:$('#alist'),
@@ -3003,7 +3210,7 @@ function loop(now){
   {const tg=R.stall>0?0:Math.min(1.2,Math.min(1,R.rpm/rl)**2*.85+(R.lim?.2:0)+(nosOn()?.3:0)+Math.min(lv('als'),20)*.01);R.egt=(R.egt||0)+(tg-(R.egt||0))*Math.min(1,dt*(tg>(R.egt||0)?1.5:.6))}
   R.temp+=(88-R.temp)*Math.min(1,dt*coolK()*(R.stall>0?2.4:1));
   R.nitro=Math.max(0,R.nitro-dt);R.cd=Math.max(0,R.cd-dt);
-  wearTick(dt);msTick(dt);goldTick(dt);tuneTick(dt);if(endless())S.hpE=Math.max(S.hpE||0,hpLin()*hpM());
+  wearTick(dt);msTick(dt);goldTick(dt);tuneTick(dt);labTick();if(S.tab==='lab'&&!document.hidden)renderLab(false);if(endless())S.hpE=Math.max(S.hpE||0,hpLin()*hpM());
   facTick(dt);if(S.tab==='fac')drawFac(dt);
   if(lv('buyer')&&S.autoOn&&!RC.on){R.byT=(R.byT||0)+dt;if(R.byT>=[0,4,2,1,.25][Math.min(4,lv('buyer'))]){R.byT=0;autoBuy()}}
   if(lv('batt')){const reg=R.prev>R.rpm+3;R.soc=c01((R.soc??.6)+(reg?dt*(.2+.15*tier('kers')):R.thr>.5?-dt*.05:dt*.02))}
@@ -3070,6 +3277,10 @@ $('#shop').addEventListener('click',e=>{
   else if(b.dataset.fk)facBuy(b.dataset.fk,b.dataset.fid);
   else if(b.dataset.lg){if(lgReady()&&!RC.on)raceOpen('lg',+b.dataset.lg)}
   else if(b.dataset.ep)epBuy(b.dataset.ep);
+  else if(b.dataset.tm)tmBuy(b.dataset.tm);
+  else if(b.dataset.lab)lbStart(b.dataset.lab);
+  else if(b.dataset.hg)hgBuy(b.dataset.hg);
+  else if(b.dataset.ws)wsBuy(b.dataset.ws);
   else if(b.id==='erab'){if(eraGain()<1)return;if(performance.now()-(R.erA||0)<3000){R.erA=0;newEra()}else{R.erA=performance.now();toast(t('eraConfirm'))}}
   else if(b.id==='bulk')buyAll();
   else if(b.dataset.buy)buy(b.dataset.buy);
