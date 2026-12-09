@@ -1265,13 +1265,13 @@ pl:{cdi:["Zapłon CDI","Zapłon kondensatorowy: grubsza i dokładniejsza iskra n
 for(const k of ['ru','en','pl'])Object.assign(L[k].p,P4[k])}
 /* тексты: ангар, команда, лаборатория, цех */
 {const MX={
-ru:{tabTm:'Команда',tabLab:'Лаба',durU:['ч','мин','с','д'],
+ru:{rcPilot:'Пилот ведёт, жми закись',pilWin:(o,m)=>`Пилот обогнал: ${o}, +$${m}`,pilLg:(p,n,m)=>`Пилот слетал на ${p}: босс ${n} повержен, +$${m}`,tabTm:'Команда',tabLab:'Лаба',durU:['ч','мин','с','д'],
   hgH:'Ангар варп-болида: апгрейды работают только в космосе. Цена — минуты твоего дохода.',hgT:(n,l)=>`${n}: уровень ${l}`,
   hg:{shield:['Щит от атмосферы',l=>`Сопротивление воздуха −${Math.round((1-.88**l)*100)}%`],hull:['Лёгкий корпус',l=>`Масса −${Math.round((1-.92**l)*100)}%`],
       boost:['Варп-форсаж',l=>`Мощность в космосе +${8*l}%`],cat:['Катапульта',l=>l?`Старт сразу с ${Math.round(l*80*3.6).toLocaleString('ru')} км/ч`:'Старт с места'],wnos:['Варп-закись',l=>`Закись в космосе ×${fx(1.35+.1*l)}`]},
   tmH:'Команда остаётся с тобой после капиталки, уходит только с новой эрой. Цена растёт вместе с самым дальним мотором этой эры.',
   tmT:(n,l)=>`${n}: уровень ${l}`,tmLv:(l,m)=>`ур. ${l}/${m}`,tmNone:'Пока не нанят',tmUp:'Повысить',tmHire:'Нанять',
-  tm:{pil:['Пилот','Едет за тебя в заездах и торгуется за призы',l=>`Реакция быстрее на ${4*l} мс, призы за заезды +${10*l}%`],
+  tm:{pil:['Пилот','Сам гоняет заезды: стартует на зелёный и переключает передачи. Пока включено «Авто», катается в фоне за призы, с 5-го уровня летает на боссов в космосе',l=>`Реакция на старте ${Math.max(20,160-6*l)-4*l} мс, призы за заезды +${10*l}%`],
       mec:['Механик','Следит за мотором между заездами',l=>`Износ медленнее на ${4*l}%, ремонт и ТО дешевле на ${3*l}%, мастерство быстрее на ${4*l}%`],
       eng:['Инженер','Считает, чертит и гоняет стенд',l=>`Мощность +${2*l}%, запчасти дешевле на ${l}%, исследования быстрее на ${2*l}%`]},
   labH:(n,b)=>`Исследования идут по реальным часам, даже когда игра закрыта. Столов: ${n}, занято: ${b}. Наука не сгорает ни в капиталке, ни в новой эре.`,
@@ -1282,13 +1282,13 @@ ru:{tabTm:'Команда',tabLab:'Лаба',durU:['ч','мин','с','д'],
   ws:{cnc:['Станки ЧПУ',l=>`все линии быстрее ×${fx(1.15**l)}`],qc:['ОТК',l=>`моторы дороже ×${fx(1.15**l)}`],exp:['Экспорт',l=>`опыт сборки +${10+3*l}% за каждые ×10 моторов`]},
   fl2:{a57:['Мультибанк A57','Пять рядных шестёрок на одном валу: 30 цилиндров, 20,5 литра. Стоял на танках во Вторую мировую'],
        xr:['Звезда R36','36 цилиндров в четыре ряда, 127 литров, 5 000 л.с. Самый большой авиационный поршневой мотор']}},
-en:{tabTm:'Crew',tabLab:'Lab',durU:['h','min','s','d'],
+en:{rcPilot:'The driver is driving, hit the nitrous',pilWin:(o,m)=>`Your driver beat ${o}, +$${m}`,pilLg:(p,n,m)=>`Your driver flew to ${p}: boss ${n} beaten, +$${m}`,tabTm:'Crew',tabLab:'Lab',durU:['h','min','s','d'],
   hgH:'Warp racer hangar: these upgrades only work in space. Prices are minutes of your income.',hgT:(n,l)=>`${n}: level ${l}`,
   hg:{shield:['Atmosphere shield',l=>`Air drag −${Math.round((1-.88**l)*100)}%`],hull:['Light hull',l=>`Mass −${Math.round((1-.92**l)*100)}%`],
       boost:['Warp afterburner',l=>`Power in space +${8*l}%`],cat:['Catapult',l=>l?`Launch at ${Math.round(l*80*3.6).toLocaleString('en')} km/h`:'Standing start'],wnos:['Warp nitrous',l=>`Nitrous in space ×${fx(1.35+.1*l)}`]},
   tmH:'The crew stays after a rebuild and only leaves with a new era. Prices grow with the furthest engine of this era.',
   tmT:(n,l)=>`${n}: level ${l}`,tmLv:(l,m)=>`lvl ${l}/${m}`,tmNone:'Not hired yet',tmUp:'Promote',tmHire:'Hire',
-  tm:{pil:['Driver','Drives your races and haggles over prizes',l=>`Reaction ${4*l} ms faster, race prizes +${10*l}%`],
+  tm:{pil:['Driver','Drives your races: launches on green and shifts gears. While Auto is on he races in the background for prizes, from level 5 he flies against space bosses',l=>`Launch reaction ${Math.max(20,160-6*l)-4*l} ms, race prizes +${10*l}%`],
       mec:['Mechanic','Looks after the engine between runs',l=>`${4*l}% slower wear, repairs and service ${3*l}% cheaper, mastery ${4*l}% faster`],
       eng:['Engineer','Calculates, draws and runs the dyno',l=>`Power +${2*l}%, parts ${l}% cheaper, research ${2*l}% faster`]},
   labH:(n,b)=>`Research runs on real time, even with the game closed. Desks: ${n}, busy: ${b}. Science never burns, not in a rebuild, not in a new era.`,
@@ -1299,13 +1299,13 @@ en:{tabTm:'Crew',tabLab:'Lab',durU:['h','min','s','d'],
   ws:{cnc:['CNC machines',l=>`all lines ×${fx(1.15**l)} faster`],qc:['Quality control',l=>`engines worth ×${fx(1.15**l)}`],exp:['Export',l=>`build experience +${10+3*l}% per ×10 engines`]},
   fl2:{a57:['A57 multibank','Five inline sixes on one crank: 30 cylinders, 20.5 litres. Powered tanks in World War II'],
        xr:['R36 radial','36 cylinders in four rows, 127 litres, 5,000 hp. The biggest piston aero engine ever built']}},
-pl:{tabTm:'Ekipa',tabLab:'Lab',durU:['h','min','s','d'],
+pl:{rcPilot:'Kierowca prowadzi, wciśnij podtlenek',pilWin:(o,m)=>`Kierowca pokonał: ${o}, +$${m}`,pilLg:(p,n,m)=>`Kierowca poleciał: ${p}, boss ${n} pokonany, +$${m}`,tabTm:'Ekipa',tabLab:'Lab',durU:['h','min','s','d'],
   hgH:'Hangar bolidu warp: te ulepszenia działają tylko w kosmosie. Ceny to minuty twojego dochodu.',hgT:(n,l)=>`${n}: poziom ${l}`,
   hg:{shield:['Osłona przed atmosferą',l=>`Opór powietrza −${Math.round((1-.88**l)*100)}%`],hull:['Lekki kadłub',l=>`Masa −${Math.round((1-.92**l)*100)}%`],
       boost:['Dopalacz warp',l=>`Moc w kosmosie +${8*l}%`],cat:['Katapulta',l=>l?`Start od razu z ${Math.round(l*80*3.6).toLocaleString('pl')} km/h`:'Start z miejsca'],wnos:['Podtlenek warp',l=>`Podtlenek w kosmosie ×${fx(1.35+.1*l)}`]},
   tmH:'Ekipa zostaje po remoncie, odchodzi dopiero z nową erą. Ceny rosną razem z najdalszym silnikiem tej ery.',
   tmT:(n,l)=>`${n}: poziom ${l}`,tmLv:(l,m)=>`poz. ${l}/${m}`,tmNone:'Jeszcze nie zatrudniony',tmUp:'Awansuj',tmHire:'Zatrudnij',
-  tm:{pil:['Kierowca','Jeździ za ciebie w wyścigach i targuje się o nagrody',l=>`Reakcja szybsza o ${4*l} ms, nagrody za wyścigi +${10*l}%`],
+  tm:{pil:['Kierowca','Sam jeździ wyścigi: rusza na zielonym i zmienia biegi. Gdy włączone Auto, ściga się w tle o nagrody, od 5. poziomu lata na bossów w kosmosie',l=>`Reakcja na starcie ${Math.max(20,160-6*l)-4*l} ms, nagrody za wyścigi +${10*l}%`],
       mec:['Mechanik','Pilnuje silnika między przejazdami',l=>`Zużycie wolniejsze o ${4*l}%, naprawy i serwis tańsze o ${3*l}%, mistrzostwo szybsze o ${4*l}%`],
       eng:['Inżynier','Liczy, rysuje i kręci hamownię',l=>`Moc +${2*l}%, części tańsze o ${l}%, badania szybsze o ${2*l}%`]},
   labH:(n,b)=>`Badania idą w czasie rzeczywistym, nawet gdy gra jest zamknięta. Stołów: ${n}, zajętych: ${b}. Nauka nie spłonie ani w remoncie, ani w nowej erze.`,
@@ -2253,6 +2253,7 @@ function raceOpen(mode,lvl){
   if(lg){const n=lgTier(lvl),bp=predict(vstats('built',bossHp(lvl,n),S.stage,env),D);RC.opp={lvl:2,n,et:bp.tD,rt:.15,tr:bp.tr,tb:bp.tD,x:0,v:0,ang:0}}
   RC.ts=lg?Math.max(.01,pr.tD/7):mode==='drag'?Math.max(1,(pr.t402||60)/9):mode==='zero'?Math.max(1,(pr.t100||pr.tv||30)/6):Math.max(1,pr.tv/9);
   if(lg)RC.opp.rt=.15*RC.ts;
+  RC.pilot=tml('pil')>0;if(RC.pilot){o.auto=true;RC.prt=pilRT()}
   RP.length=0;$('#slip').hidden=true;$('#rx').hidden=false;$('#hint').hidden=true;if(GD.on)goldHide();
   {const r=fig.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)scrollTo({top:Math.max(0,r.top+scrollY-(innerWidth<=900?$('.top').offsetHeight+6:0)),behavior:calm?'auto':'smooth'})}
   audioOn();
@@ -2277,6 +2278,7 @@ function raceNos(){if(RC.on&&RC.ph==='run'&&lv('nitro')&&!RC.nosUsed){RC.nosUsed
 function raceTick(dt){
   const m=RC.me,o=RC.o;RC.t+=dt;RC.msgT=Math.max(0,RC.msgT-dt);
   if((RC.mode==='drag'||RC.mode==='lg')&&!RC.tg&&RC.t>=RC.t0+1.2&&RC.ph==='pre'){RC.tg=RC.t}
+  if(RC.pilot&&RC.ph==='pre'&&(RC.tg?RC.t-RC.tg>=RC.prt:RC.mode!=='drag'&&RC.mode!=='lg'&&RC.t>1))racePress();
   if(RC.ph==='pre'){m.rpm+=((RC.mode==='drag'&&RC.t>RC.t0-.3?o.rl*o.lr:1100+300*Math.sin(RC.t*7))-m.rpm)*Math.min(1,dt*6)}
   if(RC.tg&&RC.ph!=='slip'){RC.rc+=dt*(m.go||RC.mode==='lg'?RC.ts:1)}
   if(RC.ph==='run'||RC.ph==='end'){
@@ -2302,7 +2304,7 @@ function raceEnd(){
   const s=S.stage,rec=S.rec[s]=S.rec[s]||{};let res={};
   if(RC.mode==='lg'){
     const me=RC.rt+m.t402,op=RC.opp.rt+RC.opp.et,win=me<op;res={win,me,op,rt:RC.rt,t201:m.t201,t402:m.t402,trap:m.trap};
-    if(win){const i=RC.pl,n=RC.opp.n,G=lgInit();G.p[PLAN[i].id]=Math.max(G.p[PLAN[i].id]||0,n+1);G.w=(G.w||0)+1;const pz=lgPrize(i,n),bp=lgBp(n);earn(pz,true);facInit().bp+=bp;res.prize=pz;res.bp=bp;toast(t('lgWinT',t('pl')[PLAN[i].id][0],n+1))}
+    if(win){const w=lgAward(RC.pl,RC.opp.n);res.prize=w.pz;res.bp=w.bp;toast(t('lgWinT',t('pl')[PLAN[RC.pl].id][0],RC.opp.n+1))}
     RC.msg=t(win?'win':'lose');RC.msgT=2.4;
   }else if(RC.mode==='drag'){
     const me=RC.rt+m.t402,op=RC.opp.rt+RC.opp.et,win=me<op;
@@ -2557,7 +2559,7 @@ function drawRace(){
     circ(LX0+i*25+5,YT+29,8,on?(blink&&Math.floor(RC.t*12)%2?'#5cb6ff':col):'#2b3036')}
   c.textAlign='left';c.fillStyle='rgba(12,14,17,.72)';rr(XL+12,YT+12,260,52,10);c.fill();
   c.fillStyle='#fff';c.font='16px "Russo One",sans-serif';c.fillText(mode==='drag'?t('opp')[RC.lvl]:mode==='zero'?t('zeroB'):t('vmaxB'),XL+24,YT+36);
-  c.font='13px Manrope,sans-serif';c.fillStyle='#a9b0b8';c.fillText(RC.ph==='pre'?(mode==='drag'?t('rcStage'):t('rcZero')):o.auto?t('rcAuto'):t('rcShift'),XL+24,YT+56);
+  c.font='13px Manrope,sans-serif';c.fillStyle='#a9b0b8';c.fillText(RC.pilot?t('rcPilot'):RC.ph==='pre'?(mode==='drag'?t('rcStage'):t('rcZero')):o.auto?t('rcAuto'):t('rcShift'),XL+24,YT+56);
   if(RC.ts>1.05){c.fillStyle='rgba(12,14,17,.72)';rr(XL+12,YT+70,120,24,8);c.fill();c.fillStyle='#ffcf33';c.font='12px Manrope,sans-serif';c.fillText(t('fast',fx(RC.ts)),XL+22,YT+86)}
   if(RC.msgT>0){c.save();c.globalAlpha=Math.min(1,RC.msgT*2);c.font='40px "Russo One",sans-serif';c.textAlign='center';c.lineWidth=6;c.strokeStyle='rgba(0,0,0,.6)';
     const col=RC.msg===t('perfect')||RC.msg===t('win')?'#3fe06b':RC.msg===t('foul')||RC.msg===t('lose')?'#ff3b2e':'#ffcf33';c.fillStyle=col;c.strokeText(RC.msg,450,200);c.fillText(RC.msg,450,200);c.restore()}
@@ -2929,7 +2931,7 @@ function drawSpace(){
   c.fillStyle='#ffcf33';c.font='17px "Russo One",sans-serif';c.fillText(fx(m.t||0)+' '+t('sec'),XR-26,YT+144);
   c.textAlign='left';c.fillStyle='rgba(12,14,17,.75)';rr(XL+12,YT+70,270,58,10);c.fill();
   c.fillStyle='#fff';c.font='16px "Russo One",sans-serif';c.fillText(`${t('pl')[P.id][0]} · ${t('boss')[P.id]} ${O?O.n+1:''}`,XL+24,YT+95);
-  c.font='13px Manrope,sans-serif';c.fillStyle='#a9b0b8';c.fillText(RC.ph==='pre'?t('rcStage'):t('lgRc'),XL+24,YT+116);
+  c.font='13px Manrope,sans-serif';c.fillStyle='#a9b0b8';c.fillText(RC.pilot?t('rcPilot'):RC.ph==='pre'?t('rcStage'):t('lgRc'),XL+24,YT+116);
   if(Math.abs(RC.ts-1)>.05){c.fillStyle='rgba(12,14,17,.75)';rr(XL+12,YT+134,150,24,8);c.fill();c.fillStyle='#8fd0ff';c.font='12px Manrope,sans-serif';c.fillText(RC.ts<1?t('slow',fx(1/RC.ts)):t('fast',fx(RC.ts)),XL+22,YT+150)}
   if(RC.msgT>0){c.save();c.globalAlpha=Math.min(1,RC.msgT*2);c.font='40px "Russo One",sans-serif';c.textAlign='center';c.lineWidth=6;c.strokeStyle='rgba(0,0,0,.6)';
     const col=RC.msg===t('win')?'#3fe06b':RC.msg===t('foul')||RC.msg===t('lose')?'#ff3b2e':'#ffcf33';c.fillStyle=col;c.strokeText(RC.msg,450,230);c.fillText(RC.msg,450,230);c.restore()}
@@ -2943,6 +2945,22 @@ function lgMods(o){o.cd*=.88**hgl('shield');o.m*=.92**hgl('hull');o.P*=(1+.08*hg
 function hgBuy(id){const h=HG.find(x=>x.id===id);if(!h||hgl(id)>=h.max)return;const c=hgCost(h);if(S.money<c)return;S.money-=c;S.hg=S.hg||{};S.hg[id]=hgl(id)+1;
   toast(t('hgT',t('hg')[id][0],hgl(id)));checkAch();renderSp(true);save()}
 
+function lgAward(i,n){const G=lgInit();G.p[PLAN[i].id]=Math.max(G.p[PLAN[i].id]||0,n+1);G.w=(G.w||0)+1;const pz=lgPrize(i,n),bp=lgBp(n);earn(pz,true);facInit().bp+=bp;return {pz,bp}}
+/* пилот: реакция в секундах, фоновые заезды за призы и полёты на боссов */
+const pilRT=()=>Math.max(.02,.16-.006*tml('pil'));
+function pilotTick(dt){
+  const L=tml('pil');if(!L||RC.on||S.brk||!S.autoOn)return;
+  R.pilT=(R.pilT||0)+dt;if(R.pilT<8)return;R.pilT=0;
+  const now=Date.now();S.rcd=S.rcd||[0,0,0];
+  const pr=predict(curV()),ets=oppTargets(),me=Math.max(0,pilRT()-.02*skl('r3')-.004*L)+pr.t402;
+  for(let l=2;l>=0;l--){if(now<(S.rcd[l]||0)||me>=[.32,.22,.14][l]+ets[l])continue;S.rcd[l]=now+60000;
+    {const p=oppPrize(l);earn(p,true);S.cnt.dw=(S.cnt.dw||0)+1;const rec=S.rec[S.stage]=S.rec[S.stage]||{};rec.w=(rec.w||0)+1;if(l===2)S.cnt.dh1=1;
+      toast(t('pilWin',t('opp')[l],fmt(p)));floatTxt(450,120,'🏁 +$'+fmt(p),'#3fe06b',18);checkAch()}
+    break}
+  if(L>=5&&lgReady()){R.pilL=(R.pilL||0)+8;if(R.pilL>=30){R.pilL=0;
+    for(let i=PLAN.length-1;i>=0;i--){if(!lgOpen(i))continue;const pv=lgPreview(i);if(pv.me<pv.bs*.98){const n=lgTier(i),w=lgAward(i,n);
+      toast(t('pilLg',t('pl')[PLAN[i].id][0],n+1,fmt(w.pz)));floatTxt(450,140,'🚀 +$'+fmt(w.pz),'#8fd0ff',18);checkAch();break}}}}
+}
 /* ---------- команда: пилот, механик, инженер; не уходит при капиталке ---------- */
 const TM=[{id:'pil',b:40},{id:'mec',b:30},{id:'eng',b:60}],TMX=25;
 const tml=id=>(S.tm&&S.tm[id])||0;
@@ -3210,7 +3228,7 @@ function loop(now){
   {const tg=R.stall>0?0:Math.min(1.2,Math.min(1,R.rpm/rl)**2*.85+(R.lim?.2:0)+(nosOn()?.3:0)+Math.min(lv('als'),20)*.01);R.egt=(R.egt||0)+(tg-(R.egt||0))*Math.min(1,dt*(tg>(R.egt||0)?1.5:.6))}
   R.temp+=(88-R.temp)*Math.min(1,dt*coolK()*(R.stall>0?2.4:1));
   R.nitro=Math.max(0,R.nitro-dt);R.cd=Math.max(0,R.cd-dt);
-  wearTick(dt);msTick(dt);goldTick(dt);tuneTick(dt);labTick();if(S.tab==='lab'&&!document.hidden)renderLab(false);if(endless())S.hpE=Math.max(S.hpE||0,hpLin()*hpM());
+  wearTick(dt);msTick(dt);goldTick(dt);tuneTick(dt);labTick();pilotTick(dt);if(S.tab==='lab'&&!document.hidden)renderLab(false);if(endless())S.hpE=Math.max(S.hpE||0,hpLin()*hpM());
   facTick(dt);if(S.tab==='fac')drawFac(dt);
   if(lv('buyer')&&S.autoOn&&!RC.on){R.byT=(R.byT||0)+dt;if(R.byT>=[0,4,2,1,.25][Math.min(4,lv('buyer'))]){R.byT=0;autoBuy()}}
   if(lv('batt')){const reg=R.prev>R.rpm+3;R.soc=c01((R.soc??.6)+(reg?dt*(.2+.15*tier('kers')):R.thr>.5?-dt*.05:dt*.02))}
