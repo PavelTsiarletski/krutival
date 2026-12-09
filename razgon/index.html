@@ -135,7 +135,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--cy);outline-offset:
 .mons{display:flex;gap:4px;margin-top:4px}.mons i{width:22px;height:14px;border-radius:3px;border:1px solid var(--line);background:#0b0f12}.mons i.on{background:var(--cy);border-color:var(--cy)}
 .recb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px}.recb .ghost{height:56px;min-width:70px;font-size:16px}
 #hwcol .cgrid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
-#hwf .ghost{height:32px;padding:0 10px;font-size:13px}
+#hwf .ghost,#coolf .ghost{height:32px;padding:0 10px;font-size:13px}
+.tabs{gap:0}.tabs button{flex:none;padding:10px 9px;font-size:15px}
+.pwr.tmp{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
 @media (max-width:600px){.tabs button{padding:10px 8px;font-size:14.5px}.meter{padding:5px 6px}.meter b{font-size:10.5px;white-space:normal}.meter small{font-size:10.5px}}
 @media (max-width:600px){.ctrl{grid-template-columns:1fr 1fr}.gas{grid-column:1/-1}}
 @media (max-width:900px){
@@ -177,6 +179,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--cy);outline-offset:
     <div class="tabs" role="tablist" id="tabs">
       <button role="tab" data-tab="build" aria-selected="true"><span data-t="tabBuild"></span><b id="bBuild"></b></button>
       <button role="tab" data-tab="hw" aria-selected="false"><span data-t="tabHw"></span><b id="bHw"></b></button>
+      <button role="tab" data-tab="cool" aria-selected="false"><span data-t="tabCool"></span><b id="bCool"></b></button>
       <button role="tab" data-tab="test" aria-selected="false"><span data-t="tabTest"></span><b id="bTest"></b></button>
       <button role="tab" data-tab="col" aria-selected="false"><span data-t="tabCol"></span><b id="bCol"></b></button>
       <button role="tab" data-tab="ach" aria-selected="false"><span data-t="tabAch"></span><b id="bAch"></b></button>
@@ -193,6 +196,13 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--cy);outline-offset:
       <div class="bar" id="hwf"></div>
       <div class="bar"><span class="lbl" data-t="buyN"></span><button class="ghost" data-n="1">×1</button><button class="ghost" data-n="10">×10</button><button class="ghost" data-n="0" data-t="max"></button><button class="ghost" id="hwBulk" data-t="hwBulk"></button></div>
       <div id="hwrows" class="tabp"></div>
+    </section>
+    <section class="tabp" id="tp-cool" hidden>
+      <div class="pwr tmp"><div class="meter" id="t_ccpu"><small data-t="tCpu"></small><b></b><i><u></u></i></div><div class="meter" id="t_cgpu"><small data-t="tGpu"></small><b></b><i><u></u></i></div><div class="meter" id="t_cram"><small data-t="tRam"></small><b></b><i><u></u></i></div><div class="meter" id="t_cvrm"><small data-t="tVrm"></small><b></b><i><u></u></i></div><div class="meter" id="t_cssd"><small data-t="tSsd"></small><b></b><i><u></u></i></div></div>
+      <p class="warn" id="coolWarn" hidden></p>
+      <div class="bar" id="coolf"></div>
+      <div class="bar"><span class="lbl" data-t="buyN"></span><button class="ghost" data-n="1">×1</button><button class="ghost" data-n="10">×10</button><button class="ghost" data-n="0" data-t="max"></button><button class="ghost" id="coolBulk" data-t="hwBulk"></button></div>
+      <div id="coolrows" class="tabp"></div>
     </section>
     <section class="tabp" id="tp-test" hidden>
       <p class="gsum" data-t="duelH"></p>
@@ -214,7 +224,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--cy);outline-offset:
 'use strict';
 /* ---------- данные: 30 чипов от калькулятора до компьютрониума ---------- */
 /* f0/f1 — сток и потолок разгона в игре, МГц; st/mx — операций в секунду; pm/sw — цены из симуляции темпа */
-const PMS=[1,2,650,40000,2e06,8e06,9e07,1.5e10,2e11,7e12,1e14,1.5e16,1.5e17,6.5e18,6e19,7.5e20,1.5e22,2.5e23,6.5e24,6.5e25,7.5e26,3e28,5.5e29,1.5e31,3.5e32,1e34,5e35,2.5e37,2.5e39,2e41],SWS=[200,450,250000,2e07,1e09,6e09,7e10,2.5e13,4e14,1.5e16,3.5e17,2.5e19,4.5e20,2e22,2e23,2.5e24,8e25,1.5e27,3.5e28,4e29,5e30,2.5e32,4.5e33,2e35,3.5e36,1.5e38,8e39,4.5e41,5.5e43,0];
+const PMS=[1,2,900,40000,2e06,8e06,9e07,1.5e10,2.5e11,8e12,1e14,1.5e16,2e17,8e18,6.5e19,9.5e20,2.5e22,3.5e23,1e25,1e26,1.5e27,5e28,1e30,2e31,5.5e32,1.5e34,7e35,3e37,3.5e39,2e41],SWS=[200,450,300000,2e07,1e09,6e09,7e10,1e13,4.5e14,1.5e16,3.5e17,2.5e19,3.5e20,3e22,2e23,3.5e24,8.5e25,1e27,3.5e28,3.5e29,5e30,1.5e32,6.5e33,1.5e35,3.5e36,1e38,5.5e39,3.5e41,6.5e43,0];
 const RAW=[
  ['Intel 4004',1971,.74,1,1,1,2300,10000,'dip16',.125],
  ['Intel 8080',1974,2,3.125,1,1,4500,6000,'dip40',.145],
@@ -254,33 +264,24 @@ const LAST=ST.length-1;
 const PARTS=[
  {id:'mult',b:40,g:1.08,k:'oc',w:1,u:0,per:4},
  {id:'vcore',b:60,g:1.08,k:'oc',w:1.2,u:0,per:4},
- {id:'paste',b:50,g:1.3,k:'cool',u:0,per:2,mx:30,ct:1,cw:.05,tc:30},
- {id:'fan',b:80,g:1.3,k:'cool',u:1,per:2,mx:30,ct:2,cw:.08,tc:30},
  {id:'xtal',b:90,g:1.08,k:'oc',w:1,u:1,per:4},
  {id:'bclk',b:140,g:1.08,k:'oc',w:1.4,u:2,per:4},
  {id:'asm',b:160,g:1.08,k:'oc',w:1.1,u:3,per:3,sw:'ASM'},
  {id:'wait',b:220,g:1.08,k:'oc',w:1.3,u:4,per:3},
  {id:'fpu',b:200,g:1.08,k:'oc',w:1.2,u:5,per:3},
  {id:'vrm',b:300,g:1.08,k:'oc',w:1.4,u:6,per:3},
- {id:'tower',b:700,g:1.3,k:'cool',u:7,per:2,mx:30,ct:3,cw:.13,tc:30},
  {id:'turbo',b:900,g:1.8,k:'turbo',u:8,per:1,mx:10},
  {id:'compiler',b:500,g:1.08,k:'oc',w:1.2,u:9,per:3,sw:'-O3'},
  {id:'simd',b:600,g:1.1,k:'oc',w:1.5,u:10,per:3,sw:'SIMD'},
  {id:'llc',b:450,g:1.08,k:'oc',w:1.1,u:11,per:3},
- {id:'aio',b:1200,g:1.3,k:'cool',u:12,per:2,mx:30,ct:4,cw:.18,tc:28},
  {id:'bios',b:1500,g:1.15,k:'oc',w:2.5,u:13,per:2,sw:'BIOS'},
  {id:'lapping',b:400,g:1.08,k:'oc',w:1,u:14,per:3},
  {id:'bin',b:800,g:1.1,k:'oc',w:1.5,u:15,per:3},
- {id:'loop',b:2000,g:1.3,k:'cool',u:16,per:2,mx:30,ct:5,cw:.25,tc:26},
  {id:'delid',b:900,g:1.1,k:'oc',w:1.6,u:17,per:3},
  {id:'smt',b:1000,g:1.1,k:'oc',w:1.5,u:18,per:3,sw:'SMT'},
- {id:'chiller',b:2500,g:1.3,k:'cool',u:19,per:2,mx:30,ct:6,cw:.6,tc:5},
  {id:'cache',b:1200,g:1.1,k:'oc',w:1.3,u:20,per:3},
- {id:'dice',b:3000,g:1.3,k:'cool',u:21,per:2,mx:30,ct:7,cw:.8,tc:-78},
  {id:'pbo',b:3000,g:1.12,k:'oc',w:3,u:22,per:2},
- {id:'ln2',b:4000,g:1.3,k:'cool',u:23,per:2,mx:30,ct:8,cw:1,tc:-196},
  {id:'numa',b:2500,g:1.12,k:'oc',w:2.5,u:24,per:2},
- {id:'lhe',b:6000,g:1.3,k:'cool',u:25,per:2,mx:30,ct:9,cw:1.2,tc:-269},
  {id:'net',b:3500,g:1.12,k:'oc',w:2.5,u:26,per:2},
  {id:'sched',b:5000,g:1.12,k:'oc',w:3,u:27,per:2,sw:'SCHED'},
  {id:'photon',b:8000,g:1.12,k:'oc',w:3,u:28,per:2,sw:'λ'},
@@ -468,7 +469,64 @@ const HWD=[
   [['Солнечная ферма на орбите','Orbital solar farm','Orbitalna farma słoneczna'],0,'1 PW',27.6,1e15],
   [['Сфера Дайсона','Dyson sphere','Sfera Dysona'],0,'3.8·10²⁶ W',27.9,3.8e26],
   [['Квазар','Quasar','Kwazar'],0,'10³⁹ W',28.6,1e39],
-  [['Чёрная дыра Керра','Kerr black hole','Czarna dziura Kerra'],0,'10⁴⁸ W',29.3,1e48]]}];
+  [['Чёрная дыра Керра','Kerr black hole','Czarna dziura Kerra'],0,'10⁴⁸ W',29.3,1e48]]},
+ /* охлаждение: у процессора [.., эпоха, проводимость, температура хладагента]; у остальных эпоха задаёт, до какого поколения железа линейка справляется */
+ {id:'ccpu',cool:1,u:0,A:1,F:300,m:[
+  [['Без кулера','No cooler','Bez chłodzenia'],0,'',0,1,35],
+  [['Термопаста и радиатор','Paste and heatsink','Pasta i radiator'],0,'',.3,1.1,30],
+  [['Вентилятор','Fan','Wentylator'],0,'',1,1.4,30],
+  [['Башенный кулер','Tower cooler','Chłodzenie wieżowe'],0,'heat pipes · 120 mm',7,2.5,30],
+  [['Водянка AIO','AIO water cooler','Chłodzenie wodne AIO'],0,'240 mm',12,4,28],
+  [['Кастомный контур','Custom loop','Własna pętla wodna'],0,'',16,6,26],
+  [['Чиллер','Chiller','Chiller'],0,'5 °C',19,9,5],
+  [['Сухой лёд','Dry ice','Suchy lód'],0,'−78 °C',21,13,-78],
+  [['Жидкий азот','Liquid nitrogen','Ciekły azot'],0,'−196 °C',23,18,-196],
+  [['Жидкий гелий','Liquid helium','Ciekły hel'],0,'−269 °C',25,25,-269],
+  [['Лазерное охлаждение','Laser cooling','Chłodzenie laserowe'],0,'µK',27,40,-273.14],
+  [['Конденсат Бозе — Эйнштейна','Bose–Einstein condensate','Kondensat Bosego–Einsteina'],1995,'nK',28.3,60,-273.15],
+  [['Сброс тепла в чёрную дыру','Heat dump into a black hole','Zrzut ciepła do czarnej dziury'],0,'',29.3,90,-273.15]]},
+ {id:'cvrm',cool:1,u:8,A:1,F:1000,m:[
+  [['Голые мосфеты','Bare MOSFETs','Gołe MOSFET-y'],0,'',9,0],
+  [['Алюминиевые радиаторы','Aluminium heatsinks','Radiatory aluminiowe'],0,'',10,0],
+  [['Радиатор с тепловой трубкой','Heat-pipe heatsink','Radiator z ciepłowodem'],0,'',16,0],
+  [['Вентилятор на VRM','VRM fan','Wentylator na VRM'],0,'',19,0],
+  [['Водоблок на VRM','VRM water block','Blok wodny na VRM'],0,'',22,0],
+  [['Моноблок','Monoblock','Monoblok'],0,'CPU + VRM',24,0],
+  [['Жидкостная плата питания','Liquid power plane','Płynna płaszczyzna zasilania'],0,'',26.5,0],
+  [['Сверхпроводящие фазы','Superconducting phases','Nadprzewodzące fazy'],0,'',28,0],
+  [['Сброс тепла в чёрную дыру','Heat dump into a black hole','Zrzut ciepła do czarnej dziury'],0,'',29.3,0]]},
+ {id:'cgpu',cool:1,u:9,A:1,F:1500,m:[
+  [['Голый чип','Bare chip','Goły chip'],0,'',9,0],
+  [['Пассивный радиатор','Passive heatsink','Radiator pasywny'],0,'',10,0],
+  [['Маленький вентилятор','Small fan','Mały wentylator'],0,'',11,0],
+  [['Турбина','Blower','Turbina'],0,'',14,0],
+  [['Тепловые трубки','Heat-pipe cooler','Chłodzenie z ciepłowodami'],0,'',17,0],
+  [['Три вентилятора','Triple fan','Trzy wentylatory'],0,'',21,0],
+  [['Водоблок','Water block','Blok wodny'],0,'',23,0],
+  [['Азот на видеокарте','LN2 on the GPU','Azot na karcie'],0,'−196 °C',24.5,0],
+  [['Холодная пластина','Cold plate','Zimna płyta'],0,'',26,0],
+  [['Криостат','Cryostat','Kriostat'],0,'10 mK',27.5,0],
+  [['Радиатор в космос','Space radiator','Radiator w kosmos'],0,'2.7 K',28.5,0],
+  [['Сброс тепла в чёрную дыру','Heat dump into a black hole','Zrzut ciepła do czarnej dziury'],0,'',29.3,0]]},
+ {id:'cram',cool:1,u:11,A:1,F:1000,m:[
+  [['Голые чипы','Bare chips','Gołe kości'],0,'',12,0],
+  [['Радиаторы на планках','Heat spreaders','Radiatory na modułach'],0,'',13,0],
+  [['Обдув памяти','RAM fan','Nawiew na pamięć'],0,'',15,0],
+  [['Высокие радиаторы','Tall heatsinks','Wysokie radiatory'],0,'',17.5,0],
+  [['Водоблок на память','RAM water block','Blok wodny na pamięć'],0,'',20.5,0],
+  [['Активное охлаждение DDR5','Active DDR5 cooling','Aktywne chłodzenie DDR5'],0,'',23,0],
+  [['Холодная пластина HBM','HBM cold plate','Zimna płyta HBM'],0,'',25.5,0],
+  [['Иммерсия','Immersion','Immersja'],0,'dielectric fluid',27,0],
+  [['Сверхпроводящий холод','Superconducting cold','Chłód nadprzewodnika'],0,'4 K',28.5,0],
+  [['Межзвёздный холод','Interstellar cold','Chłód międzygwiezdny'],0,'2.7 K',29.3,0]]},
+ {id:'cssd',cool:1,u:19,A:1,F:800,m:[
+  [['Без охлаждения','No cooling','Bez chłodzenia'],0,'',20,0],
+  [['Радиатор M.2','M.2 heatsink','Radiator M.2'],0,'',21,0],
+  [['Радиатор с вентилятором','Active heatsink','Radiator z wentylatorem'],0,'',23.5,0],
+  [['Водоблок на SSD','SSD water block','Blok wodny na SSD'],0,'',25,0],
+  [['Иммерсия','Immersion','Immersja'],0,'dielectric fluid',27,0],
+  [['Хранение в вакууме','Vacuum storage','Przechowywanie w próżni'],0,'',28.5,0],
+  [['Межзвёздный холод','Interstellar cold','Chłód międzygwiezdny'],0,'2.7 K',29.3,0]]}];
 /* апгрейды железа: b — доля цены модели, g — рост цены, w — вес, per — уровней на модель, u — с какой модели, mx — потолок */
 const HWT=[
  {id:'kpoll',c:'kb',b:.12,g:1.15,w:1,per:2},{id:'kmacro',c:'kb',b:.18,g:1.18,w:1.2,per:2,u:2},{id:'kpad',c:'kb',b:.08,g:1.15,w:.8,per:2,u:3},
@@ -480,7 +538,13 @@ const HWT=[
  {id:'nrouter',c:'net',b:.14,g:1.15,w:1,per:3},{id:'nping',c:'net',b:.12,g:1.15,w:1,per:3},
  {id:'gcore',c:'gpu',b:.15,g:1.15,w:1.2,per:3},{id:'gmem',c:'gpu',b:.12,g:1.15,w:1,per:3},{id:'gpl',c:'gpu',b:.2,g:1.18,w:1,per:2,u:7},
  {id:'pcap',c:'psu',b:.15,g:1.15,w:1,per:3},{id:'peff',c:'psu',b:.12,g:1.15,w:1,per:3},
- {id:'gline',c:'grid',b:.15,g:1.15,w:1,per:3},{id:'gstab',c:'grid',b:.1,g:1.15,w:1,per:2},{id:'gups',c:'grid',b:.18,g:1.18,w:1,per:2,u:1}];
+ {id:'gline',c:'grid',b:.15,g:1.15,w:1,per:3},{id:'gstab',c:'grid',b:.1,g:1.15,w:1,per:2},{id:'gups',c:'grid',b:.18,g:1.18,w:1,per:2,u:1},
+ {id:'cpaste',c:'ccpu',b:.12,g:1.15,w:1,per:3,u:1},{id:'cflow',c:'ccpu',b:.15,g:1.15,w:1.2,per:3,u:2},{id:'crad',c:'ccpu',b:.18,g:1.18,w:1,per:2,u:3},
+ {id:'vpad',c:'cvrm',b:.12,g:1.15,w:1,per:3,u:1},{id:'vflow',c:'cvrm',b:.15,g:1.15,w:1,per:3,u:1},
+ {id:'gpad',c:'cgpu',b:.12,g:1.15,w:1,per:3,u:1},{id:'gflow',c:'cgpu',b:.15,g:1.15,w:1.2,per:3,u:2},{id:'glm',c:'cgpu',b:.2,g:1.18,w:1,per:2,u:4},
+ {id:'rpad',c:'cram',b:.12,g:1.15,w:1,per:3,u:1},{id:'rflow',c:'cram',b:.15,g:1.15,w:1,per:3,u:2},
+ {id:'spad',c:'cssd',b:.12,g:1.15,w:1,per:3,u:1},{id:'sflow',c:'cssd',b:.15,g:1.15,w:1,per:3,u:2}];
+const CORD=['ccpu','cgpu','cram','cvrm','cssd'],HLIM={cgpu:90,cram:85,cvrm:110,cssd:75};
 /*}HW*/
 
 const AUTO=[{id:'bg',b:150,g:1.55,max:20},{id:'stress',b:1000,g:1.6,max:30},{id:'thermo',b:1.5e5,g:1,max:1},{id:'admin',b:2e4,g:20,max:5},{id:'aturbo',b:2e9,g:5000,max:5},{id:'buyer',b:5e4,g:40,max:4}];
@@ -530,6 +594,7 @@ Object.assign(ICON,{
  fpu:'<rect x="8" y="5" width="16" height="22" rx="2"/><path d="M5 9h3M5 14h3M5 19h3M5 24h3M24 9h3M24 14h3M24 19h3M24 24h3"/><path d="M12 13h8M16 9v8M12 21h8"/>',
  pbo:'<path d="M4 26c6 0 8-16 14-16s6 8 10 8"/><path d="M4 6v20h24"/>',
  hw_ram:ICON.ram,hw_gpu:ICON.gpu,hw_psu:ICON.psu,
+ hw_ccpu:ICON.tower,hw_cgpu:ICON.fan,hw_cram:ICON.chiller,hw_cvrm:ICON.vrm,hw_cssd:'<rect x="4" y="14" width="24" height="10" rx="2"/><path d="M8 9v5M12 9v5M16 9v5M20 9v5M24 9v5"/>',
  hw_kb:'<rect x="3" y="9" width="26" height="14" rx="2"/><path d="M7 13h2M11 13h2M15 13h2M19 13h2M23 13h2M7 17h2M11 17h10M23 17h2"/>',
  hw_mon:'<rect x="3" y="5" width="26" height="17" rx="2"/><path d="M12 27h8M16 22v5"/>',
  hw_case:'<rect x="8" y="3" width="16" height="26" rx="2"/><circle cx="16" cy="11" r="4"/><path d="M12 22h8M12 25h8"/>',
@@ -798,11 +863,36 @@ Object.assign(L.pl.p,{xtal:['Szybszy kwarc','Wymieniasz rezonator kwarcowy: zega
   fpu:['Koprocesor matematyczny','Osobny chip liczy zmiennoprzecinkowo','Koprocesor na miejscu. Ułamki latają.'],pbo:['Precision Boost Overdrive','Płyta sama trzyma zegar ponad specyfikacją','PBO włączone. Rdzenie boostują wyżej.']});
 for(const k of ['ram','timings','psu','gpu'])delete L.pl.p[k];
 
+Object.assign(L.ru,{tabCool:'Охлаждение',ocHeat:x=>`тепло ×${x}`,effCcpu:(tc,c)=>`хладагент ${tc} · охлаждение ×${c}`,effTemp:(v,l)=>`${v} °C · предел ${l} °C`,
+  effMb:(m,p)=>`доход ×${m} · запас на рекорде ${p}`,hotW:n=>`Перегрев: ${n}. Компонент сбрасывает частоту, доход ниже. Качай охлаждение или сбавь разгон`,hotT:n=>`Перегрев: ${n}!`,
+  tCpu:'Процессор',tGpu:'Видеокарта',tRam:'Память',tVrm:'VRM',tSsd:'Накопитель'});
+Object.assign(L.ru.hwN,{ccpu:'Процессор',cgpu:'Видеокарта',cram:'Память',cvrm:'Питание платы (VRM)',cssd:'Накопитель'});
+Object.assign(L.ru.hwD,{ccpu:'Кулер и хладагент. Чем холоднее, тем сильнее можно разгонять и нагружать',cgpu:'Новая карта и её разгон греют сильнее. Выше 90 °C карта сбрасывает частоту',cram:'Разогнанная память греется. Выше 85 °C — ошибки и сброс частоты',cvrm:'Фазы питания греются от разгона проца. Выше 110 °C проц сбрасывает частоту',cssd:'Быстрые SSD греются под нагрузкой. Выше 75 °C накопитель тормозит'});
+Object.assign(L.ru.tp,{cpaste:['Термоинтерфейс','От пасты до жидкого металла'],cflow:['Поток','Обороты вентиляторов и помпы'],crad:['Радиатор','Больше площадь и рёбра'],
+  vpad:['Термопрокладки','Мосфеты плотно прижаты к радиатору'],vflow:['Поток над фазами','Воздух идёт прямо над VRM'],gpad:['Термопрокладки','Память и питание карты отдают тепло'],gflow:['Кривая вентиляторов','Обороты растут вместе с температурой'],glm:['Жидкий металл на GPU','Чип отдаёт тепло почти без потерь'],
+  rpad:['Термопрокладки','Чипы плотно прижаты к радиатору'],rflow:['Обдув','Поток воздуха вдоль планок'],spad:['Термопрокладка','Контроллер не перегревается'],sflow:['Поток над M.2','Холодный воздух прямо на SSD']});
+Object.assign(L.en,{tabCool:'Cooling',ocHeat:x=>`heat ×${x}`,effCcpu:(tc,c)=>`coolant ${tc} · cooling ×${c}`,effTemp:(v,l)=>`${v} °C · limit ${l} °C`,
+  effMb:(m,p)=>`income ×${m} · record headroom ${p}`,hotW:n=>`Overheating: ${n}. It throttles and income drops. Upgrade the cooling or back off the overclock`,hotT:n=>`Overheating: ${n}!`,
+  tCpu:'CPU',tGpu:'GPU',tRam:'Memory',tVrm:'VRM',tSsd:'Storage'});
+Object.assign(L.en.hwN,{ccpu:'CPU',cgpu:'Graphics card',cram:'Memory',cvrm:'Board power (VRM)',cssd:'Storage'});
+Object.assign(L.en.hwD,{ccpu:'Cooler and coolant. The colder it runs, the harder you can overclock and load it',cgpu:'A newer card and its overclock run hotter. Above 90 °C the card throttles',cram:'Overclocked memory heats up. Above 85 °C: errors and throttling',cvrm:'The power stages heat up with the CPU overclock. Above 110 °C the CPU throttles',cssd:'Fast SSDs heat up under load. Above 75 °C the drive slows down'});
+Object.assign(L.en.tp,{cpaste:['Thermal interface','From paste to liquid metal'],cflow:['Flow','Fan and pump speed'],crad:['Radiator','More area, more fins'],
+  vpad:['Thermal pads','MOSFETs pressed onto the heatsink'],vflow:['Airflow over the VRM','Air goes straight over the phases'],gpad:['Thermal pads','Card memory and power stages shed heat'],gflow:['Fan curve','Fans speed up with temperature'],glm:['Liquid metal on the GPU','The die sheds heat almost without loss'],
+  rpad:['Thermal pads','Chips pressed onto the heatsink'],rflow:['Airflow','Air along the sticks'],spad:['Thermal pad','The controller stays cool'],sflow:['Airflow over the M.2','Cold air straight onto the SSD']});
+Object.assign(L.pl,{tabCool:'Chłodzenie',ocHeat:x=>`ciepło ×${x}`,effCcpu:(tc,c)=>`czynnik ${tc} · chłodzenie ×${c}`,effTemp:(v,l)=>`${v} °C · limit ${l} °C`,
+  effMb:(m,p)=>`dochód ×${m} · zapas na rekord ${p}`,hotW:n=>`Przegrzanie: ${n}. Komponent zrzuca taktowanie, dochód spada. Rozbuduj chłodzenie albo zmniejsz podkręcanie`,hotT:n=>`Przegrzanie: ${n}!`,
+  tCpu:'Procesor',tGpu:'Karta',tRam:'Pamięć',tVrm:'VRM',tSsd:'Dysk'});
+Object.assign(L.pl.hwN,{ccpu:'Procesor',cgpu:'Karta graficzna',cram:'Pamięć',cvrm:'Zasilanie płyty (VRM)',cssd:'Dysk'});
+Object.assign(L.pl.hwD,{ccpu:'Chłodzenie i czynnik. Im zimniej, tym mocniej można podkręcać i obciążać',cgpu:'Nowsza karta i jej podkręcanie grzeją mocniej. Powyżej 90 °C karta zrzuca taktowanie',cram:'Podkręcona pamięć się grzeje. Powyżej 85 °C błędy i spadek taktowania',cvrm:'Sekcja zasilania grzeje się od podkręcania procka. Powyżej 110 °C procesor zwalnia',cssd:'Szybkie SSD grzeją się pod obciążeniem. Powyżej 75 °C dysk zwalnia'});
+Object.assign(L.pl.tp,{cpaste:['Interfejs termiczny','Od pasty po ciekły metal'],cflow:['Przepływ','Obroty wentylatorów i pompy'],crad:['Radiator','Więcej powierzchni i żeberek'],
+  vpad:['Termopady','MOSFET-y dociśnięte do radiatora'],vflow:['Nawiew na VRM','Powietrze prosto nad fazami'],gpad:['Termopady','Pamięć i zasilanie karty oddają ciepło'],gflow:['Krzywa wentylatorów','Obroty rosną z temperaturą'],glm:['Ciekły metal na GPU','Rdzeń oddaje ciepło prawie bez strat'],
+  rpad:['Termopady','Kości dociśnięte do radiatora'],rflow:['Nawiew','Powietrze wzdłuż modułów'],spad:['Termopad','Kontroler się nie grzeje'],sflow:['Nawiew na M.2','Zimne powietrze prosto na SSD']});
+
 /* ---------- состояние ---------- */
 const KEY='razgon-v1';
-const fresh=()=>({v:1,money:0,run:0,life:0,stage:0,top:0,lv:{},rep:0,gar:[],ach:{},cnt:{},fr:{},frMax:0,pi:{},rcd:[0,0,0],prof:1,lang:'',snd:false,buy:1,autoOn:true,tab:'build',clicks:0,hw:Object.fromEntries(HWD.map(c=>[c.id,0])),hwTop:{},hwTab:'all',moc:0,t:Date.now()});
+const fresh=()=>({v:1,money:0,run:0,life:0,stage:0,top:0,lv:{},rep:0,gar:[],ach:{},cnt:{},fr:{},frMax:0,pi:{},rcd:[0,0,0],prof:1,lang:'',snd:false,buy:1,autoOn:true,tab:'build',clicks:0,hw:Object.fromEntries(HWD.map(c=>[c.id,0])),hwTop:{},hwTab:'all',coolTab:'all',moc:0,t:Date.now()});
 let S=fresh();
-const R={ovlOn:false,gpuoOn:false,ovlLast:-99,t:0,load:0,hold:false,T:30,tOn:0,tCd:0,bsod:0,fan:0,flash:0,thr:false,thrT:0,aacc:0,hist:[],pulse:0,click:[],float:[],fog:[],tick:0};
+const R={ovlOn:false,gpuoOn:false,ovlLast:-99,hotOn:{},hotLast:{},t:0,load:0,hold:false,T:30,tOn:0,tCd:0,bsod:0,fan:0,flash:0,thr:false,thrT:0,aacc:0,hist:[],pulse:0,click:[],float:[],fog:[],tick:0};
 let LG='en';
 const $=s=>document.querySelector(s);
 const t=(k,...a)=>{const v=(L[LG]&&L[LG][k]!==undefined)?L[LG][k]:L.en[k];return typeof v==='function'?v(...a):v};
@@ -846,14 +936,13 @@ const pM=()=>endless()?Math.exp(ocOpen().reduce((a,p)=>a+xtra(p)*Math.log(1+RHO*
 const clkN=()=>{const s=st();return s.f0?(s.f0+(s.f1-s.f0)*Q())*ocF():0};
 const clk=()=>clkN()*(R.thr?.5:1);
 const perfN=()=>{const s=st();return (s.st+(s.mx-s.st)*Q())*pM()*ocF()};
-const perf=()=>perfN()*(R.thr?.5:1);
+const perf=()=>perfN()*(R.thr?.5:1)*(isHot('cvrm')?.7:1);
 /* охлаждение: ступень лучшего кулера, сила всех кулеров, температура хладагента */
-const coolParts=()=>PARTS.filter(p=>p.k==='cool');
-const coolTier=()=>coolParts().reduce((a,p)=>lv(p.id)>0?Math.max(a,p.ct):a,0);
-const coolC=()=>(1+coolParts().reduce((a,p)=>a+p.cw*lv(p.id),0))*caseCool();
-const Tc=()=>{const ct=coolTier();return ct?coolParts().find(p=>p.ct===ct).tc:35};
+const coolTier=()=>Math.min(9,hm('ccpu'));
+const coolC=()=>hmod('ccpu')[4]*(1+1.5*hq('ccpu'))*caseCool();
+const Tc=()=>hmod('ccpu')[5];
 const turboOn=()=>R.tOn>0||lv('aturbo')>=5&&lv('turbo')>0;
-const heat=()=>(18+4.4*S.stage)*(1+1.2*Q())**1.6*(turboOn()?1.6:1)*(lv('reverse')?1/(1+.15*lv('reverse')):1)*Math.max(.5,1+.04*(S.moc||0));
+const heat=()=>(18+4.4*S.stage)*(1+1.2*Q())**1.6*(turboOn()?1.6:1)*(lv('reverse')?1/(1+.15*lv('reverse')):1)*ocF()**3;
 const Teq=l=>Math.min(125,Tc()+l*heat()/coolC());
 const loadCap=()=>Math.max(0,(92-Tc())*coolC()/heat());
 /* множители дохода */
@@ -871,7 +960,7 @@ const rebootT=()=>Math.max(1,Math.max(1.5,8-1.3*lv('admin'))/(1+.12*hm('ssd')+.5
 const repGain=()=>Math.floor(Math.cbrt(S.run/1e6));
 /* ---------- железо: модели, апгрейды, питание, мониторы ---------- */
 const HC=Object.fromEntries(HWD.map(c=>[c.id,c])),HTI=Object.fromEntries(HWT.map(t=>[t.id,t])),TBY={};for(const t of HWT)(TBY[t.c]=TBY[t.c]||[]).push(t);
-const HWORD=['gpu','mon','ram','mb','ssd','case','kb','net','psu','grid'];
+const HWORD=['gpu','mon','ram','mb','ssd','case','kb','net','psu','grid'],GRPIDS={hw:HWORD,cool:CORD,all:HWORD.concat(CORD)};
 const LGI=()=>({ru:0,en:1,pl:2})[LG]??1;
 const hm=id=>(S.hw&&S.hw[id])||0;
 const hmod=id=>HC[id].m[hm(id)];
@@ -907,7 +996,18 @@ const monReq=()=>monN()*hmod('mon')[5]*hzNow()/60*(1+.25*tp('mhdr'));
 const gpuCap=()=>hmod('gpu')[5]*(1+.5*hq('gpu'));
 const gpuU=()=>monReq()/gpuCap();
 const monBonus=()=>{const u=gpuU(),b=monN()*.05*1.4**hm('mon')*(hzNow()/60)**.35*(1+.5*hq('mon'));return u>1?b/u:b};
-const gpuM=()=>{const u=gpuU();return cM('gpu')*(u>1?Math.max(.5,u**-.5):1)};
+/* температуры: поколение железа против поколения охлаждения, разгон греет сильнее */
+const eraOf=(id,m)=>HC[id].m[m][3];
+const coolQ=id=>(1+1.5*hq(id))*Math.sqrt(caseCool());
+const tempOf=(src,line,pf)=>Math.min(125,30+50*pf*1.35**(src-eraOf(line,hm(line)))/coolQ(line));
+const gpuT=()=>tempOf(eraOf('gpu',hm('gpu')),'cgpu',(1+.5*hq('gpu'))*(1+.5*tp('gpl'))*(.4+.6*Math.min(1,gpuU()))/1.5);
+const ramT=()=>tempOf(eraOf('ram',hm('ram')),'cram',(1+.5*hq('ram'))/1.5);
+const vrmT=()=>tempOf(S.stage,'cvrm',(.25+.75*R.load)*(1+.6*Q())*(turboOn()?1.3:1)*ocF()**3/1.6/(1+.3*hq('mb')));
+const ssdT=()=>tempOf(eraOf('ssd',hm('ssd')),'cssd',(1+.5*hq('ssd'))/1.5*(.5+.5*R.load));
+const TEMPF={cgpu:gpuT,cram:ramT,cvrm:vrmT,cssd:ssdT};
+const tempC=id=>id==='ccpu'?R.T:TEMPF[id]();
+const isHot=id=>id==='ccpu'?R.thr:TEMPF[id]()>HLIM[id];
+const gpuM=()=>{const u=gpuU();return cM('gpu')*(u>1?Math.max(.5,u**-.5):1)*(isHot('cgpu')?.5:1)};
 const caseM=()=>1.12**hm('case')*(1+.3*hq('case'));
 const netM=()=>1.2**hm('net')*(1+.3*hq('net'));
 const psuM=()=>1+.02*hm('psu')+.15*tp('peff');
@@ -918,7 +1018,7 @@ const ramPi=()=>1+.025*hm('ram')+.15*hq('ram');
 const hwColN=()=>HWD.reduce((a,c)=>a+((S.hwTop||{})[c.id]||0),0);
 /* питание: внутри корпуса тянет блок питания, из розетки — сеть */
 const ocF=()=>1+.02*(S.moc||0);
-const cpuW=()=>CPUW[S.stage]*(.25+.75*R.load)*(1+.6*Q())*(turboOn()?1.3:1)*Math.max(.5,1+.04*(S.moc||0));
+const cpuW=()=>CPUW[S.stage]*(.25+.75*R.load)*(1+.6*Q())*(turboOn()?1.3:1)*ocF()**3;
 const gpuW=()=>hmod('gpu')[4]*(1+.5*tp('gpl'));
 const inW=()=>cpuW()+gpuW()+hmod('ram')[4]+hmod('mb')[4]+hmod('ssd')[4]+hmod('case')[4];
 const psuCap=()=>hmod('psu')[4]*(1+.5*tp('pcap'));
@@ -927,11 +1027,10 @@ const wallW=()=>inW()/psuEff()+monN()*hmod('mon')[4]+hmod('net')[4]+hmod('kb')[4
 const gridCap=()=>hmod('grid')[4]*(1+.5*tp('gline'));
 const ovlP=()=>inW()/psuCap(),ovlG=()=>wallW()/gridCap(),ovl=()=>Math.max(ovlP(),ovlG());
 const pwrM=()=>{const r=ovl();return r>1?Math.max(.5,1/r):1};
-const hwM=()=>gpuM()*cM('ram')*cM('mb')*cM('ssd')*caseM()*netM()*(1+monBonus())*psuM()*pwrM()*(1+.01*hwColN());
-/* ручной разгон: шаг 2%, безопасный предел даёт охлаждение и материнка */
-const ocSafe=()=>2+coolTier()+Math.floor(hm('mb')/3)+Math.round(2*hq('mb'));
-const ocMax=()=>ocSafe()+6,OCMIN=-10;
-function ocStep(d){const v=Math.max(OCMIN,Math.min(ocMax(),(S.moc||0)+d));if(v===(S.moc||0))return;S.moc=v;S.cnt.moc=Math.max(S.cnt.moc||0,2*v);beep(700+v*30,.04,.04,'square');checkAch()}
+const hwM=()=>gpuM()*cM('ram')*(isHot('cram')?.6:1)*cM('mb')*cM('ssd')*(isHot('cssd')?.6:1)*caseM()*netM()*(1+monBonus())*psuM()*pwrM()*(1+.01*hwColN());
+/* ручной разгон: шаг 2%, потолка нет — тепло и потребление растут как куб частоты */
+const OCMIN=-20;
+function ocStep(d){const v=Math.max(OCMIN,(S.moc||0)+d);if(v===(S.moc||0))return;S.moc=v;S.cnt.moc=Math.max(S.cnt.moc||0,2*v);beep(700+v*30,.04,.04,'square');checkAch()}
 function fmtW(w){const U=t('units').w;if(!(w>0))return '0 '+U[0];const e=Math.min(U.length-1,Math.max(0,Math.floor(Math.log10(w)/3)));if(w>=1e21){const ex=Math.floor(Math.log10(w));return fx(w/10**ex,1)+'·10'+String(ex).split('').map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('')+' '+U[0]}const v=w/10**(3*e);return fx(v,v<10?1:0)+' '+U[e]}
 function fmtMP(mp){const u=t('units').mp;return mp<10?fx(mp,mp<.1?3:mp<1?2:1)+' '+u:fmt(mp)+' '+u}
 /* единый список покупок: апгрейды проца, помощники, модели и апгрейды железа */
@@ -940,7 +1039,7 @@ const MODS=Object.fromEntries(HWD.map(c=>[c.id,{mod:c.id}]));
 const icost=(p,n=1)=>isM(p)?hwNextCost(p.mod):isT(p)?costT(p,n):costRaw(p,n);
 const iroom=p=>isM(p)?(hm(p.mod)<hLast(HC[p.mod])?1:0):isT(p)?roomT(p):room(p);
 const ilocked=p=>isM(p)?!hwOpen(HC[p.mod]):isT(p)?lockedT(p):locked(p);
-const hwItems=()=>{const a=[];for(const c of HWD){if(!hwOpen(c))continue;a.push(MODS[c.id]);for(const t of TBY[c.id]||[])a.push(t)}return a};
+const hwItems=(g='all')=>{const a=[];for(const id of GRPIDS[g]){const c=HC[id];if(!hwOpen(c))continue;a.push(MODS[id]);for(const t of TBY[id]||[])a.push(t)}return a};
 function harmful(p){
   const mon=(isM(p)&&p.mod==='mon')||p.id==='mcnt'||p.id==='mhz'||p.id==='mhdr';
   if(!mon)return false;const k=isM(p)?null:p.id,sv=k?lv(k):hm('mon');
@@ -956,7 +1055,9 @@ function ibuy(p,quiet){return isM(p)?buyModel(p.mod,quiet):isT(p)?buyT(p,1,quiet
 /* что покупать дальше: сначала питание, если не тянет; мониторы, которые перегрузят карту, пропускаем */
 function powerFirst(){if(ovl()<=1)return null;const id=ovlP()>=ovlG()?'psu':'grid';const c=HC[id];return hwOpen(c)&&hm(id)<hLast(c)?MODS[id]:null}
 function cheapestOf(list){let best=null,bc=Infinity;for(const p of list){if(ilocked(p)||iroom(p)<=0||harmful(p))continue;const c=icost(p);if(c<bc){bc=c;best=p}}return best}
-function pickNext(scope){const pf=scope!=='cpu'?powerFirst():null;if(pf)return pf;return cheapestOf(scope==='cpu'?allParts():scope==='hw'?hwItems():allParts().concat(hwItems()))}
+function coolFirst(){for(const id of CORD){const c=HC[id];if(hwOpen(c)&&hm(id)<hLast(c)&&isHot(id))return MODS[id]}return null}
+function pickNext(scope){const pf=(scope==='hw'||scope==='all')&&powerFirst()||(scope==='cool'||scope==='all')&&coolFirst();if(pf)return pf;
+  return cheapestOf(scope==='cpu'?allParts():scope==='all'?allParts().concat(hwItems('all')):hwItems(scope))}
 
 /* ---------- цены ---------- */
 const gsum=(b,g,l,n)=>n<=0?0:g===1?b*n:b*g**l*(g**n-1)/(g-1);
@@ -987,7 +1088,7 @@ const canSwap=()=>S.stage<LAST&&maxedCount()===partsAll().length&&S.money>=st().
 function swap(){if(!canSwap())return;S.money-=st().sw;S.gar[S.stage]=1;S.stage++;S.top=Math.max(S.top,S.stage);R.T=Tc();R.flash=1;
   toast(t('swT',chipName(S.stage)));pop(990);build();checkAch();save()}
 function rebuild(){const g=repGain();if(g<1)return;
-  const keep={rep:S.rep+g,life:S.life,gar:S.gar,ach:S.ach,cnt:S.cnt,fr:S.fr,frMax:S.frMax,pi:S.pi,top:S.top,hwTop:S.hwTop,hwTab:S.hwTab,lang:S.lang,snd:S.snd,buy:S.buy,autoOn:S.autoOn,prof:S.prof,clicks:S.clicks,tab:S.tab};
+  const keep={rep:S.rep+g,life:S.life,gar:S.gar,ach:S.ach,cnt:S.cnt,fr:S.fr,frMax:S.frMax,pi:S.pi,top:S.top,hwTop:S.hwTop,hwTab:S.hwTab,coolTab:S.coolTab,lang:S.lang,snd:S.snd,buy:S.buy,autoOn:S.autoOn,prof:S.prof,clicks:S.clicks,tab:S.tab};
   S=Object.assign(fresh(),keep);S.cnt.rb=(S.cnt.rb||0)+1;Object.assign(R,{load:0,T:30,tOn:0,tCd:0,bsod:0,thr:false});
   toast(t('rbT',g));R.flash=1;build();checkAch();save()}
 /* ---------- сохранение ---------- */
@@ -996,7 +1097,8 @@ function load(){let s=null;try{s=JSON.parse(localStorage.getItem(KEY)||'null')}c
   const f=fresh();if(!s)return f;Object.assign(f,s);for(const k of ['lv','ach','cnt','fr','pi'])f[k]=Object.assign({},s[k]||{});
   const REN={ram:'xtal',timings:'wait',psu:'fpu',gpu:'pbo'};for(const k in REN)if(f.lv[k]!=null){if(f.lv[REN[k]]==null)f.lv[REN[k]]=f.lv[k];delete f.lv[k]}
   f.hw=Object.assign(Object.fromEntries(HWD.map(c=>[c.id,0])),s.hw||{});for(const c of HWD)f.hw[c.id]=Math.min(c.m.length-1,Math.max(0,f.hw[c.id]|0));
-  f.hwTop=Object.assign({},s.hwTop||{});for(const c of HWD)f.hwTop[c.id]=Math.max(f.hwTop[c.id]|0,f.hw[c.id]);f.moc=Math.max(-10,Math.min(40,f.moc|0));if(!f.hwTab)f.hwTab='all';
+  f.hwTop=Object.assign({},s.hwTop||{});for(const c of HWD)f.hwTop[c.id]=Math.max(f.hwTop[c.id]|0,f.hw[c.id]);f.moc=Math.max(-20,f.moc|0);if(!f.hwTab)f.hwTab='all';if(!f.coolTab)f.coolTab='all';
+  {let ct=0;['paste','fan','tower','aio','loop','chiller','dice','ln2','lhe'].forEach((k,i)=>{if((f.lv[k]||0)>0)ct=i+1;delete f.lv[k]});if(ct>f.hw.ccpu){f.hw.ccpu=ct;f.hwTop.ccpu=Math.max(f.hwTop.ccpu||0,ct)}}
   f.stage=Math.min(LAST,Math.max(0,f.stage|0));f.top=Math.max(f.top||0,f.stage);if(!Array.isArray(f.rcd))f.rcd=[0,0,0];return f}
 /* ---------- деньги ---------- */
 const RB={buf:[],acc:0,t:0};
@@ -1009,14 +1111,14 @@ const ACH=[['st',1],['st',3],['st',5],['st',8],['st',10],['st',12],['st',14],['s
   ['clk',100],['clk',1000],['clk',10000],['win',1],['win',10],['win',50],['champ',1],['ghz',1000],['ghz',3000],['ghz',5000],['ghz',8000],['wr',1],
   ['bsod',1],['bsod',25],['cold',-150],['cold',-250],['rb',1],['rb',5],['bg',1],['stress',1],['aturbo',1],['col',10],['col',29],
   ['hw','kb:2'],['hw','net:3'],['hw','mb:5'],['hw','gpu:7'],['hw','ssd:8'],['hw','psu:8'],['hw','gpu:10'],['hw','ram:11'],['hw','case:12'],['hw','gpu:15'],['hw','grid:3'],['hw','grid:10'],['hw','gpu:21'],
-  ['mon',3],['mon',6],['mres',10],['mres',13],['ovl',1],['gpuo',1],['moc',10],['moc',20],['hwall',5],['hwall',10]];
+  ['mon',3],['mon',6],['mres',10],['mres',13],['ovl',1],['gpuo',1],['moc',10],['moc',20],['moc',50],['moc',100],['hwall',5],['hwall',10],['hw','cgpu:6'],['hw','cgpu:7'],['hw','ccpu:11']];
 const achId=a=>a[0]+'_'+a[1];
 function achTest(a){const [k,v]=a,C=S.cnt;switch(k){
   case 'st':return S.top>=v;case 'perf':return perfN()>=v;case 'life':return S.life>=v;case 'clk':return S.clicks>=v;case 'win':return (C.win||0)>=v;case 'champ':return !!C.champ;
   case 'ghz':return S.frMax>=v;case 'wr':return S.frMax>9206;case 'bsod':return (C.bsod||0)>=v;case 'cold':return (C.cold||99)<=v;case 'rb':return (C.rb||0)>=v;
   case 'bg':return lv('bg')>=20;case 'stress':return lv('stress')>=30;case 'aturbo':return lv('aturbo')>=5;case 'col':return garN()>=v;
   case 'hw':{const [c,m]=String(v).split(':');return ((S.hwTop||{})[c]||0)>=+m}case 'mon':return (C.mon||1)>=v;case 'mres':return ((S.hwTop||{}).mon||0)>=v;case 'ovl':return !!C.ovl;case 'gpuo':return !!C.gpuo;
-  case 'moc':return (C.moc||0)>=v;case 'hwall':return HWD.every(c=>((S.hwTop||{})[c.id]||0)>=v)}return false}
+  case 'moc':return (C.moc||0)>=v;case 'hwall':return HWORD.every(id=>((S.hwTop||{})[id]||0)>=v)}return false}
 function checkAch(){for(const a of ACH){const id=achId(a);if(S.ach[id])continue;if(achTest(a)){S.ach[id]=1;toast(t('achT',t('achN')[a[0]](a[1])));pop(1200)}}}
 /* ---------- рисунок: стенд, кулер, память, монитор ---------- */
 const cv=$('#cv'),cx=cv.getContext('2d');let SC=1,DPR=1;
@@ -1056,16 +1158,16 @@ function board(){
   txt(hwName('mb',m),44,484,10,bb?'rgba(0,0,0,.45)':'rgba(255,255,255,.35)','left');
   if(!bb&&m!==15)for(let i=0;i<3;i++){const y=380+i*36;c.fillStyle=m<=3?'#1b1b1b':m<=7?'#e8e4da':'#2a2f35';rr(64,y,m<=3?420:m<=7?300:420,10,3);c.fill();if(m>=8&&i===0){c.fillStyle='#8a939c';c.fillRect(64,y,420,2)}}
   memory();
-  if(lv('vrm')){const vt=tier('vrm');c.fillStyle='#3a4148';for(let i=0;i<6;i++){rr(162,150+i*24,18,18,3);c.fill()}for(let i=0;i<5;i++){rr(204+i*24,118,18,18,3);c.fill()}
+  if(lv('vrm')||hm('cvrm')>0){const vt=Math.max(tier('vrm'),Math.min(4,hm('cvrm')));c.fillStyle='#3a4148';for(let i=0;i<6;i++){rr(162,150+i*24,18,18,3);c.fill()}for(let i=0;i<5;i++){rr(204+i*24,118,18,18,3);c.fill()}
     c.fillStyle=lg(0,140,0,300,[TC4[vt],'#2b3036']);rr(140,140,18,164,4);c.fill();c.fillStyle=lg(196,0,330,0,[TC4[vt],'#2b3036']);rr(196,96,134,18,4);c.fill();
-    c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=1;c.beginPath();for(let y=146;y<300;y+=6){c.moveTo(140,y);c.lineTo(158,y)}for(let x=200;x<328;x+=6){c.moveTo(x,96);c.lineTo(x,114)}c.stroke()}
+    c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=1;c.beginPath();for(let y=146;y<300;y+=6){c.moveTo(140,y);c.lineTo(158,y)}for(let x=200;x<328;x+=6){c.moveTo(x,96);c.lineTo(x,114)}c.stroke();vrmCool()}
   if(lv('bcap')||m>=2){const solid=lv('bcap')>0;for(let i=0;i<5;i++){const x=96+i*15,y=344;c.fillStyle=solid?'#9aa1a8':'#2f62c9';c.beginPath();c.arc(x,y,6,0,7);c.fill();c.fillStyle=solid?'#cfd6dc':'#9ab8f0';c.fillRect(x-4,y-1,8,1.5)}}
   if(lv('llc')){c.fillStyle='#1b1d20';rr(138,312,24,16,2);c.fill();txt('LLC',150,320,7,'#9aa1a8')}
   if(!bb){c.fillStyle='#14171a';rr(430,330,34,26,3);c.fill();txt('BIOS',447,343,8,lv('bios')?'#ffd23f':'#7d8a94');if(lv('bios')&&!calm&&Math.sin(R.t*5)>0)circ(458,334,2.5,'#ffd23f')}
   if(lv('bheat')&&!bb){const bt=Math.min(4,Math.ceil(lv('bheat')/4));c.fillStyle=lg(0,400,0,460,[TC4[bt],'#2b3036']);rr(500,396,52,52,6);c.fill();c.strokeStyle='rgba(0,0,0,.3)';c.beginPath();for(let k=0;k<7;k++){c.moveTo(504+k*7,400);c.lineTo(504+k*7,444)}c.stroke()}
   if(lv('xtal')){const xt=tier('xtal');c.fillStyle=lg(318,0,352,0,['#8d949b','#e9eef2','#8d949b']);rr(318,322,34,15,7);c.fill();c.strokeStyle=TC4[xt];c.lineWidth=1.5;rr(318,322,34,15,7);c.stroke()}
   if(lv('fpu')&&S.stage<=8)dip(330,118,26,74,'8087');
-  gpuCard();
+  gpuCard();gpuCool();
   if(lv('numa')){c.fillStyle='#2b3036';rr(62,52,72,72,6);c.fill();c.fillStyle='#c8ccd0';rr(70,60,56,56,6);c.fill();c.fillStyle='#8d949b';for(let i=0;i<7;i++)c.fillRect(74,66+i*7,48,3);txt('CPU1',98,128,8,'rgba(255,255,255,.5)')}
   pkg();cooler();
 }
@@ -1082,6 +1184,7 @@ function memory(){
     if(m===6){c.fillStyle='#1d6b3e';rr(x-2,120,w+4,210,2);c.fill();c.fillStyle='#14171a';for(let k=0;k<6;k++)c.fillRect(x,130+k*32,w,22)}
     else{c.fillStyle=m>=13?'#5d646b':['#3a4148','#6b7a88','#2f62c9','#c4241b','#d4a63c'][tt];rr(x-2,116,w+4,228,3);c.fill();
       if(m>=11&&m<=12&&!calm){c.fillStyle=`hsl(${(R.t*60+i*40)%360},90%,60%)`;c.fillRect(x-2,112,w+4,6)}else if(m<=8){c.fillStyle='rgba(0,0,0,.25)';for(let k=0;k<8;k++)c.fillRect(x,124+k*27,w,18)}}}
+  ramCool(cnt,gap,w)
 }
 function gpuCard(){
   const c=cx,m=hm('gpu');if(m===0)return;const gt=Math.min(4,Math.ceil(lv('gcore')/4)),y=368,nm=hwName('gpu',m).replace(/^(GeForce|NVIDIA|Radeon|IBM) /,'');
@@ -1192,7 +1295,7 @@ function storageDraw(){
   if(m===4){c.fillStyle='#d8d0bd';rr(x,y+4,96,50,4);c.fill();c.fillStyle='#8a8478';rr(x+8,y+14,56,10,2);c.fill();circ(x+82,y+40,3,blink?'#ff4d4d':'#4a1010');return}
   if(m<=7){c.fillStyle=lg(x+10,0,x+86,0,['#8d949b','#d9dde1','#8d949b']);rr(x+10,y+4,76,50,4);c.fill();c.fillStyle='#efe6cf';rr(x+22,y+14,52,22,2);c.fill();txt(m===7?'Raptor':'IDE',x+48,y+25,8,'#3a3226');circ(x+78,y+46,2.5,blink?'#19c37d':'#123a22');return}
   if(m<=9){c.fillStyle=m===8?'#8d949b':'#1b1f24';rr(x+10,y+12,76,34,4);c.fill();txt(m===8?'intel':'SSD',x+48,y+29,9,m===8?'#2f62c9':'#cfd6dc','center','Unbounded',700);return}
-  if(m<=12){c.fillStyle='#111518';rr(x+4,y+20,88,18,3);c.fill();c.fillStyle='#2b3036';for(let i=0;i<3;i++){rr(x+16+i*22,y+23,16,12,1);c.fill()}gold(x+84,y+22,8);if(m===12){c.fillStyle='#3a4148';rr(x+4,y+12,80,10,3);c.fill();c.strokeStyle='rgba(0,0,0,.4)';c.beginPath();for(let i=0;i<10;i++){c.moveTo(x+8+i*8,y+12);c.lineTo(x+8+i*8,y+22)}c.stroke()}return}
+  if(m<=12){const k=hm('cssd');c.fillStyle='#111518';rr(x+4,y+20,88,18,3);c.fill();c.fillStyle='#2b3036';for(let i=0;i<3;i++){rr(x+16+i*22,y+23,16,12,1);c.fill()}gold(x+84,y+22,8);if(k>=3){c.fillStyle=ICEB+'.4)';rr(x+2,y+10,84,30,5);c.fill();c.strokeStyle=ICEB+'.85)';c.lineWidth=1.5;rr(x+2,y+10,84,30,5);c.stroke();return}if(k===2)fan(x+44,y+8,9,R.fan*2,'#3a434b');if(m===12||k>=1){c.fillStyle='#3a4148';rr(x+4,y+12,80,10,3);c.fill();c.strokeStyle='rgba(0,0,0,.4)';c.beginPath();for(let i=0;i<10;i++){c.moveTo(x+8+i*8,y+12);c.lineTo(x+8+i*8,y+22)}c.stroke()}return}
   if(m<=14){const k=m===13?1:3,cols=k===1?8:3,rows=k===1?3:4;for(let r=0;r<k;r++){const bx=x+r*33;c.fillStyle='#1b1f24';rr(bx,y,k===1?96:30,56,3);c.fill();for(let i=0;i<cols*rows;i++){c.fillStyle=!calm&&Math.random()<R.load*.4?'#19c37d':'#1b2a22';c.fillRect(bx+4+(i%cols)*(k===1?11:8),y+6+Math.floor(i/cols)*(k===1?16:12),k===1?8:6,k===1?10:8)}}return}
   if(m===15){const g=c.createLinearGradient(x,y,x+96,y+56);g.addColorStop(0,'rgba(255,120,200,.6)');g.addColorStop(.5,'rgba(120,255,240,.6)');g.addColorStop(1,'rgba(255,240,120,.6)');c.fillStyle=g;c.beginPath();c.arc(x+48,y+28,26,0,7);c.fill();c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=1.5;c.stroke();return}
   if(m===16){c.lineWidth=2;for(let i=0;i<24;i++){const px=x+4+i*3.8,a=R.t*2+i*.5,y1=y+28+Math.sin(a)*16,y2=y+28-Math.sin(a)*16;c.strokeStyle='rgba(200,210,220,.35)';c.beginPath();c.moveTo(px,y1);c.lineTo(px,y2);c.stroke();circ(px,y1,2,'#ff7a3c');circ(px,y2,2,'#2ee6ff')}return}
@@ -1288,6 +1391,19 @@ function monitorsDraw(){const c=cx,n=monN();if(n===1){monitor(false);return}
   c.fillStyle='#2b3036';c.fillRect(736,268,10,28);c.beginPath();c.ellipse(741,298,46,7,0,0,7);c.fill();
   const [x,y,w,h]=MLAY[n][0],k=Math.min(w/292,h/250);c.save();c.translate(x+(w-292*k)/2,y+(h-250*k)/2);c.scale(k,k);c.translate(-592,-14);monitor(true);c.restore();
   for(let i=1;i<n;i++){const [x2,y2,w2,h2]=MLAY[n][i];miniMon(i,x2,y2,w2,h2)}}
+
+/* охлаждение компонентов на стенде */
+const ICEB='rgba(46,230,255,';
+function vrmCool(){const c=cx,k=hm('cvrm');if(k>=3&&k<5){fan(149,128,10,R.fan*2,'#3a434b')}if(k>=4){c.fillStyle=ICEB+'.35)';rr(194,92,138,24,5);c.fill();rr(138,138,22,168,5);c.fill();c.strokeStyle=ICEB+'.8)';c.lineWidth=2;rr(194,92,138,24,5);c.stroke();rr(138,138,22,168,5);c.stroke()}}
+function ramCool(cnt,gap,w){const c=cx,k=hm('cram'),m=hm('ram');if(m<6||m===14||m>=16||!k)return;const x0=390,x1=392+(cnt-1)*gap+w+2;
+  if(k===1)return;if(k===3||k>=5){c.fillStyle='#2b3036';rr(x0,98,x1-x0,16,3);c.fill();c.strokeStyle='rgba(0,0,0,.4)';c.beginPath();for(let x=x0+4;x<x1;x+=5){c.moveTo(x,99);c.lineTo(x,113)}c.stroke()}
+  if(k===2||k===5){const n=Math.max(1,Math.round((x1-x0)/30));for(let i=0;i<n;i++)fan(x0+(x1-x0)*(i+.5)/n,96,11,R.fan*1.8+i,'#3a434b')}
+  if(k===4||k>=6){c.fillStyle=ICEB+'.35)';rr(x0-2,104,x1-x0+4,22,5);c.fill();c.strokeStyle=ICEB+'.85)';c.lineWidth=2;rr(x0-2,104,x1-x0+4,22,5);c.stroke()}}
+function gpuCool(){const c=cx,k=hm('cgpu'),m=hm('gpu'),y=368;if(!m||k<6||m>=18)return;
+  if(k===6){c.fillStyle=ICEB+'.3)';rr(74,y-12,400,52,8);c.fill();c.strokeStyle=ICEB+'.85)';c.lineWidth=2;rr(74,y-12,400,52,8);c.stroke();c.fillStyle=ICEB+'.55)';c.beginPath();c.arc(276,y+14,16+2*Math.sin(R.t*4),0,7);c.fill();
+    c.strokeStyle=ICEB+'.75)';c.lineWidth=7;c.beginPath();c.moveTo(474,y);c.bezierCurveTo(520,y,540,y-60,556,y-90);c.moveTo(474,y+24);c.bezierCurveTo(530,y+24,548,y-40,562,y-70);c.stroke();return}
+  if(k===7){c.fillStyle='#1b1f24';rr(70,y-10,410,46,6);c.fill();c.fillStyle=lg(250,0,302,0,['#a0582a','#e09a5a','#a0582a']);c.beginPath();c.arc(276,y+12,30,0,7);c.fill();c.fillStyle='#0e1418';c.beginPath();c.arc(276,y+12,20,0,7);c.fill();c.fillStyle='rgba(220,240,255,.35)';c.beginPath();c.arc(276,y+12,16,0,7);c.fill();fogPuff(276,y+30,.3);return}
+  c.fillStyle='rgba(120,180,255,.28)';rr(70,y-12,410,52,6);c.fill();c.strokeStyle='rgba(160,210,255,.8)';c.lineWidth=2;rr(70,y-12,410,52,6);c.stroke();c.fillStyle='rgba(230,245,255,.5)';for(let i=0;i<20;i++)c.fillRect(80+(i*67)%390,y-6+(i*23)%40,3,3)}
 function rack(){const c=cx;
   for(const [x0,w0,dim] of [[60,240,.55],[320,240,1]]){c.fillStyle='#14171a';rr(x0,24,w0,470,8);c.fill();c.strokeStyle='#2b343c';c.lineWidth=2;rr(x0,24,w0,470,8);c.stroke();
     for(let i=0;i<20;i++){const yy=34+i*22.5;c.fillStyle=i%5===0?'#20262c':'#1b2026';c.fillRect(x0+10,yy,w0-20,20);
@@ -1373,9 +1489,9 @@ function recScreen(sx,sy,sw,sh){const c=cx;txt(fmtF(REC.f||clkN()),sx+sw/2,sy+70
 const rowEls={};
 function rowHtml(p,lock){const tx=t('p')[p.id];return `<div class="row${lock?' lock':''}" data-row="${p.id}"><svg viewBox="0 0 32 32" aria-hidden="true">${ICON[p.id]}</svg><div><b>${tx[0]}</b><span class="lv" data-lv></span><small>${tx[1]}</small><small class="ef" data-ef>${lock?t('lockAt',chipName(p.u)):''}</small></div>${lock?'':`<button class="buy" data-buy="${p.id}"><span data-pr></span><small data-n></small></button>`}</div>`}
 function build(){
-  const box=$('#rows'),oc=PARTS.filter(p=>p.k==='oc'),co=PARTS.filter(p=>p.k!=='oc');let h='';
+  const box=$('#rows');let h='';
   const grp=(title,list)=>{const open=list.filter(p=>p.u<=S.stage),next=list.find(p=>p.u>S.stage);h+=`<p class="grp">${title}</p><div class="rows">`+open.map(p=>rowHtml(p)).join('')+(next?rowHtml(next,true):'')+'</div>'};
-  grp(t('grpOc'),oc);grp(t('grpCool'),co);h+=`<p class="grp">${t('grpAuto')}</p><div class="rows">`+AUTO.map(p=>rowHtml(p)).join('')+'</div>';
+  grp(t('grpOc'),PARTS);h+=`<p class="grp">${t('grpAuto')}</p><div class="rows">`+AUTO.map(p=>rowHtml(p)).join('')+'</div>';
   box.innerHTML=h;for(const k in rowEls)delete rowEls[k];
   box.querySelectorAll('[data-row]').forEach(el=>{const id=el.dataset.row;rowEls[id]={el,lv:el.querySelector('[data-lv]'),ef:el.querySelector('[data-ef]'),b:el.querySelector('[data-buy]'),pr:el.querySelector('[data-pr]'),n:el.querySelector('[data-n]')}});
   document.querySelectorAll('[data-n]').forEach(b=>{if(b.closest('.bar'))b.setAttribute('aria-pressed',String(+b.dataset.n===S.buy))});
@@ -1399,7 +1515,7 @@ function refresh(){
   const g=repGain();$('#rbc').hidden=!(S.top>=5||S.rep>0);$('#rbp').textContent=t('rbP',g,fmt(1e6*(g+1)**3));$('#rbg').textContent=g?'+'+g:'';$('#rbb').disabled=g<1;
   $('#autoB').setAttribute('aria-pressed',String(!!S.autoOn));$('#autoB').hidden=!lv('buyer');
   // бейджи
-  const ch=cheapest();$('#bBuild').textContent=ch&&S.money>=icost(ch)?'●':'';$('#bHw').textContent=hwBadge();const now=Date.now();$('#bTest').textContent=[0,1,2].some(l=>now>=(S.rcd[l]||0)&&myTime()<oppTime(l))?'●':'';
+  const ch=cheapest();$('#bBuild').textContent=ch&&S.money>=icost(ch)?'●':'';$('#bHw').textContent=hwBadge('hw');$('#bCool').textContent=hwBadge('cool');const now=Date.now();$('#bTest').textContent=[0,1,2].some(l=>now>=(S.rcd[l]||0)&&myTime()<oppTime(l))?'●':'';
   $('#bCol').textContent=garN()||'';$('#bAch').textContent=achN()||'';
   $('#sRep').textContent=S.rep?`${S.rep} (×${fx(repM())})`:'0';$('#sCol').textContent=`${garN()}/30`;$('#sAch').textContent=`${achN()}/${ACH.length}`;$('#sClicks').textContent=fmt(S.clicks);$('#sPwr').textContent=hwOpen(HC.psu)?fmtW(inW())+' / '+fmtW(psuCap())+(ovl()>1?' ⚠':''):'—';
   const tr=s.tr?fmtTr(s.tr):'',pr=fmtNm(s.nm),cores=s.c>1?`${fmt(s.c)} ${t('units').cores}${s.th>s.c?' / '+fmt(s.th)+' '+t('units').thr:''}`:'';
@@ -1407,8 +1523,8 @@ function refresh(){
   renderTab(false);
 }
 /* ---------- вкладки ---------- */
-function setTab(k){S.tab=k;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===k)));for(const x of ['build','hw','test','col','ach'])$('#tp-'+x).hidden=x!==k;renderTab(true)}
-function renderTab(force){if(S.tab==='hw')hwRefresh(force);else if(S.tab==='test')renderTest(force);else if(S.tab==='col')renderCol(force);else if(S.tab==='ach')renderAch(force)}
+function setTab(k){S.tab=k;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===k)));for(const x of ['build','hw','cool','test','col','ach'])$('#tp-'+x).hidden=x!==k;renderTab(true)}
+function renderTab(force){if(S.tab==='hw'||S.tab==='cool')hwRefresh(S.tab,force);else if(S.tab==='test')renderTest(force);else if(S.tab==='col')renderCol(force);else if(S.tab==='ach')renderAch(force)}
 function renderTest(force){
   document.querySelectorAll('[data-pf]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.pf===S.prof)));
   const box=$('#duel'),now=Date.now(),me=myTime(),sig=[S.stage,S.prof,LG,Math.round(Math.log(me)*40),...S.rcd.map(x=>Math.max(0,Math.ceil((x-now)/1000))),BM.on,R.bsod>0].join('|');
@@ -1429,30 +1545,31 @@ const fxM=v=>v<1000?fx(v,v<10?2:1):fmt(v);
 function compHtml(id){const tr=(TBY[id]||[]).map(tt=>`<div class="row" data-trow="${tt.id}"><svg viewBox="0 0 32 32" aria-hidden="true">${ICON['hw_'+id]}</svg><div><b>${t('tp')[tt.id][0]}</b><span class="lv" data-lv></span><small>${t('tp')[tt.id][1]}</small><small class="ef" data-ef></small></div><button class="buy" data-hwt="${tt.id}"><span data-pr></span><small data-n2></small></button></div>`).join('');
   return `<div class="hwc" data-hwc="${id}"><div class="hwh"><svg viewBox="0 0 32 32" aria-hidden="true">${ICON['hw_'+id]}</svg><div><b>${t('hwN')[id]}</b><span class="lv" data-hlv></span><small>${t('hwD')[id]}</small><small class="cur" data-hcur></small><small class="ef" data-hef></small>${id==='mon'?'<span class="mons" data-mons></span>':''}</div></div>`+
     `<div class="hwn" data-hnx><small data-hnn></small><button class="buy" data-hwm="${id}"><span data-pr></span><small></small></button></div><div class="rows">${tr}</div></div>`}
-function hwBuild(){
-  const open=HWORD.filter(id=>hwOpen(HC[id]));if(S.hwTab!=='all'&&!open.includes(S.hwTab))S.hwTab='all';
-  $('#hwf').innerHTML=['all'].concat(open).map(id=>`<button class="ghost" data-hwf="${id}" aria-pressed="${S.hwTab===id}">${id==='all'?t('hwAll'):t('hwN')[id]}</button>`).join('');
-  let h='';for(const id of open)if(S.hwTab==='all'||S.hwTab===id)h+=compHtml(id);
-  const nx=HWD.filter(c=>!hwOpen(c)).sort((a,b)=>a.u-b.u)[0];if(nx&&S.hwTab==='all')h+=`<p class="gsum">${t('hwLock',t('hwN')[nx.id],chipName(nx.u))}</p>`;
-  const box=$('#hwrows');box.innerHTML=h;for(const k in hwEl)delete hwEl[k];
+const GRP={hw:{ids:HWORD,rows:'#hwrows',f:'#hwf',tab:'hwTab'},cool:{ids:CORD,rows:'#coolrows',f:'#coolf',tab:'coolTab'}},hwSigs={};
+function hwBuild(g){const G=GRP[g],open=G.ids.filter(id=>hwOpen(HC[id]));if(S[G.tab]!=='all'&&!open.includes(S[G.tab]))S[G.tab]='all';const cur=S[G.tab];
+  $(G.f).innerHTML=['all'].concat(open).map(id=>`<button class="ghost" data-hwf="${id}" data-g="${g}" aria-pressed="${cur===id}">${id==='all'?t('hwAll'):t('hwN')[id]}</button>`).join('');
+  let h='';for(const id of open)if(cur==='all'||cur===id)h+=compHtml(id);
+  const nx=G.ids.map(id=>HC[id]).filter(c=>!hwOpen(c)).sort((a,b)=>a.u-b.u)[0];if(nx&&cur==='all')h+=`<p class="gsum">${t('hwLock',t('hwN')[nx.id],chipName(nx.u))}</p>`;
+  const box=$(G.rows);box.innerHTML=h;for(const k in hwEl)delete hwEl[k];
   box.querySelectorAll('[data-hwc]').forEach(el=>{hwEl[el.dataset.hwc]={lv:el.querySelector('[data-hlv]'),cur:el.querySelector('[data-hcur]'),ef:el.querySelector('[data-hef]'),nn:el.querySelector('[data-hnn]'),b:el.querySelector('[data-hwm]'),mons:el.querySelector('[data-mons]')}});
   box.querySelectorAll('[data-trow]').forEach(el=>{hwEl['t_'+el.dataset.trow]={el,lv:el.querySelector('[data-lv]'),ef:el.querySelector('[data-ef]'),b:el.querySelector('[data-hwt]'),pr:el.querySelector('[data-hwt] [data-pr]'),n:el.querySelector('[data-n2]')}})}
 function compEff(id){switch(id){
   case 'gpu':return t('effGpu',fxM(gpuM()),fmtMP(gpuCap()));case 'mon':return t('effMon',monN(),hzNow(),fmt(Math.round(monBonus()*100)),Math.round(gpuU()*100));
-  case 'ram':return t('effRam',fxM(cM('ram')),Math.round((ramPi()-1)*100));case 'mb':return t('effMb',fxM(cM('mb')),'+'+2*ocSafe()+'%');
+  case 'ram':return t('effRam',fxM(cM('ram')),Math.round((ramPi()-1)*100));case 'mb':return t('effMb',fxM(cM('mb')),'+'+Math.round((headroom()-1)*100)+'%');
   case 'ssd':return t('effSsd',fxM(cM('ssd')),fx(rebootT(),1));case 'case':return t('effCase',fxM(caseM()),fx(caseCool()));
   case 'kb':return t('effKb',fxM(kbM()),Math.round(kbLoad()*100));case 'net':return t('effNet',fxM(netM()),offH());
-  case 'psu':return t('effPsu',fmtW(inW()),fmtW(psuCap()),Math.round(psuEff()*100));case 'grid':return t('effGrid',fmtW(wallW()),fmtW(gridCap()))}return ''}
+  case 'psu':return t('effPsu',fmtW(inW()),fmtW(psuCap()),Math.round(psuEff()*100));case 'grid':return t('effGrid',fmtW(wallW()),fmtW(gridCap()));
+  case 'ccpu':return t('effCcpu',fx(Tc(),Tc()<-273?2:0).replace('-','−')+' °C',fxM(coolC()));default:return t('effTemp',Math.round(tempC(id)),HLIM[id])}return ''}
 function tEff(tt){switch(tt.id){case 'mcnt':return t('effCnt',monN());case 'mhz':return t('effHz',hzNow());case 'pcap':return t('effPcap',Math.round(50*tp('pcap')));case 'gline':return t('effGline',Math.round(50*tp('gline')));
   case 'gstab':return t('effStab',Math.round(80*tp('gstab')));case 'gups':return t('effUps',Math.round(25*tp('gups')));case 'gpl':return t('effGpl',Math.round(50*tp('gpl')))}return t('effTq',Math.round(hq(tt.c)*100))}
 function meter(sel,txt,r,show){const el=$(sel);el.hidden=!show;if(!show)return;el.querySelector('b').textContent=txt;el.querySelector('u').style.width=Math.min(100,r*100)+'%';el.classList.toggle('bad',r>1);el.classList.toggle('hot',r>.85&&r<=1)}
 function pwrRefresh(){const a=ovlP(),g=ovlG(),u=gpuU();
   meter('#mPsu',fmtW(inW())+' / '+fmtW(psuCap()),a,hwOpen(HC.psu));meter('#mGrid',fmtW(wallW())+' / '+fmtW(gridCap()),g,hwOpen(HC.grid));meter('#mGpu',Math.round(u*100)+'%',u,hwOpen(HC.gpu));
   const bad=Math.max(a,g)>1,w=$('#pwrWarn');w.hidden=!(bad||u>1);w.textContent=bad?t('pwrBad',fx(pwrM(),2)):t('gpuBad')}
-function hwRefresh(force){
-  const sig=HWORD.map(hm).join(',')+'|'+HWD.filter(hwOpen).length+'|'+LG+'|'+S.hwTab;if(force||sig!==hwSig){hwSig=sig;hwBuild()}
-  pwrRefresh();
-  for(const id of HWORD){const e=hwEl[id];if(!e)continue;const c=HC[id],m=hm(id);
+function hwRefresh(g,force){const G=GRP[g];
+  const sig=G.ids.map(hm).join(',')+'|'+HWD.filter(hwOpen).length+'|'+LG+'|'+S[G.tab];if(force||sig!==hwSigs[g]){hwSigs[g]=sig;hwBuild(g)}
+  if(g==='hw')pwrRefresh();else tempRefresh();
+  for(const id of G.ids){const e=hwEl[id];if(!e)continue;const c=HC[id],m=hm(id);
     e.lv.textContent=`${m+1}/${c.m.length}`;e.cur.textContent=hwName(id,m)+(hwDesc(id,m)?' · '+hwDesc(id,m):'');e.ef.textContent=compEff(id);
     if(e.mons)e.mons.innerHTML=Array.from({length:6},(_,i)=>`<i class="${i<monN()?'on':''}"></i>`).join('');
     if(m<hLast(c)){const cost=hwNextCost(id);e.nn.textContent=t('hwNext',hwName(id,m+1)+(hwDesc(id,m+1)?' · '+hwDesc(id,m+1):''));e.b.hidden=false;e.b.querySelector('[data-pr]').textContent='$'+fmt(cost);e.b.disabled=S.money<cost}
@@ -1463,11 +1580,19 @@ function hwRefresh(force){
       r.ef.textContent=tEff(tt);const rm=roomT(tt);
       if(rm<=0){r.pr.textContent=t('maxed');r.n.textContent='';r.b.disabled=true;r.el.classList.add('max')}
       else{const n=wantNT(tt),cost=costT(tt,Math.max(1,n));r.pr.textContent='$'+fmt(cost);r.n.textContent=n>1?'×'+n:'';r.b.disabled=S.money<cost;r.el.classList.remove('max')}}}}
-function hwBulk(){let n=0;for(let i=0;i<500;i++){const p=pickNext('hw');if(!p||S.money<icost(p))break;if(!ibuy(p,true))break;n++}if(n){pop(880);toast('+'+n);checkAch();hwRefresh(true)}}
-function hwBadge(){if(ovl()>1||gpuU()>1)return '!';const p=pickNext('hw');return p&&S.money>=icost(p)?'●':''}
+function hwBulk(g='hw'){let n=0;for(let i=0;i<500;i++){const p=pickNext(g);if(!p||S.money<icost(p))break;if(!ibuy(p,true))break;n++}if(n){pop(880);toast('+'+n);checkAch();hwRefresh(g,true)}}
+function hwBadge(g){if(g==='hw'?ovl()>1||gpuU()>1:CORD.some(id=>hwOpen(HC[id])&&isHot(id)))return '!';const p=pickNext(g);return p&&S.money>=icost(p)?'●':''}
+function tempRefresh(){const hot=[];for(const id of CORD){const el=$('#t_'+id),open=hwOpen(HC[id]);el.hidden=!open;if(!open)continue;const T=tempC(id),L=id==='ccpu'?95:HLIM[id];
+    el.querySelector('b').textContent=String(Math.round(T)).replace('-','−')+' / '+L+' °C';el.querySelector('u').style.width=c01((T+40)/(L+40))*100+'%';const h=isHot(id);el.classList.toggle('bad',h);el.classList.toggle('hot',!h&&T>L-10);if(h)hot.push(t('hwN')[id])}
+  const w=$('#coolWarn');w.hidden=!hot.length;w.textContent=hot.length?t('hotW',hot.join(', ')):''}
 /* ---------- ручной разгон ---------- */
-function ocHud(){const ms=S.moc||0,sf=ocSafe();$('#ocV').textContent=(ms>0?'+':ms<0?'−':'±')+Math.abs(2*ms)+'%';$('#ocS').textContent=t('ocSafe','+'+2*sf+'%');
-  const ob=$('#ocBox');ob.classList.toggle('warn',ms===sf);ob.classList.toggle('bad',ms>sf);$('#ocUp').disabled=ms>=ocMax();$('#ocDn').disabled=ms<=OCMIN}
+function ocHud(){const ms=S.moc||0,h=ocF()**3;$('#ocV').textContent=(ms>0?'+':ms<0?'−':'±')+Math.abs(2*ms)+'%';$('#ocS').textContent=t('ocHeat',fx(h,h<10?2:1));
+  const ob=$('#ocBox');ob.classList.toggle('warn',R.T>85&&!R.thr);ob.classList.toggle('bad',R.thr||isHot('cvrm'));$('#ocDn').disabled=ms<=OCMIN}
+/* удержание кнопки разгона повторяет шаг */
+function ocHold(btn,d){let tm=0,iv=0;const stop=()=>{clearTimeout(tm);clearInterval(iv)};
+  btn.addEventListener('pointerdown',e=>{e.preventDefault();audio();ocStep(d);ocHud();stop();tm=setTimeout(()=>{iv=setInterval(()=>{ocStep(d);ocHud()},90)},380)});
+  for(const ev of ['pointerup','pointerleave','pointercancel'])btn.addEventListener(ev,stop);
+  btn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();ocStep(d);ocHud()}})}
 /* ---------- рекорд частоты кнопками ---------- */
 function recX(){REC.x=(REC.f/REC.fc-1)/(REC.H-1)}
 function recCrash(){REC.on=false;REC.val=0;REC.res='crash';REC.show=2.5;R.bsod=rebootT();S.cnt.bsod=(S.cnt.bsod||0)+1;toast(t('recCrash'));beep(180,.5,.08,'square');checkAch();renderTest(true)}
@@ -1477,7 +1602,7 @@ function recValidate(){if(!REC.on||REC.val>0)return;REC.val=1.4;pop(500);renderT
 function recValTick(dt){if(!(REC.val>0))return;REC.val-=dt;if(REC.val<=0){REC.val=0;const x=REC.x,pv=x<=1?.02+.5*x**3:.6+(x-1);if(Math.random()<pv)recCrash();else{recStop();renderTest(true)}}}
 /* ---------- коллекция железа ---------- */
 function renderHwCol(force){const box=$('#hwcol'),sig=JSON.stringify(S.hwTop)+HWORD.map(hm).join()+LG;if(!force&&box.dataset.sig===sig)return;box.dataset.sig=sig;const n=hwColN();
-  box.innerHTML=`<p class="gsum">${t('colHw',n,n)}</p>`+HWORD.map(id=>{const top=(S.hwTop||{})[id]||0;return `<p class="grp">${t('hwN')[id]} · ${top+1}/${HC[id].m.length}</p><div class="cgrid">${HC[id].m.map((x,i)=>`<div class="chip${i===hm(id)?' cur':''}${i<=top?'':' lock'}"><b>${i<=top?hwName(id,i):'???'}</b><small>${i<=top?hwDesc(id,i):''}</small></div>`).join('')}</div>`}).join('')}
+  box.innerHTML=`<p class="gsum">${t('colHw',n,n)}</p>`+HWORD.concat(CORD).map(id=>{const top=(S.hwTop||{})[id]||0;return `<p class="grp">${t('hwN')[id]} · ${top+1}/${HC[id].m.length}</p><div class="cgrid">${HC[id].m.map((x,i)=>`<div class="chip${i===hm(id)?' cur':''}${i<=top?'':' lock'}"><b>${i<=top?hwName(id,i):'???'}</b><small>${i<=top?hwDesc(id,i):''}</small></div>`).join('')}</div>`}).join('')}
 
 /* ---------- язык ---------- */
 function applyLang(){LG=S.lang||((navigator.language||'en').slice(0,2)==='ru'?'ru':(navigator.language||'').slice(0,2)==='pl'?'pl':'en');document.documentElement.lang=LG;document.title=t('docTitle');
@@ -1503,10 +1628,11 @@ function sim(dt){
   const ov=ovl();if(ov>1){if(!R.ovlOn){R.ovlOn=true;S.cnt.ovl=1;if(R.t-R.ovlLast>20){R.ovlLast=R.t;toast(t('ovlT'));beep(220,.3,.06,'sawtooth')}checkAch()}
     if(R.bsod<=0&&Math.random()<.004*Math.min(5,ov)*(1-.8*tp('gstab'))*dt){R.bsod=rebootT();S.cnt.bsod=(S.cnt.bsod||0)+1;toast(t('bsodT'));beep(200,.6,.08,'square');checkAch()}}else R.ovlOn=false;
   if(gpuU()>1){if(!R.gpuoOn){R.gpuoOn=true;S.cnt.gpuo=1;toast(t('gpuoT'));checkAch()}}else R.gpuoOn=false;
-  {const sf=ocSafe();if((S.moc||0)>sf&&R.bsod<=0&&Math.random()<.015*(S.moc-sf)**1.5*dt){R.bsod=rebootT();S.cnt.bsod=(S.cnt.bsod||0)+1;S.moc=sf;toast(t('ocCrash'));beep(200,.6,.08,'square');checkAch()}}
+  for(const id of CORD){if(id==='ccpu'||!hwOpen(HC[id]))continue;const h=isHot(id);if(h&&!R.hotOn[id]){R.hotOn[id]=1;if(R.t-(R.hotLast[id]||-99)>20){R.hotLast[id]=R.t;toast(t('hotT',t('hwN')[id]))}}else if(!h)R.hotOn[id]=0}
+  if(R.hotOn.cram&&R.bsod<=0&&Math.random()<.01*dt){R.bsod=rebootT();S.cnt.bsod=(S.cnt.bsod||0)+1;toast(t('bsodT'));beep(200,.6,.08,'square');checkAch()}
   histAcc+=dt;if(histAcc>=.25){histAcc=0;R.hist.push(R.load);if(R.hist.length>60)R.hist.shift()}
   if(!calm)R.fan+=dt*(4+26*Math.max(R.load,.15));
-  if(lv('buyer')&&S.autoOn){R.aacc+=dt;if(R.aacc>=4/lv('buyer')){R.aacc=0;const p=pickNext('all');if(p&&S.money>=icost(p)){ibuy(p,true);if(isM(p))hwSig=''}}}
+  if(lv('buyer')&&S.autoOn){R.aacc+=dt;if(R.aacc>=4/lv('buyer')){R.aacc=0;const p=pickNext('all');if(p&&S.money>=icost(p)){ibuy(p,true);if(isM(p)){hwSigs.hw='';hwSigs.cool=''}}}}
   bmTick(dt);recTick(dt);
 }
 function hud(){const T=R.T,f=clk(),q=Q();
@@ -1532,10 +1658,10 @@ $('#turbo').addEventListener('click',turboPress);
 document.querySelector('.shop').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;audio();
   if(b.dataset.tab)setTab(b.dataset.tab);
   else if(b.dataset.buy){const p=allParts().find(x=>x.id===b.dataset.buy);if(p&&buy(p)){refresh();if(p.id==='turbo'||p.id==='bg'||p.id==='buyer')build()}}
-  else if(b.dataset.hwm){if(buyModel(b.dataset.hwm))hwRefresh(true)}
-  else if(b.dataset.hwt){const tt=HTI[b.dataset.hwt];if(tt&&buyT(tt))hwRefresh(false)}
-  else if(b.dataset.hwf){S.hwTab=b.dataset.hwf;hwRefresh(true)}
-  else if(b.id==='hwBulk')hwBulk();
+  else if(b.dataset.hwm){const g=CORD.includes(b.dataset.hwm)?'cool':'hw';if(buyModel(b.dataset.hwm))hwRefresh(g,true)}
+  else if(b.dataset.hwt){const tt=HTI[b.dataset.hwt];if(tt&&buyT(tt))hwRefresh(CORD.includes(tt.c)?'cool':'hw',false)}
+  else if(b.dataset.hwf){const g=b.dataset.g;S[GRP[g].tab]=b.dataset.hwf;hwRefresh(g,true)}
+  else if(b.id==='hwBulk')hwBulk('hw');else if(b.id==='coolBulk')hwBulk('cool');
   else if(b.id==='recUp')recUp();else if(b.id==='recDn')recDn();else if(b.id==='recV')recValidate();
   else if(b.dataset.n!==undefined&&b.closest('.bar')){S.buy=+b.dataset.n;build()}
   else if(b.id==='bulk')bulkRun();
@@ -1548,7 +1674,7 @@ document.querySelector('.shop').addEventListener('click',e=>{const b=e.target.cl
   else if(b.id==='snd'){S.snd=!S.snd;$('#snd').textContent=S.snd?t('sndOn'):t('sndOff');if(S.snd)audio();save()}
   else if(b.id==='reset'){if(performance.now()-(R.rsA||0)<3000){try{localStorage.removeItem(KEY)}catch(e){}S=fresh();S.lang=LG;Object.assign(R,{load:0,T:30,tOn:0,tCd:0,bsod:0});applyLang();setTab('build');save()}else{R.rsA=performance.now();toast(t('resetQ'))}}
 });
-$('#ocUp').addEventListener('click',()=>{audio();ocStep(1);ocHud()});$('#ocDn').addEventListener('click',()=>{audio();ocStep(-1);ocHud()});
+ocHold($('#ocUp'),1);ocHold($('#ocDn'),-1);
 $('#slAgain').addEventListener('click',()=>{$('#slip').hidden=true;duel(BM.l)});$('#slOk').addEventListener('click',()=>{$('#slip').hidden=true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});window.addEventListener('beforeunload',save);
 new ResizeObserver(resize).observe(cv);

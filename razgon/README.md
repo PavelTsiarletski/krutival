@@ -12,12 +12,17 @@ You start with an Intel 4004 from a 1971 calculator at 740 kHz, load it by click
 - A monitor with a task manager: clock, temperature, load bar, per-core load, a load graph and installed software
 
 **Upgrades**
-- 33 CPU upgrades: multiplier, core voltage, a faster crystal, base clock, zero wait states, a maths coprocessor, power stages, LLC, modded BIOS, lapping, binning, delidding, cache, Precision Boost Overdrive, a second socket, fast interconnect, plus software (assembly, an optimising compiler, vector instructions, SMT, a task scheduler, photonics, reversible computing)
-- Cooling grows from thermal paste and a clip-on fan to a tower cooler, an AIO, a custom loop, a chiller, dry ice, liquid nitrogen and liquid helium, each drawn on the bench with fans, tubes, frost and fog
+- 24 CPU upgrades: multiplier, core voltage, a faster crystal, base clock, zero wait states, a maths coprocessor, power stages, LLC, modded BIOS, lapping, binning, delidding, cache, Precision Boost Overdrive, a second socket, fast interconnect, plus software (assembly, an optimising compiler, vector instructions, SMT, a task scheduler, photonics, reversible computing)
 - Turbo mode: ×3 income for a few seconds
 
 **Manual overclock**
-- Minus and plus buttons (or the − and + keys) shift the clock in 2% steps. Each step adds speed and heat. Cooling and the motherboard set the safe limit; past it the system can blue-screen, and the BIOS rolls the overclock back
+- Minus and plus buttons (or the − and + keys, or hold the button) shift the clock in 2% steps with no cap. Heat and power draw grow with the cube of the clock, so temperature, the VRM and the power supply are the only limits
+
+**Cooling**
+- A separate tab with its own lines for the CPU, graphics card, memory, board power stages (VRM) and storage, each with its own upgrades
+- CPU cooling goes from paste and a heatsink through a fan, a tower, an AIO, a custom loop, a chiller, dry ice, liquid nitrogen and liquid helium to laser cooling, a Bose–Einstein condensate and a heat dump into a black hole
+- Every component has a temperature: newer hardware and its overclock run hotter, and the cooling has to keep up. Above the limit (GPU 90 °C, memory 85 °C, VRM 110 °C, SSD 75 °C) it throttles and income drops
+- Water blocks, an LN2 pot on the GPU, RAM fans, a VRM fan and M.2 heatsinks show up on the bench
 
 **Hardware**
 - Ten more components, each upgraded on its own, with real models: graphics card (from text output and the IBM MDA to the RTX 5090, B200 and a GB200 NVL72 rack), memory (Intel 1103 to DDR5, HBM3e and 11.6 PB of supercomputer RAM), motherboard (a breadboard, the Abit BH6, ROG boards, the Cerebras WSE-3), storage (paper tape, cassettes, floppies, the ST-412, Raptor, X25-M, Crucial T705, a 5D crystal, DNA), case, keyboard and mouse, internet (an acoustic coupler to the MAREA cable), power supply and mains (an old socket to three-phase, a substation, a nuclear plant, a Dyson sphere)
@@ -39,7 +44,7 @@ You start with an Intel 4004 from a 1971 calculator at 740 kHz, load it by click
 **Progression**
 - Collection: every chip you pass gives +3% income, every hardware model +1%
 - New build: start over for XP, +5% income each
-- 70 awards, each +2% income
+- 75 awards, each +2% income
 - Pacing tuned by simulation to about 10 seconds per purchase
 
 Progress is saved in `localStorage`.
