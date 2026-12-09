@@ -16,7 +16,7 @@ You start with a 2.5 hp chainsaw engine on a bicycle, rev it by clicking (or Spa
 - Detailed exhaust that glows with exhaust gas temperature, plus flames, backfire rings and shock diamonds
 - Wear and breakdowns: the engine wears faster on the limiter and on nitrous, loses power, and eventually throws a rod or blows a gasket. Service or repair it, or let a well-equipped mechanic do it
 - Sound follows the engine type: V8 burble, diesel clatter, turbo whistle and blow-off, supercharger whine, e-motor hum, a choir of cylinders on the W16/V16/W44
-- Helpers: gas pedal, heavy foot, Thermo Control, garage mechanic, auto-nitrous with endless nitrous at the top level, and a parts buyer who keeps buying the cheapest upgrade (follows the Auto button)
+- Helpers: gas pedal, heavy foot, Thermo Control, garage mechanic, auto-nitrous with endless nitrous at the top level, and a parts buyer who keeps buying the cheapest upgrade (follows the Auto button), and an auto-tuner that writes the ignition map by itself, more precisely with every level, perfect forever at level 5
 
 **Engine factory**
 - A factory tab with six assembly lines for classic giants that are too weak for the main track: an R28 aircraft radial, a tank V12, a Deltic 18, a locomotive V16, a mining-truck V20 and a gas V20 genset
@@ -28,7 +28,7 @@ You start with a 2.5 hp chainsaw engine on a bicycle, rev it by clicking (or Spa
 - New era: a second rebuild layer on the W64. It wipes money, engines, parts, garage, factory, XP and skills and pays stars by the highest warp core power reached. Stars add income and buy 11 permanent perks: star income, a launch pad (start on a later engine), autopilot, memory (keep skills), double XP, faster factory, more blueprints, gold rush, master class, spaceport and night shift
 - Engine mastery: every engine levels up to 10 while it runs, faster at high revs. Each level adds income, level 5 makes that engine's parts 20% cheaper, level 10 doubles its garage bonus. Mastery survives rebuilds and eras
 - Golden crankshaft: now and then it pops up over the engine. Click it for a ×7 gold rush, a bag of cash, blueprints, ×10 mastery or a fresh engine
-- Dyno tuning: dial in the mixture and ignition advance in five pulls. Hints tell you rich or lean, knock or late; the best pull adds up to +60% power for 5 minutes
+- Dyno tuning: dial in the mixture and ignition advance in five pulls. Hints tell you rich or lean, knock or late; the best pull adds up to +60% power for 5 minutes. The auto-tuner helper takes this over
 
 **Car and track**
 - Every engine sits in its own vehicle: motorized bicycle, moped, ride-on mower, go-kart, motorbikes, microcar, hatchbacks, estate, coupe, rally sedan, pickup, muscle cars, supercars, hypercars, Pro Stock, Pro Mod, dragsters, a pulling tractor, a land speed streamliner, a mining haul truck, a locomotive, an anti-gravity racer, a rocket streamliner and a warp racer

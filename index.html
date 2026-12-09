@@ -448,7 +448,8 @@ const AUTO=[
   /* автонитро: 1 — жмёт закись само, 2–4 — короче перезарядка, 5 — закись не кончается */
   {id:'anos',b:2e9,g:5000,k:'anos',max:5},
   /* снабженец: сам покупает самый дешёвый апгрейд, слушается кнопки «Авто» */
-  {id:'buyer',b:5e4,g:40,k:'buyer',max:4}
+  {id:'buyer',b:5e4,g:40,k:'buyer',max:4},
+  {id:'tuner',b:1e7,g:1000,k:'tuner',max:5}
 ];
 /* шасси: прокачка тачки под текущим мотором. Мощности не прибавляют, зато ускоряют разгон и заезды */
 const CH=[
@@ -572,6 +573,7 @@ const ICON={
   mag:'<rect x="8" y="10" width="16" height="16" rx="3"/><path d="M12 10V5M16 10V3M20 10V5"/><path d="M15 14l-2 4h4l-2 4"/>',
   diff:'<circle cx="16" cy="16" r="6"/><path d="M2 16h8M22 16h8"/><path d="M16 4v6M16 22v6"/>',
   drive:'<path d="M3 16h26"/><circle cx="7" cy="16" r="3"/><circle cx="25" cy="16" r="3"/><path d="M12 12l4 8M16 12l4 8"/>',
+  tuner:'<rect x="5" y="6" width="22" height="15" rx="2"/><path d="M2 25h28"/><path d="M8 17l4-4 3 2 5-6 4 3"/>',
   buyer:'<path d="M4 6h4l3 14h14l3-10H10"/><circle cx="13" cy="25" r="2"/><circle cx="23" cy="25" r="2"/>',
   airbox:'<rect x="4" y="9" width="20" height="14" rx="3"/><path d="M24 13h5v6h-5"/><path d="M8 13h12M8 17h12"/>',
   knock:'<circle cx="16" cy="18" r="7"/><path d="M16 11V4M12 4h8"/><path d="M4 18h2M26 18h2"/>',
@@ -998,6 +1000,7 @@ ru:{tbody:["Дроссель 90 мм","Большая заслонка: мото
   mag:["Магнето","Зажигание без аккумулятора, как у драгстеров: искра на любых оборотах","Магнето крутится, свечи жарят в полную."],
   diff:["Блокировка дифференциала","Оба ведущих колеса тянут вместе, меньше пробуксовка на старте","Дифференциал заблокирован."],
   drive:["Облегчённая трансмиссия","Карданы и полуоси из карбона: меньше потерь от мотора до колёс","Трансмиссия облегчена, до колёс доходит больше."],
+  tuner:["Автонастройщик","Ноутбук на ЭБУ сам гоняет замеры и пишет карту, как только старая слетела. С каждым уровнем точнее, на последнем карта идеальная навсегда","Автонастройщик подключён. Карта пишется сама."],
   buyer:["Снабженец","Сам покупает самый дешёвый апгрейд, свап не трогает. Слушается кнопки «Авто»","Снабженец на складе. Деньги без дела лежать не будут."]},
 en:{tbody:["90 mm throttle body","A bigger butterfly: the engine breathes more air","New throttle body. The engine takes a deep breath."],
   pulley:["Underdrive pulleys","Accessories spin easier, less power lost to the alternator and water pump","Light pulleys on, the engine revs more eagerly."],
@@ -1013,6 +1016,7 @@ en:{tbody:["90 mm throttle body","A bigger butterfly: the engine breathes more a
   mag:["Magneto","Battery-free ignition like a dragster: spark at any rpm","Magneto spinning, the plugs are on fire."],
   diff:["Locking differential","Both driven wheels pull together, less wheelspin at launch","Diff locked."],
   drive:["Lightweight driveline","Carbon driveshafts and axles: less loss between engine and wheels","Driveline lightened, more power reaches the wheels."],
+  tuner:["Auto-tuner","A laptop on the ECU does the pulls and writes a new map as soon as the old one wears off. Every level is more precise, the last one keeps a perfect map forever","Auto-tuner connected. The map writes itself."],
   buyer:["Parts buyer","Buys the cheapest upgrade by himself, never the swap. Follows the Auto button","The parts buyer is in. Money won't sit idle."]},
 pl:{tbody:["Przepustnica 90 mm","Większa przepustnica: silnik łapie więcej powietrza","Nowa przepustnica. Silnik oddycha pełną piersią."],
   pulley:["Lekkie koła pasowe","Osprzęt kręci się lżej, mniej mocy ucieka na alternator i pompę","Lekkie koła pasowe, silnik chętniej wchodzi na obroty."],
@@ -1028,11 +1032,12 @@ pl:{tbody:["Przepustnica 90 mm","Większa przepustnica: silnik łapie więcej po
   mag:["Iskrownik","Zapłon bez akumulatora jak w dragsterze: iskra na każdych obrotach","Iskrownik kręci się, świece walą pełną mocą."],
   diff:["Blokada mechanizmu różnicowego","Oba koła napędowe ciągną razem, mniej buksowania na starcie","Dyfer zablokowany."],
   drive:["Lekki układ napędowy","Wały i półosie z karbonu: mniej strat między silnikiem a kołami","Napęd odchudzony, do kół dociera więcej."],
+  tuner:["Autotuner","Laptop na sterowniku sam robi pomiary i zapisuje mapę, gdy stara wygaśnie. Każdy poziom dokładniejszy, na ostatnim mapa idealna na zawsze","Autotuner podłączony. Mapa zapisuje się sama."],
   buyer:["Zaopatrzeniowiec","Sam kupuje najtańsze ulepszenie, swapu nie rusza. Słucha przycisku Auto","Zaopatrzeniowiec w magazynie. Pieniądze nie będą leżeć bezczynnie."]}};
 const E2={
-ru:{effWr:p=>`Износ медленнее на ${p}%`,effWr0:'Мотор изнашивается как обычно',effBuyer:x=>`Покупает раз в ${x} с`,effBuyerOff:'Выключен кнопкой «Авто»',effBuyer0:'Будет покупать сам',effDiff:p=>`Сцепление +${p}%`,effDrive:p=>`КПД трансмиссии ${p}%`},
-en:{effWr:p=>`Wears ${p}% slower`,effWr0:'Normal wear',effBuyer:x=>`Buys every ${x}s`,effBuyerOff:'Switched off with the Auto button',effBuyer0:'Will buy by himself',effDiff:p=>`Grip +${p}%`,effDrive:p=>`Driveline efficiency ${p}%`},
-pl:{effWr:p=>`Zużycie wolniejsze o ${p}%`,effWr0:'Normalne zużycie',effBuyer:x=>`Kupuje co ${x} s`,effBuyerOff:'Wyłączony przyciskiem Auto',effBuyer0:'Będzie kupował sam',effDiff:p=>`Przyczepność +${p}%`,effDrive:p=>`Sprawność napędu ${p}%`}};
+ru:{effTune0:'Будет сам писать карту зажигания',effTune:(a,b)=>`Пишет карту на +${a}%, следующий уровень +${b}%`,effTune5:'Идеальная карта: +60% мощности всегда',tuneAutoB:p=>`Карта +${p}% · подкрутить руками`,tunePerf:'Идеальная карта +60%',effWr:p=>`Износ медленнее на ${p}%`,effWr0:'Мотор изнашивается как обычно',effBuyer:x=>`Покупает раз в ${x} с`,effBuyerOff:'Выключен кнопкой «Авто»',effBuyer0:'Будет покупать сам',effDiff:p=>`Сцепление +${p}%`,effDrive:p=>`КПД трансмиссии ${p}%`},
+en:{effTune0:'Will write the ignition map by itself',effTune:(a,b)=>`Writes a +${a}% map, next level +${b}%`,effTune5:'Perfect map: +60% power, always',tuneAutoB:p=>`Map +${p}% · tweak by hand`,tunePerf:'Perfect map +60%',effWr:p=>`Wears ${p}% slower`,effWr0:'Normal wear',effBuyer:x=>`Buys every ${x}s`,effBuyerOff:'Switched off with the Auto button',effBuyer0:'Will buy by himself',effDiff:p=>`Grip +${p}%`,effDrive:p=>`Driveline efficiency ${p}%`},
+pl:{effTune0:'Będzie sam zapisywał mapę zapłonu',effTune:(a,b)=>`Zapisuje mapę +${a}%, następny poziom +${b}%`,effTune5:'Idealna mapa: +60% mocy zawsze',tuneAutoB:p=>`Mapa +${p}% · popraw ręcznie`,tunePerf:'Idealna mapa +60%',effWr:p=>`Zużycie wolniejsze o ${p}%`,effWr0:'Normalne zużycie',effBuyer:x=>`Kupuje co ${x} s`,effBuyerOff:'Wyłączony przyciskiem Auto',effBuyer0:'Będzie kupował sam',effDiff:p=>`Przyczepność +${p}%`,effDrive:p=>`Sprawność napędu ${p}%`}};
 for(const k of ['ru','en','pl']){Object.assign(L[k].p,P2[k]);Object.assign(L[k],E2[k])}}
 /* тексты третьей пачки: запчасти для гигантов и фантастики */
 {const P3={
@@ -1350,7 +1355,7 @@ function toggleAuto(){if(!lv('auto'))return;S.autoOn=!S.autoOn;R.hold=false;R.th
 const needOf=p=>((p.k==='legs'||p.k==='thermo')&&!lv('auto'))||(p.k==='anos'&&!lv('nitro'));
 const NOS_U=PARTS.find(p=>p.id==='nitro').u;
 const autoList=()=>AUTO.filter(a=>a.id!=='anos'||S.stage>=NOS_U||lv('anos')>0);
-const POS={coils:[450,96],port:[450,140],valves:[450,150],oilc:[110,221],meth:[272,450],shine:[450,78],fuel:[316,452],als:[846,440],itb:[450,16],dry:[107,296],blower:[450,13],mech:[50,96],plugs:[450,150],intake:[250,40],rad:[50,300],exhaust:[846,440],inj:[450,140],nitro:[710,488],anos:[650,470],tbody:[400,36],airbox:[300,34],knock:[440,250],tc2:[860,96],xhead:[450,300],plasma:[450,150],trap:[450,140],qecu:[143,449],dark:[317,453],pulley:[220,338],studs:[450,121],crank:[450,338],damper:[220,338],bov:[700,92],ceramic:[640,150],wgate:[760,140],wire:[450,112],ice:[230,488],sleeves:[450,230],mag:[700,90],diff:[450,220],drive:[450,220],buyer:[60,120],cams:[450,98],forged:[450,230],ecu:[143,448],stroker:[450,338],rods:[450,300],thermo:[50,300],legs:[450,20]};
+const POS={tuner:[372,446],coils:[450,96],port:[450,140],valves:[450,150],oilc:[110,221],meth:[272,450],shine:[450,78],fuel:[316,452],als:[846,440],itb:[450,16],dry:[107,296],blower:[450,13],mech:[50,96],plugs:[450,150],intake:[250,40],rad:[50,300],exhaust:[846,440],inj:[450,140],nitro:[710,488],anos:[650,470],tbody:[400,36],airbox:[300,34],knock:[440,250],tc2:[860,96],xhead:[450,300],plasma:[450,150],trap:[450,140],qecu:[143,449],dark:[317,453],pulley:[220,338],studs:[450,121],crank:[450,338],damper:[220,338],bov:[700,92],ceramic:[640,150],wgate:[760,140],wire:[450,112],ice:[230,488],sleeves:[450,230],mag:[700,90],diff:[450,220],drive:[450,220],buyer:[60,120],cams:[450,98],forged:[450,230],ecu:[143,448],stroker:[450,338],rods:[450,300],thermo:[50,300],legs:[450,20]};
 function buy(id){
   const p=ALL.find(q=>q.id===id);if(!p||!room(p))return;
   if(needOf(p))return;
@@ -1612,6 +1617,13 @@ function draw(){
     c.fillStyle='#c9ced3';c.fillRect(mx2+6,my2-5,8,6);
     c.fillStyle='rgba(255,255,255,.35)';rr(mx2+4,my2+6,4,30,2);c.fill();
   }
+  if(lv('tuner')){const tl=Math.min(5,lv('tuner')),lx=350,ly=438,q=S.tuneQ||0;
+    c.strokeStyle='#1b1d20';c.lineWidth=2;c.beginPath();c.moveTo(174,452);c.quadraticCurveTo(260,486,lx,ly+26);c.stroke();
+    c.fillStyle='#2b3036';rr(lx-2,ly+24,56,6,2);c.fill();c.fillStyle='#14161a';rr(lx+2,ly-6,48,32,3);c.fill();
+    c.fillStyle=tl>=5?'#0f2a1a':'#0e1520';rr(lx+5,ly-3,42,26,2);c.fill();
+    c.strokeStyle=tl>=5?'#3fe06b':R.tuneFx>0?'#ffcf33':'#5cb6ff';c.lineWidth=1.5;c.beginPath();
+    for(let i=0;i<=20;i++){const u=i/20,y=ly+19-17*(1-((u-.8)/.8)**2)*(.55+.45*q)+(tl<5&&!dead?Math.sin(R.t*9+i)*1.2*(1-q):0);if(i)c.lineTo(lx+7+u*38,y);else c.moveTo(lx+7,y)}c.stroke();
+    for(let i=0;i<tl;i++)circ(lx+9+i*7,ly+27,1.6,'#3fe06b')}
   if(lv('fuel')||lv('dark')){
     const ft=Math.max(1,tier('fuel')),fx2=300,fy2=436,fc=['','#c4241b','#2f62c9','#7b4bd6','#e0b84a'][ft];
     c.fillStyle='#1b1d20';c.fillRect(fx2+5,fy2-7,13,7);c.fillStyle='#d5d9de';c.fillRect(fx2+24,fy2-6,7,6);
@@ -2630,7 +2642,7 @@ function goldClick(){
 
 /* ---------- карта зажигания на диностенде: подбери смесь и угол, лучший замер работает 5 минут ---------- */
 const TU={on:false};
-function tuneOpen(){if(S.tuneT>0||S.brk||RC.on)return;Object.assign(TU,{on:true,a:rnd(11.8,13.6),d:rnd(14,34),n:5,best:0,log:[]});
+function tuneOpen(){if((S.tuneT>0&&!(lv('tuner')&&lv('tuner')<5))||S.brk||RC.on)return;Object.assign(TU,{on:true,a:rnd(11.8,13.6),d:rnd(14,34),n:5,best:0,log:[]});
   $('#tafr').value=13;$('#tadv').value=20;$('#tune').hidden=false;renderTune()}
 function tuneQ(afr,adv){return Math.exp(-(((afr-TU.a)/.7)**2)-(((adv-TU.d)/5)**2))}
 function tunePull(){
@@ -2642,11 +2654,19 @@ function tunePull(){
   if(TU.n<=0)tuneSave();else renderTune();
 }
 function tuneSave(){if(!TU.on)return;TU.on=false;$('#tune').hidden=true;if(TU.best<=.01){renderTune();return}
-  const b=dynoState();S.tuneQ=TU.best;S.tuneT=300;S.cnt.tune=(S.cnt.tune||0)+1;if(TU.best>=.98)S.cnt.tune1=1;
+  const b=dynoState();S.tuneQ=Math.max(TU.best,S.tuneT>0?S.tuneQ||0:0);S.tuneT=300;S.cnt.tune=(S.cnt.tune||0)+1;if(TU.best>=.98)S.cnt.tune1=1;
   toast(t('tuneT',Math.round(60*TU.best)));dynoAfter(b);checkAch();save();renderTune()}
 function tuneCancel(){TU.on=false;$('#tune').hidden=true;renderTune()}
-function tuneTick(dt){if(S.tuneT>0){S.tuneT=Math.max(0,S.tuneT-dt);if(S.tuneT<=0){S.tuneQ=0;toast(t('tuneEnd'));drawDyno()}}
-  const b=$('#tuneb');if(b){const on=S.tuneT>0,s=Math.ceil(S.tuneT||0);b.textContent=on?t('tuneOn',Math.round(60*S.tuneQ),Math.floor(s/60)+':'+String(s%60).padStart(2,'0')):t('tuneB');b.disabled=on||TU.on||!!S.brk||RC.on;b.classList.toggle('on',on)}}
+/* автонастройщик: точность карты по уровням, на 5-м идеальная */
+const TQ=[0,.5,.7,.85,.95,1];
+function tuneTick(dt){
+  const al=Math.min(5,lv('tuner')),aq=TQ[al];
+  if(S.tuneT>0){S.tuneT=Math.max(0,S.tuneT-dt);if(S.tuneT<=0){S.tuneQ=0;if(!al){toast(t('tuneEnd'));drawDyno()}}}
+  if(al&&!S.brk&&!TU.on&&(S.tuneT<=0||(S.tuneQ||0)<aq-1e-9||al>=5)){const b=dynoState(),up=S.tuneT<=0||(S.tuneQ||0)<aq-1e-9;S.tuneQ=Math.max(aq,S.tuneT>0?S.tuneQ||0:0);S.tuneT=300;if(up){dynoAfter(b);R.tuneFx=1}}
+  R.tuneFx=Math.max(0,(R.tuneFx||0)-dt);
+  const b=$('#tuneb');if(b){const on=S.tuneT>0,s=Math.ceil(S.tuneT||0),pc=Math.round(60*(S.tuneQ||0));
+    b.textContent=al>=5?t('tunePerf'):al&&on?t('tuneAutoB',pc):on?t('tuneOn',pc,Math.floor(s/60)+':'+String(s%60).padStart(2,'0')):t('tuneB');
+    b.disabled=(on&&!(al&&al<5&&(S.tuneQ||0)<.995))||TU.on||!!S.brk||RC.on;b.classList.toggle('on',on)}}
 function renderTune(){
   $('#tafrv').textContent=fx(+$('#tafr').value);$('#tadvv').textContent=(+$('#tadv').value).toString().replace('.',L[LG].dec)+'°';
   $('#tpull').textContent=t('tunePull',TU.n||0);$('#tpull').disabled=!TU.on||TU.n<=0;$('#tsave').disabled=!TU.on||TU.best<=.01;
@@ -2669,7 +2689,7 @@ function applyStart(era){
   if(k0>0){S.stage=k0;for(const p of PARTS.concat(CH))S.lv[p.id]=k0<=p.u?0:Math.min(p.per*(k0-p.u),p.mx||1e9);
     if(era){for(let i=0;i<k0;i++)S.gar[i]=1;S.etop=Math.max(S.etop||0,k0)}}
 }
-function autoPerk(){if(pk('auto'))Object.assign(S.lv,{auto:20,legs:Math.max(lv('legs'),30),thermo:1,mech:5,buyer:4,anos:5})}
+function autoPerk(){if(pk('auto'))Object.assign(S.lv,{auto:20,legs:Math.max(lv('legs'),30),thermo:1,mech:5,buyer:4,anos:5,tuner:5})}
 function newEra(){
   const g=eraGain();if(g<1)return;
   const kp=pk('keep'),F=S.fac||{units:0};
@@ -2821,6 +2841,7 @@ function eff(p){
     case 'ch':{const o=R.cv||curV();switch(p.id){case 'tires':return t('effTires',o.mu);case 'gbox':return t('effGbox',o.n,o.sh,o.Q.g>=1);case 'diet':return t('effDiet',o.m);
       case 'susp':return t('effSusp',Math.round(o.Q.s*70));case 'aero':return t('effAero',o.cd,o.df);case 'launch':return t('effLaunch',(Math.round(o.rl*o.lr/100)*100).toLocaleString(L[LG].loc));case 'diff':return t('effDiff',Math.round(o.Q.f*15));case 'drive':return t('effDrive',Math.round(o.eta*100))}return ''}
     case 'wr':return l?t('effWr',Math.round((1-1/(1+.05*l))*100)):t('effWr0');
+    case 'tuner':return !l?t('effTune0'):l>=5?t('effTune5'):t('effTune',Math.round(60*TQ[l]),Math.round(60*TQ[l+1]));
     case 'buyer':return !l?t('effBuyer0'):!S.autoOn?t('effBuyerOff'):t('effBuyer',fx([0,4,2,1,.25][Math.min(4,l)]));
     case 'shine':return l?t('effShine',4*l):t('effShine0');
     case 'cool':return l?t('effCool',fx(coolK()/.12)):t('effCool0');
