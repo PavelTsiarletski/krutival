@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overclock It</title>
+<meta name="description" content="Idle clicker about overclocking: from the Intel 4004 in a 1971 calculator to the fastest supercomputer and beyond. 30 chips with real numbers, coolers from paste to liquid helium, pi duels, frequency records, blue screens.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE   occasion: an idle game for people who once pushed a Celeron from 300 to 450
+   IDEA    an open test bench: a bare motherboard, a cooler that grows from a clip-on fan to a pot of liquid helium, a monitor with a task manager
+   PICTURE the live bench: chip, cooler, memory, power stages, fans, fog, and the monitor with per-core load
+   COLOUR  bench graphite #0e1215, solder-mask green #19c37d field, signal cyan #2ee6ff, heat orange #ff7a3c
+   TYPE    Unbounded for figures and badges, Manrope for text, JetBrains Mono for readouts
+   LAYOUT  laptop: bench + gauges left, upgrade shop right; phone: header, bench, gauges, load button, shop */
+:root{color-scheme:dark;--bg:#0e1215;--pan:#151b20;--pan2:#1b232a;--line:#2a343d;--ink:#e8f0f2;--mute:#9aa8b3;--acc:#19c37d;--cy:#2ee6ff;--hot:#ff7a3c;--yel:#ffd23f;--bad:#ff4d4d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;display:grid;grid-template-rows:auto minmax(0,1fr)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.disp{font-family:Unbounded,Manrope,sans-serif;font-weight:800}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+[hidden]{display:none!important}
+.top{background:var(--acc);color:#04130b;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;padding:10px max(2vw,16px);z-index:5}
+.brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.brand h1{margin:0;font-size:clamp(22px,2.6vw,32px);line-height:1.05;letter-spacing:-.02em}
+.brand span{font-size:15px;font-weight:800;opacity:.85}
+.wallet{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.money{font-size:clamp(24px,3vw,38px);line-height:1}
+.rate{font-size:15px;font-weight:800;opacity:.9}
+.wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(340px,1fr);min-height:0}
+.stage{display:flex;flex-direction:column;gap:10px;padding:14px max(1.4vw,14px);min-height:0;overflow:auto}
+.fig{position:relative;margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0a0d10;aspect-ratio:900/520;flex:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.fig canvas{display:block;width:100%;height:100%;cursor:pointer}
+.toasts{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:6px;pointer-events:none;max-width:70%}
+.toast{background:rgba(10,14,17,.92);border-left:3px solid var(--acc);padding:6px 10px;border-radius:6px;font-size:13.5px;font-weight:700;animation:tin .25s ease-out}
+@keyframes tin{from{opacity:0;transform:translateY(-6px)}}
+.hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);margin:0;background:rgba(10,14,17,.85);padding:5px 12px;border-radius:999px;font-size:13px;color:var(--mute);pointer-events:none;white-space:nowrap}
+.slip{position:absolute;inset:0;display:grid;place-items:center;background:rgba(6,9,11,.72)}
+.slip .card{width:min(92%,420px);display:flex;flex-direction:column;gap:8px}
+.slip h3{margin:0;font-size:22px}
+.slip h3.win{color:var(--acc)}.slip h3.lose{color:var(--bad)}
+.slip table{width:100%;border-collapse:collapse;font-size:14px}
+.slip td{padding:3px 0;border-bottom:1px solid var(--line)}.slip td:last-child{text-align:right;font-family:"JetBrains Mono",monospace}
+.slip .pz{margin:0;font-weight:800;color:var(--yel)}
+.slip .row2{display:flex;gap:8px}.slip .row2 button{flex:1}
+.hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.g{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.g small{display:block;font-size:12px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.g b{font-family:"JetBrains Mono",monospace;font-size:clamp(16px,1.6vw,21px);font-weight:700}
+.g i{display:block;height:4px;border-radius:2px;background:#0b0f12;margin-top:5px;overflow:hidden}.g i u{display:block;height:100%;width:0;background:var(--acc)}
+.g.hot b{color:var(--hot)}.g.cold b{color:var(--cy)}.g.crit b{color:var(--bad)}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.gas{height:64px;border:0;border-radius:12px;background:var(--acc);color:#04130b;font-size:20px;box-shadow:0 4px 0 #0d7a4c}
+.gas:active,.gas.on{transform:translateY(3px);box-shadow:0 1px 0 #0d7a4c}
+.nos{height:64px;min-width:150px;border:1px solid #2d5a7a;border-radius:12px;background:#10202c;color:var(--cy);font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;padding:0 14px}
+.nos small{font-size:12px;color:var(--mute);font-weight:700}
+.nos:disabled{opacity:.5;cursor:default}
+.nos.on{background:var(--cy);color:#03141a}.nos.on small{color:#03141a}
+.facts{margin:0;font-size:13.5px;color:var(--mute);line-height:1.45}
+.facts b{color:var(--ink)}
+.stats{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13.5px;color:var(--mute)}.stats b{color:var(--ink)}
+.shop{background:var(--pan);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:10px;padding:12px max(1.2vw,12px);min-height:0;overflow:auto}
+.shop>*{flex-shrink:0}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto;flex:none;scrollbar-width:none}
+.tabs button{border:0;background:none;padding:10px 12px;font-weight:800;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+.tabs b{color:var(--acc);font-size:12px;margin-left:4px}
+.tabp{display:flex;flex-direction:column;gap:10px}
+.card{background:var(--pan2);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.card h3{margin:0 0 2px;font-size:16px}.card p{margin:0;font-size:13.5px;color:var(--mute);line-height:1.4}
+.card.next{border-color:#1f5a3f;background:linear-gradient(90deg,#132a20,var(--pan2))}
+.card.rb{border-color:#3b3470;background:linear-gradient(90deg,#1c1a33,var(--pan2))}
+.buy{border:0;border-radius:10px;background:var(--acc);color:#04130b;font-weight:800;min-width:110px;height:48px;padding:0 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.buy small{font-size:11.5px;font-weight:700;opacity:.8}
+.buy:disabled{background:#26313a;color:#7d8a94;cursor:default}
+.ghost{border:1px solid var(--line);background:var(--pan2);border-radius:10px;padding:0 12px;height:40px;font-weight:700}
+.ghost[aria-pressed=true]{background:var(--acc);color:#04130b;border-color:var(--acc)}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bar .lbl{font-size:13px;color:var(--mute);margin-right:2px}
+.grp{margin:6px 0 0;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;font-weight:800}
+.rows{display:flex;flex-direction:column;gap:6px}
+.row{background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center}
+.row.lock{opacity:.55}.row.max .buy{background:#1f3a2c;color:var(--acc)}
+.row svg{width:38px;height:38px;fill:none;stroke:var(--cy);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;background:#0f1519;border-radius:9px;padding:5px}
+.row b{font-size:14.5px}.row .lv{color:var(--yel);font-size:12px;font-weight:800;margin-left:6px}
+.row small{display:block;font-size:12.5px;color:var(--mute);line-height:1.35}
+.row .ef{color:#cfe9dc}
+.duel{display:flex;flex-direction:column;gap:8px}
+.opp{background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.opp b{font-size:15px}.opp small{display:block;font-size:12.5px;color:var(--mute)}
+.opp .ok{color:#9ed7ad}.opp .no{color:#ff9a8a}
+.prof{display:flex;gap:6px;flex-wrap:wrap}
+.recc{background:var(--pan2);border:1px solid #2d5a7a;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.recc h3{margin:0;font-size:16px}.recc p{margin:0;font-size:13.5px;color:var(--mute)}
+.recc .big{font-family:"JetBrains Mono",monospace;font-size:28px;font-weight:700;color:var(--cy)}
+.risk{height:10px;border-radius:5px;background:#0b0f12;overflow:hidden}.risk u{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--yel),var(--bad))}
+.hold{height:56px;border:0;border-radius:12px;background:var(--cy);color:#03141a;font-weight:800;font-size:16px}
+.hold:disabled{background:#26313a;color:#7d8a94}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.chip{background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:8px}
+.chip b{display:block;font-size:13.5px}.chip small{display:block;font-size:12px;color:var(--mute);line-height:1.35}
+.chip.cur{border-color:var(--acc)}.chip.lock{opacity:.45}
+.alist{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}
+.ach{background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:8px;opacity:.5}
+.ach.got{opacity:1;border-color:#1f5a3f}.ach b{display:block;font-size:13.5px}.ach small{font-size:12px;color:var(--mute)}
+.gsum{margin:0;font-size:14px;color:var(--mute)}
+.foot{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:10px;border-top:1px solid var(--line)}
+.foot .bar .ghost{height:36px}
+.foot p{margin:0;font-size:12.5px;color:var(--mute)}
+.foot a{color:var(--cy)}
+@media (max-width:900px){
+  body{display:block}
+  .wrap{display:block}
+  .stage{overflow:visible;padding:10px}
+  .shop{border-left:0;border-top:1px solid var(--line);overflow:visible}
+  .hud{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gas{height:58px}.nos{height:58px;min-width:120px}
+}
+@media (max-width:480px){.toast{font-size:12px;padding:4px 8px}.toast:nth-child(n+3){display:none}.hint{font-size:11.5px}.card{grid-template-columns:1fr}.card .buy{width:100%}.row{grid-template-columns:32px minmax(0,1fr)}.row .buy{grid-column:1/-1;width:100%}.row svg{width:32px;height:32px}.opp{grid-template-columns:1fr}.opp .buy{width:100%}.brand span{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><h1 class="disp" data-t="title">Разгони проц</h1><span data-t="tag"></span></div>
+  <div class="wallet"><b class="money disp num" id="money">$0</b><span class="rate num" id="rate"></span></div>
+</header>
+<main class="wrap">
+  <section class="stage">
+    <figure class="fig" id="fig">
+      <canvas id="cv" role="img"></canvas>
+      <div class="toasts" id="toasts" aria-live="polite"></div>
+      <p class="hint" id="hint"></p>
+      <div class="slip" id="slip" hidden><div class="card"><h3 id="slh"></h3><table id="slt"></table><p class="pz" id="slp"></p><div class="row2"><button class="buy" id="slAgain"></button><button class="ghost" id="slOk"></button></div></div></div>
+    </figure>
+    <div class="hud">
+      <div class="g" id="gClk"><small data-t="gClk"></small><b id="vClk">0</b><i><u id="bClk"></u></i></div>
+      <div class="g" id="gTmp"><small data-t="gTmp"></small><b id="vTmp">0</b><i><u id="bTmp"></u></i></div>
+      <div class="g" id="gLd"><small data-t="gLd"></small><b id="vLd">0</b><i><u id="bLd"></u></i></div>
+      <div class="g" id="gPf"><small data-t="gPf"></small><b id="vPf">0</b><i><u id="bPf"></u></i></div>
+    </div>
+    <div class="ctrl"><button class="gas disp" id="gas" data-t="gas"></button><button class="nos" id="turbo"><span data-t="turbo"></span><small id="turboS"></small></button></div>
+    <p class="facts" id="facts"></p>
+    <div class="stats"><span><span data-t="sRep"></span> <b class="num" id="sRep">0</b></span><span><span data-t="sCol"></span> <b class="num" id="sCol">0</b></span><span><span data-t="sAch"></span> <b class="num" id="sAch">0</b></span><span><span data-t="sClk"></span> <b class="num" id="sClicks">0</b></span></div>
+  </section>
+  <aside class="shop">
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" data-tab="build" aria-selected="true"><span data-t="tabBuild"></span><b id="bBuild"></b></button>
+      <button role="tab" data-tab="test" aria-selected="false"><span data-t="tabTest"></span><b id="bTest"></b></button>
+      <button role="tab" data-tab="col" aria-selected="false"><span data-t="tabCol"></span><b id="bCol"></b></button>
+      <button role="tab" data-tab="ach" aria-selected="false"><span data-t="tabAch"></span><b id="bAch"></b></button>
+    </div>
+    <section class="tabp" id="tp-build">
+      <div class="card next" id="swc"><div><h3 id="swh"></h3><p id="swp"></p></div><button class="buy" id="swb"><span data-t="swBtn"></span><small id="swc2"></small></button></div>
+      <div class="bar"><span class="lbl" data-t="buyN"></span><button class="ghost" data-n="1">×1</button><button class="ghost" data-n="10">×10</button><button class="ghost" data-n="0" data-t="max"></button><button class="ghost" id="bulk" data-t="bulk"></button><button class="ghost" id="autoB" data-t="autoB"></button></div>
+      <div id="rows"></div>
+      <div class="card rb" id="rbc"><div><h3 data-t="rbH"></h3><p id="rbp"></p></div><button class="buy" id="rbb"><span data-t="rbBtn"></span><small id="rbg"></small></button></div>
+    </section>
+    <section class="tabp" id="tp-test" hidden>
+      <p class="gsum" data-t="duelH"></p>
+      <div class="bar prof" id="prof"><span class="lbl" data-t="prof"></span><button class="ghost" data-pf="0" data-t="pf0"></button><button class="ghost" data-pf="1" data-t="pf1"></button><button class="ghost" data-pf="2" data-t="pf2"></button></div>
+      <div class="duel" id="duel"></div>
+      <div class="recc" id="recc"><h3 data-t="recH"></h3><p id="recp"></p><div class="big" id="recBig">—</div><div class="risk"><u id="recRisk"></u></div><button class="hold" id="recB" data-t="recBtn"></button></div>
+    </section>
+    <section class="tabp" id="tp-col" hidden><p class="gsum" id="colsum"></p><div class="cgrid" id="cgrid"></div></section>
+    <section class="tabp" id="tp-ach" hidden><p class="gsum" id="achsum"></p><div class="alist" id="alist"></div></section>
+    <div class="foot">
+      <div class="bar"><button class="ghost" data-lang="en">EN</button><button class="ghost" data-lang="ru">RU</button><button class="ghost" data-lang="pl">PL</button><button class="ghost" id="snd"></button><button class="ghost" id="reset" data-t="reset"></button></div>
+      <p data-t="saveNote"></p>
+      <p><span data-t="other"></span> <a href="https://paveltsiarletski.github.io/krutival/" id="krut" data-t="krut"></a></p>
+    </div>
+  </aside>
+</main>
+<script>
+{
+'use strict';
+/* ---------- данные: 30 чипов от калькулятора до компьютрониума ---------- */
+/* f0/f1 — сток и потолок разгона в игре, МГц; st/mx — операций в секунду; pm/sw — цены из симуляции темпа */
+const PMS=[1,2,35,400,20000,200000,1.5e6,1e7,8e7,9e8,6.5e9,5e10,4e11,2.5e12,2.5e13,2e14,1.5e15,1e16,1e17,7.5e17,5e18,4.5e19,3e20,5e21,2.5e22,1.5e23,1.5e24,9.5e24,1e26,2e27],SWS=[200,450,20000,250000,1.5e7,1.5e8,1.5e9,2e10,1.5e11,1.5e12,1e13,9e13,1e15,8.5e15,8.5e16,7e17,8e18,5e19,5e20,5e21,3e22,3.5e23,2.5e24,5e25,2.5e26,2.5e27,2.5e28,1.5e29,2e30,0];
+const RAW=[
+ ['Intel 4004',1971,.74,1,1,1,2300,10000,'dip16',.125],
+ ['Intel 8080',1974,2,3.125,1,1,4500,6000,'dip40',.145],
+ ['MOS 6502',1975,1,2.5,1,1,3510,8000,'dip40',.45],
+ ['Zilog Z80',1976,3.5,8,1,1,8500,4000,'dip40',.17],
+ ['Intel 8086',1978,8,16,1,1,29000,3000,'dip40',.094],
+ ['Motorola 68000',1979,8,16,1,1,68000,3500,'dip64',.125],
+ ['Intel 80286',1982,12,25,1,1,134000,1500,'plcc',.22],
+ ['Intel 80386',1985,33,50,1,1,275000,1500,'pga',.34],
+ ['Intel 486 DX2',1992,66,100,1,1,1.2e6,800,'pga',.8],
+ ['Intel Pentium',1994,100,200,1,1,3.2e6,600,'pga',1.9],
+ ['Celeron 300A',1998,300,504,1,1,1.9e7,250,'slot',1.9],
+ ['AMD Athlon 1 GHz',2000,1000,1400,1,1,3.7e7,180,'pga',2.2],
+ ['Pentium 4 HT',2003,3000,4500,1,2,5.5e7,130,'pga',1.3],
+ ['Athlon 64',2003,2000,2800,1,1,1.059e8,130,'pga',2.4],
+ ['Core 2 Duo E6600',2006,2400,3600,2,2,2.91e8,65,'lga',3],
+ ['Core 2 Quad Q6600',2007,2400,3600,4,4,5.82e8,65,'lga',3],
+ ['Core i7 920',2008,2666,4200,4,8,7.31e8,45,'lga',4],
+ ['Core i7 2600K',2011,3400,5000,4,8,1.16e9,32,'lga',5],
+ ['AMD FX-8350',2012,4000,8794,8,8,1.2e9,32,'am',2.6],
+ ['Core i7 5960X',2014,3000,4600,8,16,2.6e9,22,'lga',5],
+ ['Ryzen 7 1800X',2017,3600,4400,8,16,4.8e9,14,'am',5.5],
+ ['Core i9 9900K',2018,3600,5300,8,16,0,14,'lga',6],
+ ['Ryzen 9 3950X',2019,3500,4600,16,32,9.89e9,7,'am',6.3],
+ ['Core i9 14900KF',2023,3200,9206,24,32,0,-7,'lga',7],
+ ['Threadripper 3990X',2020,2900,4300,64,128,3.954e10,7,'tr',6.3],
+ ['EPYC 9654',2022,2400,3700,96,192,9e10,5,'tr',8],
+ ['@rack',2023,2400,3700,3840,7680,0,5,'rack',8],
+ ['LineShine',2026,0,0,1.3e7,0,0,0,'super',0],
+ ['@matr',0,0,0,0,0,0,0,'matr',0],
+ ['@comp',0,0,0,0,0,0,0,'comp',0]];
+const ST=RAW.map((r,i)=>{const [n,y,f0,f1,c,th,tr,nm,pk,ipc]=r;let st=f0*1e6*c*ipc,mx=f1*1e6*c*ipc;
+  if(pk==='super'){st=2.198e18;mx=3.3e18}if(pk==='matr'){st=1e42;mx=3e42}if(pk==='comp'){st=1.36e50;mx=4e50}
+  return {n,y,f0,f1,c,th,tr,nm,pk,st,mx,pm:PMS[i],sw:SWS[i],K:6*8**i/st}});
+const LAST=ST.length-1;
+/* апгрейды: oc — к частоте, cool — охлаждение (ct — ступень кулера, cw — сила, tc — температура хладагента), turbo — турбо-режим */
+const PARTS=[
+ {id:'mult',b:40,g:1.08,k:'oc',w:1,u:0,per:4},
+ {id:'vcore',b:60,g:1.08,k:'oc',w:1.2,u:0,per:4},
+ {id:'paste',b:50,g:1.3,k:'cool',u:0,per:2,mx:30,ct:1,cw:.05,tc:30},
+ {id:'fan',b:80,g:1.3,k:'cool',u:1,per:2,mx:30,ct:2,cw:.08,tc:30},
+ {id:'ram',b:90,g:1.08,k:'oc',w:1,u:1,per:4},
+ {id:'bclk',b:140,g:1.08,k:'oc',w:1.4,u:2,per:4},
+ {id:'asm',b:160,g:1.08,k:'oc',w:1.1,u:3,per:3,sw:'ASM'},
+ {id:'timings',b:220,g:1.08,k:'oc',w:1.3,u:4,per:3},
+ {id:'psu',b:200,g:1.08,k:'oc',w:1.2,u:5,per:3},
+ {id:'vrm',b:300,g:1.08,k:'oc',w:1.4,u:6,per:3},
+ {id:'tower',b:700,g:1.3,k:'cool',u:7,per:2,mx:30,ct:3,cw:.13,tc:30},
+ {id:'turbo',b:900,g:1.8,k:'turbo',u:8,per:1,mx:10},
+ {id:'compiler',b:500,g:1.08,k:'oc',w:1.2,u:9,per:3,sw:'-O3'},
+ {id:'simd',b:600,g:1.1,k:'oc',w:1.5,u:10,per:3,sw:'SIMD'},
+ {id:'llc',b:450,g:1.08,k:'oc',w:1.1,u:11,per:3},
+ {id:'aio',b:1200,g:1.3,k:'cool',u:12,per:2,mx:30,ct:4,cw:.18,tc:28},
+ {id:'bios',b:1500,g:1.15,k:'oc',w:2.5,u:13,per:2,sw:'BIOS'},
+ {id:'lapping',b:400,g:1.08,k:'oc',w:1,u:14,per:3},
+ {id:'bin',b:800,g:1.1,k:'oc',w:1.5,u:15,per:3},
+ {id:'loop',b:2000,g:1.3,k:'cool',u:16,per:2,mx:30,ct:5,cw:.25,tc:26},
+ {id:'delid',b:900,g:1.1,k:'oc',w:1.6,u:17,per:3},
+ {id:'smt',b:1000,g:1.1,k:'oc',w:1.5,u:18,per:3,sw:'SMT'},
+ {id:'chiller',b:2500,g:1.3,k:'cool',u:19,per:2,mx:30,ct:6,cw:.6,tc:5},
+ {id:'cache',b:1200,g:1.1,k:'oc',w:1.3,u:20,per:3},
+ {id:'dice',b:3000,g:1.3,k:'cool',u:21,per:2,mx:30,ct:7,cw:.8,tc:-78},
+ {id:'gpu',b:3000,g:1.12,k:'oc',w:3,u:22,per:2},
+ {id:'ln2',b:4000,g:1.3,k:'cool',u:23,per:2,mx:30,ct:8,cw:1,tc:-196},
+ {id:'numa',b:2500,g:1.12,k:'oc',w:2.5,u:24,per:2},
+ {id:'lhe',b:6000,g:1.3,k:'cool',u:25,per:2,mx:30,ct:9,cw:1.2,tc:-269},
+ {id:'net',b:3500,g:1.12,k:'oc',w:2.5,u:26,per:2},
+ {id:'sched',b:5000,g:1.12,k:'oc',w:3,u:27,per:2,sw:'SCHED'},
+ {id:'photon',b:8000,g:1.12,k:'oc',w:3,u:28,per:2,sw:'λ'},
+ {id:'reverse',b:10000,g:1.12,k:'oc',w:3,u:29,per:2,sw:'⇄'}];
+const AUTO=[{id:'bg',b:150,g:1.55,max:20},{id:'stress',b:1000,g:1.6,max:30},{id:'thermo',b:1.5e5,g:1,max:1},{id:'admin',b:2e4,g:20,max:5},{id:'aturbo',b:2e9,g:5000,max:5},{id:'buyer',b:5e4,g:40,max:4}];
+const ICON={
+ mult:'<path d="M6 26L26 6M8 8l4 4M20 20l4 4"/><circle cx="9" cy="23" r="3"/><circle cx="23" cy="9" r="3"/>',
+ vcore:'<path d="M17 3L7 18h8l-2 11 12-17h-9z"/>',
+ paste:'<path d="M8 22c0-6 4-8 8-8s8 2 8 8"/><path d="M6 24h20"/><path d="M14 4h4v8h-4z"/>',
+ fan:'<circle cx="16" cy="16" r="12"/><path d="M16 16c-2-6 0-9 3-9M16 16c6-2 9 0 9 3M16 16c2 6 0 9-3 9M16 16c-6 2-9 0-9-3"/>',
+ ram:'<rect x="3" y="10" width="26" height="12" rx="1"/><path d="M7 14h3v4H7zM13 14h3v4h-3zM19 14h3v4h-3zM6 22v3M26 22v3"/>',
+ bclk:'<path d="M3 16h4l3-8 4 16 4-16 4 16 3-8h4"/>',
+ asm:'<path d="M10 9l-6 7 6 7M22 9l6 7-6 7M18 6l-4 20"/>',
+ timings:'<circle cx="16" cy="17" r="11"/><path d="M16 10v7l5 3M13 3h6"/>',
+ psu:'<rect x="4" y="7" width="24" height="18" rx="2"/><circle cx="12" cy="16" r="5"/><path d="M21 12h4M21 16h4M21 20h4"/>',
+ vrm:'<rect x="4" y="12" width="6" height="8"/><rect x="13" y="12" width="6" height="8"/><rect x="22" y="12" width="6" height="8"/><path d="M4 8h24M4 24h24"/>',
+ tower:'<rect x="9" y="4" width="14" height="22" rx="1"/><path d="M9 8h14M9 12h14M9 16h14M9 20h14M12 26v3M20 26v3"/>',
+ turbo:'<path d="M4 20a12 12 0 0 1 24 0"/><path d="M16 20l6-7"/><circle cx="16" cy="20" r="2"/>',
+ compiler:'<path d="M5 7h22v18H5z"/><path d="M9 12l4 4-4 4M15 20h7"/>',
+ simd:'<path d="M4 8h10M4 13h10M4 18h10M4 23h10"/><path d="M18 8l4 7.5-4 7.5M24 8l4 7.5-4 7.5"/>',
+ llc:'<path d="M4 22h6l3-12 3 6 3-3h9"/>',
+ aio:'<circle cx="10" cy="20" r="6"/><rect x="18" y="4" width="10" height="24" rx="2"/><path d="M14 16c2-6 2-8 4-8M14 24c2 0 2 2 4 2"/>',
+ bios:'<rect x="6" y="6" width="20" height="20" rx="2"/><path d="M10 11h12M10 16h8M10 21h10"/>',
+ lapping:'<path d="M6 22h20"/><path d="M9 18c2-4 12-4 14 0"/><path d="M10 9l3 3M16 7v4M22 9l-3 3"/>',
+ bin:'<rect x="4" y="4" width="10" height="10"/><rect x="18" y="4" width="10" height="10"/><rect x="4" y="18" width="10" height="10"/><path d="M19 23l3 3 6-7"/>',
+ loop:'<rect x="5" y="16" width="10" height="10" rx="2"/><rect x="20" y="4" width="8" height="14" rx="4"/><path d="M15 21h3c3 0 6-1 6-3M10 16V9c0-3 5-5 10-5"/>',
+ delid:'<path d="M6 18h20v8H6z"/><path d="M8 14l16-4"/><path d="M10 22h12"/>',
+ smt:'<path d="M5 10h22M5 22h22"/><path d="M9 10v12M23 10v12"/><circle cx="16" cy="16" r="3"/>',
+ chiller:'<rect x="4" y="8" width="24" height="16" rx="2"/><path d="M16 4v24M9 9l14 14M23 9L9 23"/>',
+ cache:'<rect x="6" y="6" width="20" height="20" rx="2"/><rect x="11" y="11" width="10" height="10"/><path d="M3 11h3M3 21h3M26 11h3M26 21h3"/>',
+ dice:'<path d="M6 12l10-6 10 6v10l-10 6-10-6z"/><path d="M6 12l10 6 10-6M16 18v10"/>',
+ gpu:'<rect x="3" y="8" width="26" height="14" rx="2"/><circle cx="11" cy="15" r="4"/><circle cx="21" cy="15" r="4"/><path d="M6 22v4"/>',
+ ln2:'<path d="M11 4h10v6l5 16H6l5-16z"/><path d="M9 18h14"/>',
+ numa:'<rect x="3" y="9" width="11" height="11" rx="1"/><rect x="18" y="9" width="11" height="11" rx="1"/><path d="M14 14h4"/>',
+ lhe:'<path d="M11 4h10v6l5 16H6l5-16z"/><path d="M12 18h8M16 14v8"/>',
+ net:'<circle cx="6" cy="16" r="3"/><circle cx="26" cy="6" r="3"/><circle cx="26" cy="26" r="3"/><path d="M9 16h6l8-8M15 16l8 8"/>',
+ sched:'<rect x="4" y="6" width="24" height="20" rx="2"/><path d="M4 12h24M10 17h4M10 21h8M18 17h4"/>',
+ photon:'<path d="M3 16c3-6 6-6 9 0s6 6 9 0 6-6 8 0"/><circle cx="29" cy="16" r="1"/>',
+ reverse:'<path d="M6 12h18l-4-4M26 20H8l4 4"/>',
+ bg:'<rect x="4" y="6" width="24" height="18" rx="2"/><path d="M8 18l4-5 4 3 4-6 4 4"/>',
+ stress:'<path d="M16 4l3 8h8l-6 5 2 9-7-5-7 5 2-9-6-5h8z"/>',
+ thermo:'<path d="M14 4h4v14a5 5 0 1 1-4 0z"/><path d="M16 10v10"/>',
+ admin:'<circle cx="16" cy="10" r="5"/><path d="M6 28c1-7 5-10 10-10s9 3 10 10"/>',
+ aturbo:'<path d="M4 20a12 12 0 0 1 24 0"/><path d="M16 20l6-7"/><path d="M24 26l3 3 3-6"/>',
+ buyer:'<path d="M4 6h4l3 14h14l3-10H10"/><circle cx="13" cy="25" r="2"/><circle cx="23" cy="25" r="2"/>'};
+/* ---------- тексты на трёх языках ---------- */
+const L={
+ru:{loc:'ru-RU',dec:',',title:'Разгони проц',tag:'idle-кликер про разгон',docTitle:'Разгони проц',
+  gClk:'Частота',gTmp:'Температура',gLd:'Нагрузка',gPf:'Скорость',gas:'Нагрузить',turbo:'Турбо',turboRdy:'готово · T',turboOn:s=>`ещё ${s} с`,turboCd:s=>`через ${s} с`,turboInf:'всегда включено',turboNo:'нет апгрейда',
+  sRep:'Опыт',sCol:'Коллекция',sAch:'Ачивки',sClk:'Клики',
+  tabBuild:'Сборка',tabTest:'Испытания',tabCol:'Коллекция',tabAch:'Ачивки',
+  swBtn:'Поставить',swH:n=>`Следующий чип: ${n}`,swNeed:(a,b)=>`Сначала докачай апгрейды до потолка: готово ${a} из ${b}`,swOk:'Всё на пределе. Можно ставить новый чип: апгрейды останутся, потолки вырастут',swLast:'Это последний чип. Апгрейды разгона больше не упираются в потолок: каждый уровень сверху умножает скорость',
+  buyN:'Брать:',max:'Макс',bulk:'Купить всё',autoB:'Авто',
+  rbH:'Новая сборка',rbP:(g,n)=>`Разбираешь стенд и собираешь заново с первого чипа. Опыт остаётся: каждый даёт +5% к доходу навсегда. Сейчас дадут ${g}, следующий на $${n} за сборку`,rbBtn:'Пересобрать',rbT:g=>`Новая сборка: +${g} опыта`,rbConfirm:'Точно? Деньги и апгрейды сгорят. Жми ещё раз',
+  grpOc:'Разгон',grpCool:'Охлаждение',grpAuto:'Помощники',lockAt:n=>`Откроется на ${n}`,lv:'ур.',maxed:'Макс',
+  effClk:m=>`+${m} к частоте за уровень`,effPerf:p=>`+${p} к скорости за уровень`,effEnd:p=>`×${p} к скорости за уровень`,
+  effCool:(p,t)=>`охлаждение +${p}% · хладагент ${t}`,effTurbo:s=>`турбо ×3 на ${s} с, перезарядка 45 с`,
+  effBg:p=>`нагрузка в простое ${p}%`,effBg0:'Процессор сам себя нагружает',effStress:m=>`доход ×${m}, пока нагрузка от 90%`,effStress0:'Нужны фоновые задачи',effThermo:l=>l?'Держит температуру ниже 92 °C':'Сам сбрасывает нагрузку перед перегревом',
+  effAdmin:(s,p,h)=>`перезагрузка ${s} с · офлайн ${p}% до ${h} ч`,effAt0:'Сам включает турбо',effAt:s=>`сам включает турбо, перезарядка ${s} с`,effAt5:'турбо не выключается',effBuyer0:'Сам покупает самый дешёвый апгрейд',effBuyer:s=>`покупка раз в ${s} с, пока включено «Авто»`,
+  perSec:x=>`${x} / сек`,turboX:' · турбо ×3',offT:(m,h)=>`Пока тебя не было ${h}, стенд заработал $${m}`,
+  units:{khz:'кГц',mhz:'МГц',ghz:'ГГц',ops:'оп/с',sec:'с',ms:'мс',us:'мкс',ns:'нс',min:'мин',h:'ч',d:'д',um:'мкм',nm:'нм',tr:'транзисторов',cores:'ядер',thr:'потоков'},
+  big:['','тыс','млн','млрд','трлн','квдрлн','квнтлн','скстлн','сптлн','октлн','нонлн','дцлн','ундцлн','дуодцлн','трдцлн','квтдцлн','квндцлн','скдцлн'],
+  si:['','тыс','млн','млрд','трлн','квдрлн','квнтлн','скстлн','сптлн','октлн','нонлн'],siSp:1,
+  factsT:(y,tr,pr,c)=>`${y} · ${tr} · ${pr} · ${c}`,
+  facts:['Первый серийный микропроцессор, стоял в калькуляторе Busicom 141-PF','Мозг Altair 8800, с которого начались персональные компьютеры','Чип за 25 долларов: Apple II, NES и Commodore 64','Сердце ZX Spectrum и тысяч домашних компьютеров','Прародитель x86: от него ведут род все процессоры ПК','Первый Macintosh, Amiga и Mega Drive','IBM PC/AT и защищённый режим','Первый 32-битный x86',
+    'Удвоение частоты внутри чипа: 66 МГц на шине 33','Суперскаляр: до двух инструкций за такт','Легенда разгона: с шины 66 на 100, и 300 МГц превращались в 450','Первым среди ПК взял 1 ГГц, в марте 2000-го','Гонка за гигагерцами и Hyper-Threading','Первый 64-битный x86 для домашних ПК','Два ядра и короткий конвейер вернули Intel лидерство','Народный четырёхъядерник: гонялся с 2,4 до 3,6 ГГц',
+    'Nehalem: контроллер памяти в процессоре и первый Turbo Boost','Sandy Bridge, любимец оверклокеров','Рекорд мира 8 794 МГц на жидком азоте, 2012 год','Первый восьмиядерник Intel для настольных ПК','Возвращение AMD: 8 ядер и 16 потоков','5 ГГц в турбо прямо из коробки','16 ядер на чиплетах','Рекорд мира 9 206 МГц на жидком гелии',
+    '64 ядра и 128 потоков в одном сокете','96 ядер для серверов','Шкаф на 42 юнита: 20 серверов по два EPYC, 3 840 ядер','№1 в TOP500 (ноябрь 2026): 2,198 эксафлопс, около 13 млн ядер','Оболочки вокруг звезды ловят её свет и считают','Материя на пределе Бремерманна: 1,36·10⁵⁰ бит/с на килограмм'],
+  names:{'@rack':'Серверная стойка','@matr':'Мозг-матрёшка','@comp':'Компьютрониум'},
+  p:{mult:['Множитель','Поднимаешь множитель частоты ядра','Множитель выше. Частота поползла вверх.'],vcore:['Напряжение ядра','Больше вольт — выше частота, но и греется сильнее','Подкинул вольт. Держись, кремний.'],
+    paste:['Термопаста','Тонкий слой между чипом и радиатором','Свежая паста. Тепло уходит лучше.'],fan:['Вентилятор','Кулер побольше и пооборотистее','Вентилятор шумит, но дует.'],
+    ram:['Частота памяти','Память быстрее, процессор меньше ждёт','Память разогнана.'],bclk:['Опорная частота','Гоняешь шину: растёт всё сразу','Шина пошла вверх.'],
+    asm:['Ассемблер','Горячие циклы переписаны вручную','Переписал на ассемблере. Быстро и страшно.'],timings:['Тайминги','Ужимаешь задержки памяти','Тайминги ужаты.'],
+    psu:['Блок питания','Ровное напряжение под любой нагрузкой','Новый БП. Напряжение как струна.'],vrm:['Фазы питания','Больше фаз на плате, меньше пульсаций','Фазы питания усилены.'],
+    tower:['Башенный кулер','Тепловые трубки и 120-миллиметровый вентилятор','Башня стоит. Тепловые трубки работают.'],turbo:['Турбо-режим','Кратковременный разгон: доход ×3','Турбо готово. Жми T.'],
+    compiler:['Оптимизирующий компилятор','Код собирается с максимальной оптимизацией','Пересобрал с -O3.'],simd:['Векторные инструкции','Одна команда обрабатывает много чисел сразу','Векторы включены.'],
+    llc:['Компенсация просадки','LLC: напряжение не проседает под нагрузкой','LLC настроен.'],aio:['Водянка','Помпа на чипе и радиатор с вентиляторами','Водянка булькает и холодит.'],
+    bios:['Модифицированный BIOS','Открывает скрытые настройки','BIOS прошит. Появились новые пункты.'],lapping:['Притирка','Крышка и радиатор шлифуются до зеркала','Притёр до зеркала.'],
+    bin:['Отбор кристаллов','Из сотни чипов берёшь самый удачный','Нашёл золотой экземпляр.'],loop:['Кастомный контур','Свой контур: водоблок, резервуар, трубки','Контур залит. Красиво.'],
+    delid:['Скальпирование','Снимаешь крышку и кладёшь жидкий металл','Скальп снят. Под крышкой жидкий металл.'],smt:['Многопоточность','Два потока на каждое ядро','Потоки удвоены.'],
+    chiller:['Чиллер','Охлаждает жидкость ниже комнатной','Чиллер гонит холод.'],cache:['Разгон кэша','Кэш и шина между ядрами быстрее','Кэш разогнан.'],
+    dice:['Сухой лёд','Медный стакан и колотый лёд: −78 °C','Сухой лёд дымит в стакане.'],gpu:['Вычисления на видеокарте','Тысячи потоков на видеокарте','Видеокарта считает.'],
+    ln2:['Жидкий азот','Стакан и азот из сосуда Дьюара: −196 °C','Азот льётся. Всё в тумане.'],numa:['Второй сокет','Два процессора на одной плате','Второй процессор на месте.'],
+    lhe:['Жидкий гелий','−269 °C, так ставят мировые рекорды','Гелий кипит. Рекорды близко.'],net:['Быстрая сеть','Узлы общаются с минимальной задержкой','Сеть проложена.'],
+    sched:['Планировщик задач','Ни одно ядро не простаивает','Планировщик раскидал задачи.'],photon:['Фотоника','Свет вместо электронов между узлами','Свет пошёл по волноводам.'],
+    reverse:['Обратимые вычисления','Обходишь предел Ландауэра: почти без нагрева','Вычисления обратимы. Тепла почти нет.'],
+    bg:['Фоновые задачи','Процессор нагружен, даже когда ты не жмёшь','Фоновые задачи запущены.'],stress:['Стресс-тест','Доход выше, пока нагрузка 90% и больше','Стресс-тест гудит.'],
+    thermo:['Термоконтроль','Сам сбрасывает нагрузку перед перегревом','Термоконтроль включён.'],admin:['Сисадмин','Быстрее поднимает после синего экрана и держит офлайн-доход','Сисадмин на смене.'],
+    aturbo:['Автотурбо','Сам включает турбо, на последнем уровне турбо не выключается','Автотурбо подключено.'],buyer:['Закупщик','Сам покупает самый дешёвый апгрейд','Закупщик вышел на рынок.']},
+  hint:'Жми или держи стенд, чтобы нагрузить проц',hintT:'T — турбо',throt:'Перегрев! Частота сброшена',bsodT:'Синий экран! Перезагрузка',bsodS:'КРИТИЧЕСКАЯ ОШИБКА',bsodR:s=>`Перезагрузка через ${s} с`,
+  duelH:'Дуэль в расчёте π: кто быстрее посчитает. Профиль «Экстрим» быстрее на 8%, но может уронить систему',prof:'Профиль:',pf0:'Тихий',pf1:'Обычный',pf2:'Экстрим',
+  opp:['Сосед с ноутбуком','Оверклокер с форума','Чемпион мира'],oppT:x=>`Время: ${x}`,youT:x=>`Твоё: ${x}`,race:'Считать',rest:s=>`Отдыхает ${s} с`,prize:m=>`Приз $${m}`,
+  piRun:'Считаю π…',win:'Победа',lose:'Поражение',crash:'Система упала',again:'Ещё раз',ok:'Закрыть',slYou:'Ты',slOpp:'Соперник',slProf:'Профиль',slPrize:m=>`Приз $${m}`,slCrash:'Синий экран посреди расчёта',
+  recH:'Рекорд частоты',recP:(b,h)=>`Держи кнопку: множитель растёт, растёт и риск. Отпусти, чтобы записать результат. Твой рекорд на этом чипе: ${b}. Запас по охлаждению: +${h}%`,recBtn:'Держи, чтобы гнать',recNo:'На этой стадии частоту не гоняют',recNew:(f,m)=>`Новый рекорд: ${f}! Приз $${m}`,recSame:f=>`Записано ${f}, но рекорд не побит`,recCrash:'Не выдержал. Синий экран',
+  colH:(n,b)=>`В коллекции ${n} из 30 чипов · +${b}% к доходу. Чип попадает сюда, когда ставишь следующий`,colRec:f=>`рекорд ${f}`,colPi:x=>`π ${x}`,colLock:'Ещё не дошёл',colCur:'Стоит на стенде',
+  achH:(n,m,b)=>`Получено ${n} из ${m} · +${b}% к доходу`,achT:n=>`Ачивка: ${n} · +2% к доходу`,
+  reset:'Сбросить',resetQ:'Точно стереть весь прогресс? Жми ещё раз',saveNote:'Прогресс сохраняется в этом браузере. Пока вкладка закрыта, стенд зарабатывает часть дохода.',other:'Ещё игра:',krut:'Крути вал — тюнинг мотора',sndOn:'Звук: вкл',sndOff:'Звук: выкл',
+  swT:n=>`На стенде ${n}!`,buyT:n=>n,
+  achN:{st:v=>ST[v].n.startsWith('@')?L.ru.names[ST[v].n]:ST[v].n,perf:v=>`${fmtP(v)}`,life:v=>`$${fmt(v)} за всё время`,clk:v=>`${fmt(v)} кликов`,win:v=>v===1?'Первая победа':`${v} побед в π`,champ:()=>'Чемпион мира повержен',ghz:v=>`Рекорд ${fmtF(v)}`,wr:()=>'Быстрее мирового рекорда',
+    bsod:v=>v===1?'Синий экран':`${v} синих экранов`,cold:v=>v<-200?'Гелиевый холод':'Азотный холод',rb:v=>v===1?'Новая сборка':`${v} сборок`,bg:()=>'Вечный фон',stress:()=>'Стресс на максимум',aturbo:()=>'Вечное турбо',col:v=>`Коллекция: ${v}`},
+  achD:{st:v=>`Поставь ${ST[v].n.startsWith('@')?L.ru.names[ST[v].n]:ST[v].n}`,perf:v=>`Разгони скорость до ${fmtP(v)}`,life:v=>`Заработай $${fmt(v)} за всё время`,clk:v=>`Нажми ${fmt(v)} раз`,win:v=>`Выиграй ${v===1?'дуэль':v+' дуэлей'} в расчёте π`,champ:()=>'Обгони чемпиона мира в расчёте π',ghz:v=>`Поставь рекорд частоты от ${fmtF(v)}`,wr:()=>'Рекорд частоты выше 9 206 МГц',
+    bsod:v=>`Поймай ${v===1?'синий экран':v+' синих экранов'}`,cold:v=>`Остуди проц до ${v} °C`,rb:v=>`Пересобери стенд ${v===1?'':v+' раз'}`.trim(),bg:()=>'Фоновые задачи на максимум',stress:()=>'Стресс-тест до 30',aturbo:()=>'Автотурбо на максимум',col:v=>`Собери в коллекции ${v} чипов`}},
+en:{loc:'en-US',dec:'.',title:'Overclock It',tag:'an idle overclocking clicker',docTitle:'Overclock It',
+  gClk:'Clock',gTmp:'Temperature',gLd:'Load',gPf:'Speed',gas:'Load it',turbo:'Turbo',turboRdy:'ready · T',turboOn:s=>`${s}s left`,turboCd:s=>`in ${s}s`,turboInf:'always on',turboNo:'no upgrade',
+  sRep:'XP',sCol:'Collection',sAch:'Awards',sClk:'Clicks',
+  tabBuild:'Build',tabTest:'Tests',tabCol:'Collection',tabAch:'Awards',
+  swBtn:'Install',swH:n=>`Next chip: ${n}`,swNeed:(a,b)=>`Max out the upgrades first: ${a} of ${b} done`,swOk:'Everything is maxed. Install the next chip: upgrades stay, their caps grow',swLast:'This is the last chip. Overclocking upgrades no longer hit a cap: every level beyond it multiplies speed',
+  buyN:'Buy:',max:'Max',bulk:'Buy all',autoB:'Auto',
+  rbH:'New build',rbP:(g,n)=>`Tear down the bench and start again from the first chip. XP stays: each point gives +5% income forever. You'd get ${g} now, the next one at $${n} this build`,rbBtn:'Rebuild',rbT:g=>`New build: +${g} XP`,rbConfirm:'Sure? Money and upgrades burn. Press again',
+  grpOc:'Overclocking',grpCool:'Cooling',grpAuto:'Helpers',lockAt:n=>`Unlocks on ${n}`,lv:'lvl',maxed:'Max',
+  effClk:m=>`+${m} clock per level`,effPerf:p=>`+${p} speed per level`,effEnd:p=>`×${p} speed per level`,
+  effCool:(p,t)=>`cooling +${p}% · coolant ${t}`,effTurbo:s=>`turbo ×3 for ${s}s, 45s cooldown`,
+  effBg:p=>`idle load ${p}%`,effBg0:'The CPU loads itself',effStress:m=>`income ×${m} while load is 90%+`,effStress0:'Needs background tasks',effThermo:l=>l?'Keeps the temperature under 92 °C':'Backs off the load before overheating',
+  effAdmin:(s,p,h)=>`reboot ${s}s · offline ${p}% up to ${h}h`,effAt0:'Turns turbo on by itself',effAt:s=>`turns turbo on by itself, ${s}s cooldown`,effAt5:'turbo never switches off',effBuyer0:'Buys the cheapest upgrade by himself',effBuyer:s=>`buys every ${s}s while Auto is on`,
+  perSec:x=>`${x} / sec`,turboX:' · turbo ×3',offT:(m,h)=>`While you were away for ${h}, the bench earned $${m}`,
+  units:{khz:'kHz',mhz:'MHz',ghz:'GHz',ops:'ops/s',sec:'s',ms:'ms',us:'µs',ns:'ns',min:'min',h:'h',d:'d',um:'µm',nm:'nm',tr:'transistors',cores:'cores',thr:'threads'},
+  big:['','K','M','B','T','Qa','Qi','Sx','Sp','Oc','No','Dc','Ud','Dd','Td','Qad','Qid','Sxd'],
+  si:['','k','M','G','T','P','E','Z','Y','R','Q'],
+  factsT:(y,tr,pr,c)=>`${y} · ${tr} · ${pr} · ${c}`,
+  facts:['The first commercial microprocessor, built into the Busicom 141-PF calculator','The brain of the Altair 8800, where personal computers began','A $25 chip: Apple II, NES and Commodore 64','The heart of the ZX Spectrum and thousands of home computers','The ancestor of x86: every PC processor descends from it','The first Macintosh, the Amiga and the Mega Drive','IBM PC/AT and protected mode','The first 32-bit x86',
+    'Clock doubling inside the chip: 66 MHz on a 33 MHz bus','Superscalar: up to two instructions per clock','An overclocking legend: bus from 66 to 100, and 300 MHz became 450','The first PC chip to hit 1 GHz, in March 2000','The gigahertz race and Hyper-Threading','The first 64-bit x86 for home PCs','Two cores and a short pipeline put Intel back on top','The people’s quad core: ran 2.4 GHz up to 3.6',
+    'Nehalem: memory controller on the CPU and the first Turbo Boost','Sandy Bridge, an overclockers’ favourite','World record 8,794 MHz on liquid nitrogen, 2012','Intel’s first eight-core desktop chip','AMD is back: 8 cores and 16 threads','5 GHz turbo straight out of the box','16 cores on chiplets','World record 9,206 MHz on liquid helium',
+    '64 cores and 128 threads in one socket','96 cores for servers','A 42U cabinet: 20 servers with two EPYCs each, 3,840 cores','No. 1 on the TOP500 (November 2026): 2.198 exaflops, about 13 million cores','Shells around a star catch its light and compute','Matter at the Bremermann limit: 1.36·10⁵⁰ bit/s per kilogram'],
+  names:{'@rack':'Server rack','@matr':'Matrioshka brain','@comp':'Computronium'},
+  p:{mult:['Multiplier','Raise the core clock multiplier','Multiplier up. The clock creeps higher.'],vcore:['Core voltage','More volts, higher clock, more heat','More volts. Hold on, silicon.'],
+    paste:['Thermal paste','A thin layer between chip and heatsink','Fresh paste. Heat moves better.'],fan:['Fan','A bigger, faster cooler fan','Loud, but it blows.'],
+    ram:['Memory clock','Faster memory, less waiting','Memory overclocked.'],bclk:['Base clock','Push the bus and everything speeds up','The bus goes up.'],
+    asm:['Assembly','Hot loops rewritten by hand','Rewritten in assembly. Fast and scary.'],timings:['Timings','Tighten memory latencies','Timings tightened.'],
+    psu:['Power supply','Steady voltage under any load','New PSU. Voltage tight as a string.'],vrm:['Power stages','More phases on the board, less ripple','Power stages beefed up.'],
+    tower:['Tower cooler','Heat pipes and a 120 mm fan','The tower stands. Heat pipes at work.'],turbo:['Turbo mode','A short boost: income ×3','Turbo ready. Press T.'],
+    compiler:['Optimising compiler','Code built with full optimisation','Rebuilt with -O3.'],simd:['Vector instructions','One instruction crunches many numbers','Vectors on.'],
+    llc:['Load-line calibration','LLC: no voltage droop under load','LLC set.'],aio:['AIO water cooler','A pump on the chip and a radiator with fans','The AIO gurgles and cools.'],
+    bios:['Modded BIOS','Unlocks hidden settings','BIOS flashed. New options appeared.'],lapping:['Lapping','Lid and heatsink sanded to a mirror','Lapped to a mirror.'],
+    bin:['Binning','Pick the best chip out of a hundred','Found a golden sample.'],loop:['Custom loop','Your own loop: block, reservoir, tubes','Loop filled. Beautiful.'],
+    delid:['Delidding','Pop the lid and add liquid metal','Delidded. Liquid metal under the lid.'],smt:['Multithreading','Two threads per core','Threads doubled.'],
+    chiller:['Chiller','Cools the liquid below room temperature','The chiller pushes cold.'],cache:['Cache overclock','Faster cache and core interconnect','Cache overclocked.'],
+    dice:['Dry ice','A copper pot and crushed dry ice: −78 °C','Dry ice smokes in the pot.'],gpu:['GPU compute','Thousands of threads on the graphics card','The graphics card is crunching.'],
+    ln2:['Liquid nitrogen','A pot and nitrogen from a dewar: −196 °C','Nitrogen pours. All in fog.'],numa:['Second socket','Two processors on one board','Second CPU in place.'],
+    lhe:['Liquid helium','−269 °C, where world records are set','Helium boils. Records are close.'],net:['Fast interconnect','Nodes talk with minimal latency','Network laid.'],
+    sched:['Task scheduler','No core sits idle','The scheduler spread the work.'],photon:['Photonics','Light instead of electrons between nodes','Light runs through the waveguides.'],
+    reverse:['Reversible computing','Dodge the Landauer limit: almost no heat','Computing is reversible. Hardly any heat.'],
+    bg:['Background tasks','The CPU stays loaded even when you don’t click','Background tasks running.'],stress:['Stress test','More income while load is 90% or more','The stress test hums.'],
+    thermo:['Thermal control','Backs off the load before overheating','Thermal control on.'],admin:['Sysadmin','Reboots faster after a blue screen and keeps offline income','The sysadmin is on shift.'],
+    aturbo:['Auto turbo','Turns turbo on by itself, at the last level it never switches off','Auto turbo connected.'],buyer:['Parts buyer','Buys the cheapest upgrade by himself','The buyer hit the market.']},
+  hint:'Click or hold the bench to load the CPU',hintT:'T — turbo',throt:'Overheating! Clock dropped',bsodT:'Blue screen! Rebooting',bsodS:'CRITICAL ERROR',bsodR:s=>`Rebooting in ${s}s`,
+  duelH:'Pi duel: whoever computes faster wins. The Extreme profile is 8% faster but can crash the system',prof:'Profile:',pf0:'Quiet',pf1:'Normal',pf2:'Extreme',
+  opp:['Neighbour with a laptop','Forum overclocker','World champion'],oppT:x=>`Time: ${x}`,youT:x=>`Yours: ${x}`,race:'Compute',rest:s=>`Resting ${s}s`,prize:m=>`Prize $${m}`,
+  piRun:'Computing π…',win:'Win',lose:'Loss',crash:'System crashed',again:'Again',ok:'Close',slYou:'You',slOpp:'Rival',slProf:'Profile',slPrize:m=>`Prize $${m}`,slCrash:'Blue screen mid-run',
+  recH:'Frequency record',recP:(b,h)=>`Hold the button: the multiplier climbs and so does the risk. Let go to validate. Your record on this chip: ${b}. Cooling headroom: +${h}%`,recBtn:'Hold to push',recNo:'Nobody chases clocks at this stage',recNew:(f,m)=>`New record: ${f}! Prize $${m}`,recSame:f=>`Validated ${f}, but no new record`,recCrash:'It gave up. Blue screen',
+  colH:(n,b)=>`${n} of 30 chips collected · +${b}% income. A chip lands here when you install the next one`,colRec:f=>`record ${f}`,colPi:x=>`π ${x}`,colLock:'Not reached yet',colCur:'On the bench',
+  achH:(n,m,b)=>`${n} of ${m} unlocked · +${b}% income`,achT:n=>`Award: ${n} · +2% income`,
+  reset:'Reset',resetQ:'Really wipe all progress? Press again',saveNote:'Progress is saved in this browser. While the tab is closed, the bench earns part of its income.',other:'Another game:',krut:'Crank It — engine tuning',sndOn:'Sound: on',sndOff:'Sound: off',
+  swT:n=>`${n} on the bench!`,buyT:n=>n,
+  achN:{st:v=>ST[v].n.startsWith('@')?L.en.names[ST[v].n]:ST[v].n,perf:v=>`${fmtP(v)}`,life:v=>`$${fmt(v)} lifetime`,clk:v=>`${fmt(v)} clicks`,win:v=>v===1?'First win':`${v} pi wins`,champ:()=>'World champion beaten',ghz:v=>`${fmtF(v)} record`,wr:()=>'Faster than the world record',
+    bsod:v=>v===1?'Blue screen':`${v} blue screens`,cold:v=>v<-200?'Helium cold':'Nitrogen cold',rb:v=>v===1?'New build':`${v} builds`,bg:()=>'Always busy',stress:()=>'Stress maxed',aturbo:()=>'Endless turbo',col:v=>`Collection: ${v}`},
+  achD:{st:v=>`Install the ${ST[v].n.startsWith('@')?L.en.names[ST[v].n]:ST[v].n}`,perf:v=>`Reach a speed of ${fmtP(v)}`,life:v=>`Earn $${fmt(v)} in total`,clk:v=>`Click ${fmt(v)} times`,win:v=>`Win ${v===1?'a pi duel':v+' pi duels'}`,champ:()=>'Beat the world champion at pi',ghz:v=>`Set a clock record of ${fmtF(v)} or more`,wr:()=>'A clock record above 9,206 MHz',
+    bsod:v=>`Get ${v===1?'a blue screen':v+' blue screens'}`,cold:v=>`Cool the CPU down to ${v} °C`,rb:v=>v===1?'Rebuild the bench':`Rebuild the bench ${v} times`,bg:()=>'Max out background tasks',stress:()=>'Stress test to 30',aturbo:()=>'Max out auto turbo',col:v=>`Collect ${v} chips`}},
+pl:{loc:'pl-PL',dec:',',title:'Podkręć procka',tag:'klikacz idle o podkręcaniu',docTitle:'Podkręć procka',
+  gClk:'Taktowanie',gTmp:'Temperatura',gLd:'Obciążenie',gPf:'Szybkość',gas:'Obciąż',turbo:'Turbo',turboRdy:'gotowe · T',turboOn:s=>`jeszcze ${s} s`,turboCd:s=>`za ${s} s`,turboInf:'zawsze włączone',turboNo:'brak ulepszenia',
+  sRep:'Doświadczenie',sCol:'Kolekcja',sAch:'Osiągnięcia',sClk:'Kliknięcia',
+  tabBuild:'Zestaw',tabTest:'Testy',tabCol:'Kolekcja',tabAch:'Osiągnięcia',
+  swBtn:'Włóż',swH:n=>`Następny chip: ${n}`,swNeed:(a,b)=>`Najpierw dokręć ulepszenia do limitu: gotowe ${a} z ${b}`,swOk:'Wszystko na limicie. Włóż nowy chip: ulepszenia zostają, limity rosną',swLast:'To ostatni chip. Ulepszenia podkręcania nie mają już limitu: każdy poziom ponad nim mnoży szybkość',
+  buyN:'Kupuj:',max:'Maks',bulk:'Kup wszystko',autoB:'Auto',
+  rbH:'Nowy zestaw',rbP:(g,n)=>`Rozbierasz stanowisko i składasz od pierwszego chipa. Doświadczenie zostaje: każdy punkt daje +5% do dochodu na zawsze. Teraz dostaniesz ${g}, następny przy $${n} w tym zestawie`,rbBtn:'Złóż od nowa',rbT:g=>`Nowy zestaw: +${g} doświadczenia`,rbConfirm:'Na pewno? Pieniądze i ulepszenia przepadną. Wciśnij jeszcze raz',
+  grpOc:'Podkręcanie',grpCool:'Chłodzenie',grpAuto:'Pomocnicy',lockAt:n=>`Odblokuje się na ${n}`,lv:'poz.',maxed:'Maks',
+  effClk:m=>`+${m} taktowania za poziom`,effPerf:p=>`+${p} szybkości za poziom`,effEnd:p=>`×${p} szybkości za poziom`,
+  effCool:(p,t)=>`chłodzenie +${p}% · czynnik ${t}`,effTurbo:s=>`turbo ×3 przez ${s} s, odnowienie 45 s`,
+  effBg:p=>`obciążenie w spoczynku ${p}%`,effBg0:'Procesor sam się obciąża',effStress:m=>`dochód ×${m}, gdy obciążenie od 90%`,effStress0:'Potrzebne zadania w tle',effThermo:l=>l?'Trzyma temperaturę poniżej 92 °C':'Sam zdejmuje obciążenie przed przegrzaniem',
+  effAdmin:(s,p,h)=>`restart ${s} s · offline ${p}% do ${h} h`,effAt0:'Sam włącza turbo',effAt:s=>`sam włącza turbo, odnowienie ${s} s`,effAt5:'turbo nigdy się nie wyłącza',effBuyer0:'Sam kupuje najtańsze ulepszenie',effBuyer:s=>`kupuje co ${s} s, gdy włączone Auto`,
+  perSec:x=>`${x} / s`,turboX:' · turbo ×3',offT:(m,h)=>`Gdy cię nie było przez ${h}, stanowisko zarobiło $${m}`,
+  units:{khz:'kHz',mhz:'MHz',ghz:'GHz',ops:'op/s',sec:'s',ms:'ms',us:'µs',ns:'ns',min:'min',h:'h',d:'d',um:'µm',nm:'nm',tr:'tranzystorów',cores:'rdzeni',thr:'wątków'},
+  big:['','tys.','mln','mld','bln','bld','tln','tld','kwd','kwdl','kwnt','kwntl','sks','sksl','spt','sptl','okt','oktl'],
+  si:['','k','M','G','T','P','E','Z','Y','R','Q'],
+  factsT:(y,tr,pr,c)=>`${y} · ${tr} · ${pr} · ${c}`,
+  facts:['Pierwszy seryjny mikroprocesor, siedział w kalkulatorze Busicom 141-PF','Mózg Altaira 8800, od którego zaczęły się komputery osobiste','Chip za 25 dolarów: Apple II, NES i Commodore 64','Serce ZX Spectrum i tysięcy domowych komputerów','Praprzodek x86: od niego pochodzą wszystkie procesory PC','Pierwszy Macintosh, Amiga i Mega Drive','IBM PC/AT i tryb chroniony','Pierwszy 32-bitowy x86',
+    'Podwajanie zegara w chipie: 66 MHz na szynie 33','Superskalar: do dwóch instrukcji na takt','Legenda podkręcania: szyna z 66 na 100 i 300 MHz zmieniało się w 450','Pierwszy chip PC z 1 GHz, w marcu 2000','Wyścig gigaherców i Hyper-Threading','Pierwszy 64-bitowy x86 do domowych PC','Dwa rdzenie i krótki potok przywróciły Intelowi prowadzenie','Ludowy czterordzeniowiec: z 2,4 do 3,6 GHz',
+    'Nehalem: kontroler pamięci w procesorze i pierwszy Turbo Boost','Sandy Bridge, ulubieniec overclockerów','Rekord świata 8 794 MHz na ciekłym azocie, 2012','Pierwszy ośmiordzeniowiec Intela do desktopów','Powrót AMD: 8 rdzeni i 16 wątków','5 GHz w turbo prosto z pudełka','16 rdzeni na chipletach','Rekord świata 9 206 MHz na ciekłym helu',
+    '64 rdzenie i 128 wątków w jednym gnieździe','96 rdzeni dla serwerów','Szafa 42U: 20 serwerów po dwa EPYC, 3 840 rdzeni','Nr 1 na TOP500 (listopad 2026): 2,198 eksaflopsa, około 13 mln rdzeni','Powłoki wokół gwiazdy łapią jej światło i liczą','Materia na granicy Bremermanna: 1,36·10⁵⁰ bit/s na kilogram'],
+  names:{'@rack':'Szafa serwerowa','@matr':'Mózg matrioszka','@comp':'Komputronium'},
+  p:{mult:['Mnożnik','Podnosisz mnożnik taktowania rdzenia','Mnożnik wyżej. Zegar pełznie w górę.'],vcore:['Napięcie rdzenia','Więcej woltów, wyższy zegar, ale i więcej ciepła','Dorzucone wolty. Trzymaj się, krzemie.'],
+    paste:['Pasta termoprzewodząca','Cienka warstwa między chipem a radiatorem','Świeża pasta. Ciepło lepiej schodzi.'],fan:['Wentylator','Większy i szybszy wentylator','Głośno, ale dmucha.'],
+    ram:['Taktowanie pamięci','Szybsza pamięć, mniej czekania','Pamięć podkręcona.'],bclk:['Zegar bazowy','Kręcisz szynę i rośnie wszystko naraz','Szyna poszła w górę.'],
+    asm:['Asembler','Gorące pętle przepisane ręcznie','Przepisane w asemblerze. Szybko i strasznie.'],timings:['Timingi','Ściskasz opóźnienia pamięci','Timingi ściśnięte.'],
+    psu:['Zasilacz','Równe napięcie pod każdym obciążeniem','Nowy zasilacz. Napięcie jak struna.'],vrm:['Sekcja zasilania','Więcej faz na płycie, mniej tętnień','Sekcja zasilania wzmocniona.'],
+    tower:['Chłodzenie wieżowe','Ciepłowody i wentylator 120 mm','Wieża stoi. Ciepłowody pracują.'],turbo:['Tryb turbo','Krótkie przyspieszenie: dochód ×3','Turbo gotowe. Wciśnij T.'],
+    compiler:['Kompilator z optymalizacją','Kod budowany z pełną optymalizacją','Przebudowane z -O3.'],simd:['Instrukcje wektorowe','Jedna instrukcja liczy wiele liczb naraz','Wektory włączone.'],
+    llc:['Kompensacja spadku napięcia','LLC: napięcie nie siada pod obciążeniem','LLC ustawione.'],aio:['Chłodzenie wodne AIO','Pompa na chipie i chłodnica z wentylatorami','AIO bulgocze i chłodzi.'],
+    bios:['Zmodowany BIOS','Odblokowuje ukryte ustawienia','BIOS wgrany. Pojawiły się nowe opcje.'],lapping:['Docieranie','Pokrywa i radiator szlifowane do lustra','Dotarte do lustra.'],
+    bin:['Selekcja chipów','Ze stu chipów bierzesz najlepszy','Złoty egzemplarz znaleziony.'],loop:['Własna pętla wodna','Blok, zbiornik i rurki','Pętla zalana. Pięknie.'],
+    delid:['Skalpowanie','Zdejmujesz pokrywę i kładziesz ciekły metal','Oskalpowany. Pod pokrywą ciekły metal.'],smt:['Wielowątkowość','Dwa wątki na każdy rdzeń','Wątki podwojone.'],
+    chiller:['Chiller','Chłodzi ciecz poniżej temperatury pokojowej','Chiller pompuje zimno.'],cache:['Podkręcanie cache','Szybszy cache i szyna między rdzeniami','Cache podkręcony.'],
+    dice:['Suchy lód','Miedziany kubek i kruszony suchy lód: −78 °C','Suchy lód dymi w kubku.'],gpu:['Obliczenia na GPU','Tysiące wątków na karcie graficznej','Karta graficzna liczy.'],
+    ln2:['Ciekły azot','Kubek i azot z Dewara: −196 °C','Azot leje się. Wszystko we mgle.'],numa:['Drugie gniazdo','Dwa procesory na jednej płycie','Drugi procesor na miejscu.'],
+    lhe:['Ciekły hel','−269 °C, tak bije się rekordy świata','Hel wrze. Rekordy blisko.'],net:['Szybka sieć','Węzły rozmawiają z minimalnym opóźnieniem','Sieć położona.'],
+    sched:['Planista zadań','Żaden rdzeń się nie nudzi','Planista rozrzucił zadania.'],photon:['Fotonika','Światło zamiast elektronów między węzłami','Światło biegnie falowodami.'],
+    reverse:['Obliczenia odwracalne','Omijasz granicę Landauera: prawie bez ciepła','Obliczenia odwracalne. Ciepła prawie brak.'],
+    bg:['Zadania w tle','Procesor jest obciążony, nawet gdy nie klikasz','Zadania w tle ruszyły.'],stress:['Test obciążeniowy','Większy dochód, gdy obciążenie 90% i więcej','Test obciążeniowy buczy.'],
+    thermo:['Kontrola temperatury','Sam zdejmuje obciążenie przed przegrzaniem','Kontrola temperatury włączona.'],admin:['Admin','Szybciej podnosi po niebieskim ekranie i trzyma dochód offline','Admin na zmianie.'],
+    aturbo:['Autoturbo','Sam włącza turbo, na ostatnim poziomie turbo się nie wyłącza','Autoturbo podłączone.'],buyer:['Zaopatrzeniowiec','Sam kupuje najtańsze ulepszenie','Zaopatrzeniowiec ruszył na rynek.']},
+  hint:'Klikaj albo trzymaj stanowisko, żeby obciążyć procka',hintT:'T — turbo',throt:'Przegrzanie! Zegar zrzucony',bsodT:'Niebieski ekran! Restart',bsodS:'BŁĄD KRYTYCZNY',bsodR:s=>`Restart za ${s} s`,
+  duelH:'Pojedynek w liczeniu π: kto szybciej policzy. Profil Ekstrem jest o 8% szybszy, ale może położyć system',prof:'Profil:',pf0:'Cichy',pf1:'Zwykły',pf2:'Ekstrem',
+  opp:['Sąsiad z laptopem','Overclocker z forum','Mistrz świata'],oppT:x=>`Czas: ${x}`,youT:x=>`Twój: ${x}`,race:'Licz',rest:s=>`Odpoczywa ${s} s`,prize:m=>`Nagroda $${m}`,
+  piRun:'Liczę π…',win:'Wygrana',lose:'Przegrana',crash:'System padł',again:'Jeszcze raz',ok:'Zamknij',slYou:'Ty',slOpp:'Rywal',slProf:'Profil',slPrize:m=>`Nagroda $${m}`,slCrash:'Niebieski ekran w trakcie liczenia',
+  recH:'Rekord taktowania',recP:(b,h)=>`Trzymaj przycisk: mnożnik rośnie, rośnie też ryzyko. Puść, żeby zapisać wynik. Twój rekord na tym chipie: ${b}. Zapas chłodzenia: +${h}%`,recBtn:'Trzymaj, żeby kręcić',recNo:'Na tym etapie nie kręci się zegara',recNew:(f,m)=>`Nowy rekord: ${f}! Nagroda $${m}`,recSame:f=>`Zapisano ${f}, ale bez rekordu`,recCrash:'Nie wytrzymał. Niebieski ekran',
+  colH:(n,b)=>`W kolekcji ${n} z 30 chipów · +${b}% do dochodu. Chip trafia tu, gdy wkładasz następny`,colRec:f=>`rekord ${f}`,colPi:x=>`π ${x}`,colLock:'Jeszcze nie dotarłeś',colCur:'Na stanowisku',
+  achH:(n,m,b)=>`Zdobyte ${n} z ${m} · +${b}% do dochodu`,achT:n=>`Osiągnięcie: ${n} · +2% do dochodu`,
+  reset:'Resetuj',resetQ:'Na pewno skasować cały postęp? Wciśnij jeszcze raz',saveNote:'Postęp zapisuje się w tej przeglądarce. Gdy karta jest zamknięta, stanowisko zarabia część dochodu.',other:'Inna gra:',krut:'Kręć wał — tuning silnika',sndOn:'Dźwięk: wł.',sndOff:'Dźwięk: wył.',
+  swT:n=>`${n} na stanowisku!`,buyT:n=>n,
+  achN:{st:v=>ST[v].n.startsWith('@')?L.pl.names[ST[v].n]:ST[v].n,perf:v=>`${fmtP(v)}`,life:v=>`$${fmt(v)} w sumie`,clk:v=>`${fmt(v)} kliknięć`,win:v=>v===1?'Pierwsza wygrana':`${v} wygranych w π`,champ:()=>'Mistrz świata pokonany',ghz:v=>`Rekord ${fmtF(v)}`,wr:()=>'Szybciej niż rekord świata',
+    bsod:v=>v===1?'Niebieski ekran':`${v} niebieskich ekranów`,cold:v=>v<-200?'Helowy chłód':'Azotowy chłód',rb:v=>v===1?'Nowy zestaw':`${v} zestawów`,bg:()=>'Zawsze w pracy',stress:()=>'Test na maksa',aturbo:()=>'Wieczne turbo',col:v=>`Kolekcja: ${v}`},
+  achD:{st:v=>`Włóż ${ST[v].n.startsWith('@')?L.pl.names[ST[v].n]:ST[v].n}`,perf:v=>`Rozkręć szybkość do ${fmtP(v)}`,life:v=>`Zarób w sumie $${fmt(v)}`,clk:v=>`Kliknij ${fmt(v)} razy`,win:v=>`Wygraj ${v===1?'pojedynek':v+' pojedynków'} w π`,champ:()=>'Pokonaj mistrza świata w π',ghz:v=>`Ustaw rekord taktowania od ${fmtF(v)}`,wr:()=>'Rekord taktowania powyżej 9 206 MHz',
+    bsod:v=>`Złap ${v===1?'niebieski ekran':v+' niebieskich ekranów'}`,cold:v=>`Schłodź procka do ${v} °C`,rb:v=>v===1?'Złóż stanowisko od nowa':`Złóż stanowisko od nowa ${v} razy`,bg:()=>'Zadania w tle na maksa',stress:()=>'Test obciążeniowy do 30',aturbo:()=>'Autoturbo na maksa',col:v=>`Zbierz ${v} chipów`}}};
+/* ---------- состояние ---------- */
+const KEY='razgon-v1';
+const fresh=()=>({v:1,money:0,run:0,life:0,stage:0,top:0,lv:{},rep:0,gar:[],ach:{},cnt:{},fr:{},frMax:0,pi:{},rcd:[0,0,0],prof:1,lang:'',snd:false,buy:1,autoOn:true,tab:'build',clicks:0,t:Date.now()});
+let S=fresh();
+const R={t:0,load:0,hold:false,T:30,tOn:0,tCd:0,bsod:0,fan:0,flash:0,thr:false,thrT:0,aacc:0,hist:[],pulse:0,click:[],float:[],fog:[],tick:0};
+let LG='en';
+const $=s=>document.querySelector(s);
+const t=(k,...a)=>{const v=(L[LG]&&L[LG][k]!==undefined)?L[LG][k]:L.en[k];return typeof v==='function'?v(...a):v};
+const lv=id=>S.lv[id]||0;
+const st=()=>ST[S.stage];
+const endless=()=>S.stage===LAST;
+const chipName=i=>{const n=ST[i].n;return n.startsWith('@')?t('names')[n]:n};
+const isPart=p=>!!p.per;
+/* ---------- числа ---------- */
+function fmt(n){
+  if(!isFinite(n))return '∞';if(n<0)return '−'+fmt(-n);
+  if(n<1e5)return (n<10&&n%1?n.toFixed(1):Math.floor(n).toString()).replace('.',t('dec')).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+  const e=Math.floor(Math.log10(n)/3),B=t('big');
+  if(e<B.length){const v=n/10**(3*e);return v.toFixed(v<10?2:v<100?1:0).replace('.',t('dec'))+' '+B[e]}
+  const ex=Math.floor(Math.log10(n));return (n/10**ex).toFixed(2).replace('.',t('dec'))+'e'+ex;
+}
+const fx=(v,d=2)=>(+v.toFixed(d)).toString().replace('.',t('dec'));
+function fmtP(v){const U=t('units'),P=t('si');if(v<1000)return fx(v,0)+' '+U.ops;const e=Math.floor(Math.log10(v)/3);
+  if(e<P.length){const x=v/10**(3*e);return fx(x,x<10?2:x<100?1:0)+' '+P[e]+(L[LG].siSp?' ':'')+U.ops}
+  const ex=Math.floor(Math.log10(v));return fx(v/10**ex,2)+'e'+ex+' '+U.ops}
+function fmtF(m){const U=t('units');if(m<1)return fx(m*1000,0)+' '+U.khz;if(m<1000)return fx(m,m<10?2:m<100?1:0)+' '+U.mhz;return fx(m/1000,3)+' '+U.ghz}
+function fmtT(s){const U=t('units');if(!isFinite(s))return '∞';if(s<1e-6)return fx(s*1e9,1)+' '+U.ns;if(s<1e-3)return fx(s*1e6,1)+' '+U.us;if(s<1)return fx(s*1000,1)+' '+U.ms;if(s<60)return fx(s,2)+' '+U.sec;
+  if(s<3600)return Math.floor(s/60)+' '+U.min+' '+Math.round(s%60)+' '+U.sec;if(s<86400)return Math.floor(s/3600)+' '+U.h+' '+Math.round(s%3600/60)+' '+U.min;return Math.floor(s/86400)+' '+U.d+' '+Math.round(s%86400/3600)+' '+U.h}
+function fmtTr(n){if(!n)return '—';return (n>=1e9?fx(n/1e9,n>=1e10?1:2)+' '+t('big')[3]:n>=1e6?fx(n/1e6,1)+' '+t('big')[2]:fmt(n))+' '+t('units').tr}
+function fmtNm(n){const U=t('units');if(n<0)return 'Intel 7';if(!n)return '';return n>=1000?fx(n/1000,1)+' '+U.um:n+' '+U.nm}
+function dur(sec){const U=t('units');sec=Math.round(sec);if(sec<3600)return Math.max(1,Math.round(sec/60))+' '+U.min;return Math.floor(sec/3600)+' '+U.h+(sec%3600>=60?' '+Math.round(sec%3600/60)+' '+U.min:'')}
+/* ---------- прокачка и потолки ---------- */
+const ncapAt=(p,s)=>s<p.u?0:Math.min(p.mx||1e9,p.per*(s-p.u+1));
+const ncap=p=>ncapAt(p,S.stage);
+const cap=p=>p.k==='oc'&&endless()&&S.stage>=p.u?Infinity:ncap(p);
+const lstart=p=>S.stage<=p.u?0:Math.min(ncapAt(p,S.stage-1),ncap(p));
+const amax=a=>a.id==='stress'&&endless()?Infinity:a.max;
+const capOf=p=>isPart(p)?cap(p):amax(p);
+const ocOpen=()=>PARTS.filter(p=>p.k==='oc'&&p.u<=S.stage);
+const wSum=()=>ocOpen().reduce((a,p)=>a+p.w,0)||1;
+const prog=p=>{const lo=lstart(p),hi=ncap(p);return hi>lo?Math.min(1,Math.max(0,(lv(p.id)-lo)/(hi-lo))):0};
+const Q=()=>ocOpen().reduce((a,p)=>a+p.w*prog(p),0)/wSum();
+const RHO=.0023;
+const xtra=p=>endless()?Math.max(0,lv(p.id)-ncap(p)):0;
+const pM=()=>endless()?Math.exp(ocOpen().reduce((a,p)=>a+xtra(p)*Math.log(1+RHO*p.w),0)):1;
+const clkN=()=>{const s=st();return s.f0?s.f0+(s.f1-s.f0)*Q():0};
+const clk=()=>clkN()*(R.thr?.5:1);
+const perfN=()=>{const s=st();return (s.st+(s.mx-s.st)*Q())*pM()};
+const perf=()=>perfN()*(R.thr?.5:1);
+/* охлаждение: ступень лучшего кулера, сила всех кулеров, температура хладагента */
+const coolParts=()=>PARTS.filter(p=>p.k==='cool');
+const coolTier=()=>coolParts().reduce((a,p)=>lv(p.id)>0?Math.max(a,p.ct):a,0);
+const coolC=()=>1+coolParts().reduce((a,p)=>a+p.cw*lv(p.id),0);
+const Tc=()=>{const ct=coolTier();return ct?coolParts().find(p=>p.ct===ct).tc:35};
+const turboOn=()=>R.tOn>0||lv('aturbo')>=5&&lv('turbo')>0;
+const heat=()=>(18+4.4*S.stage)*(1+1.2*Q())**1.6*(turboOn()?1.6:1)*(lv('reverse')?1/(1+.15*lv('reverse')):1);
+const Teq=l=>Math.min(125,Tc()+l*heat()/coolC());
+const loadCap=()=>Math.max(0,(92-Tc())*coolC()/heat());
+/* множители дохода */
+const garN=()=>(S.gar||[]).filter(Boolean).length;
+const colM=()=>1+.03*garN();
+const achN=()=>Object.keys(S.ach||{}).length;
+const achM=()=>1+.02*achN();
+const repM=()=>1+.05*S.rep;
+const stressM=()=>R.load>=.895?1+.25*lv('stress'):1;
+const base=()=>perf()*st().K*repM()*colM()*achM();
+const incomeNow=()=>R.bsod>0?0:base()*R.load*stressM()*(turboOn()?3:1);
+const offFrac=()=>.25+.1*lv('admin');
+const offH=()=>8+4*lv('admin');
+const rebootT=()=>Math.max(1.5,8-1.3*lv('admin'));
+const repGain=()=>Math.floor(Math.cbrt(S.run/1e6));
+/* ---------- цены ---------- */
+const gsum=(b,g,l,n)=>n<=0?0:g===1?b*n:b*g**l*(g**n-1)/(g-1);
+function costRaw(p,n){
+  if(isPart(p))return gsum(p.b*st().pm,p.g,lv(p.id)-lstart(p),n);
+  if(p.id==='stress'&&endless()){const l=lv(p.id),n1=Math.min(n,Math.max(0,p.max-l));return gsum(p.b,p.g,l,n1)+gsum(p.b*st().pm,p.g,Math.max(0,l-p.max),n-n1)}
+  return gsum(p.b,p.g,lv(p.id),n);
+}
+const room=p=>Math.max(0,capOf(p)-lv(p.id));
+const locked=p=>isPart(p)?p.u>S.stage:((p.id==='stress'||p.id==='thermo')&&!lv('bg'))||(p.id==='aturbo'&&!lv('turbo'));
+function maxN(p){let n=0;const M=S.money,r=room(p);if(r<=0)return 0;
+  let lo=0,hi=Math.min(r,1e4);while(lo<hi){const m=Math.ceil((lo+hi)/2);if(costRaw(p,m)<=M)lo=m;else hi=m-1}return lo}
+function wantN(p){const r=room(p);if(!r)return 0;if(S.buy===0)return Math.max(1,maxN(p));return Math.min(S.buy,r)}
+function buy(p,n,quiet){
+  if(locked(p))return false;n=n||wantN(p);if(n<=0)return false;const c=costRaw(p,n);if(S.money<c)return false;
+  S.money-=c;S.lv[p.id]=lv(p.id)+n;
+  if(!quiet){toast(t('p')[p.id][2]);pop(660);R.flash=Math.max(R.flash,.25)}
+  if(p.id==='turbo'&&lv('turbo')===1&&!quiet)toast(t('hintT'));
+  checkAch();return true;
+}
+const allParts=()=>PARTS.concat(AUTO);
+function cheapest(){let best=null,bc=Infinity;for(const p of allParts()){if(locked(p)||room(p)<=0)continue;const c=costRaw(p,1);if(c<bc){bc=c;best=p}}return best}
+function bulkRun(){let n=0;for(let i=0;i<2000;i++){const p=cheapest();if(!p||S.money<costRaw(p,1))break;buy(p,1,true);n++}if(n){pop(880);toast('+'+n);build();checkAch()}}
+/* ---------- смена чипа и новая сборка ---------- */
+const partsAll=()=>PARTS.filter(p=>p.u<=S.stage);
+const maxedCount=()=>partsAll().filter(p=>lv(p.id)>=ncap(p)).length;
+const canSwap=()=>S.stage<LAST&&maxedCount()===partsAll().length&&S.money>=st().sw;
+function swap(){if(!canSwap())return;S.money-=st().sw;S.gar[S.stage]=1;S.stage++;S.top=Math.max(S.top,S.stage);R.T=Tc();R.flash=1;
+  toast(t('swT',chipName(S.stage)));pop(990);build();checkAch();save()}
+function rebuild(){const g=repGain();if(g<1)return;
+  const keep={rep:S.rep+g,life:S.life,gar:S.gar,ach:S.ach,cnt:S.cnt,fr:S.fr,frMax:S.frMax,pi:S.pi,top:S.top,lang:S.lang,snd:S.snd,buy:S.buy,autoOn:S.autoOn,prof:S.prof,clicks:S.clicks,tab:S.tab};
+  S=Object.assign(fresh(),keep);S.cnt.rb=(S.cnt.rb||0)+1;Object.assign(R,{load:0,T:30,tOn:0,tCd:0,bsod:0,thr:false});
+  toast(t('rbT',g));R.flash=1;build();checkAch();save()}
+/* ---------- сохранение ---------- */
+function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){let s=null;try{s=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  const f=fresh();if(!s)return f;Object.assign(f,s);for(const k of ['lv','ach','cnt','fr','pi'])f[k]=Object.assign({},s[k]||{});
+  f.stage=Math.min(LAST,Math.max(0,f.stage|0));f.top=Math.max(f.top||0,f.stage);if(!Array.isArray(f.rcd))f.rcd=[0,0,0];return f}
+/* ---------- деньги ---------- */
+const RB={buf:[],acc:0,t:0};
+function earn(v,quiet){if(!(v>0))return;S.money+=v;S.run+=v;S.life+=v;if(!quiet)RB.acc+=v}
+function rbTick(dt){RB.t+=dt;if(RB.t>=.5){RB.buf.push(RB.acc/RB.t);RB.acc=0;RB.t=0;if(RB.buf.length>10)RB.buf.shift()}}
+const realRate=()=>RB.buf.length?RB.buf.reduce((a,b)=>a+b,0)/RB.buf.length:0;
+/* ---------- ачивки ---------- */
+const ACH=[['st',1],['st',3],['st',5],['st',8],['st',10],['st',12],['st',14],['st',16],['st',18],['st',20],['st',23],['st',26],['st',27],['st',29],
+  ['perf',1e6],['perf',1e9],['perf',1e12],['perf',1e15],['perf',1e18],['life',1e6],['life',1e12],['life',1e18],['life',1e24],['life',1e30],
+  ['clk',100],['clk',1000],['clk',10000],['win',1],['win',10],['win',50],['champ',1],['ghz',1000],['ghz',3000],['ghz',5000],['ghz',8000],['wr',1],
+  ['bsod',1],['bsod',25],['cold',-150],['cold',-250],['rb',1],['rb',5],['bg',1],['stress',1],['aturbo',1],['col',10],['col',29]];
+const achId=a=>a[0]+'_'+a[1];
+function achTest(a){const [k,v]=a,C=S.cnt;switch(k){
+  case 'st':return S.top>=v;case 'perf':return perfN()>=v;case 'life':return S.life>=v;case 'clk':return S.clicks>=v;case 'win':return (C.win||0)>=v;case 'champ':return !!C.champ;
+  case 'ghz':return S.frMax>=v;case 'wr':return S.frMax>9206;case 'bsod':return (C.bsod||0)>=v;case 'cold':return (C.cold||99)<=v;case 'rb':return (C.rb||0)>=v;
+  case 'bg':return lv('bg')>=20;case 'stress':return lv('stress')>=30;case 'aturbo':return lv('aturbo')>=5;case 'col':return garN()>=v}return false}
+function checkAch(){for(const a of ACH){const id=achId(a);if(S.ach[id])continue;if(achTest(a)){S.ach[id]=1;toast(t('achT',t('achN')[a[0]](a[1])));pop(1200)}}}
+/* ---------- рисунок: стенд, кулер, память, монитор ---------- */
+const cv=$('#cv'),cx=cv.getContext('2d');let SC=1,DPR=1;
+function resize(){const r=cv.getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);cv.width=Math.max(300,Math.round(r.width*DPR));cv.height=Math.max(170,Math.round(r.height*DPR));SC=cv.width/900}
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const c01=x=>Math.max(0,Math.min(1,x));
+function rr(x,y,w,h,r){const c=cx;r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function circ(x,y,r,col){cx.fillStyle=col;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}
+function txt(s,x,y,size,col,al='center',font='JetBrains Mono',w=700){cx.font=`${w} ${size}px "${font}",monospace`;cx.fillStyle=col;cx.textAlign=al;cx.textBaseline='middle';cx.fillText(s,x,y)}
+function lg(x0,y0,x1,y1,st){const g=cx.createLinearGradient(x0,y0,x1,y1);st.forEach((c,i)=>g.addColorStop(i/(st.length-1),c));return g}
+const tier=(id,k=3)=>Math.min(4,Math.ceil(lv(id)/k));
+const TC4=['#5d646b','#9aa1a8','#2ee6ff','#19c37d','#ffd23f'];
+const CX0=250,CY0=232;
+function era(){const s=S.stage;return s<=5?0:s<=9?1:s<=13?2:3}
+function fan(x,y,r,a,col,hub){const c=cx;c.save();c.translate(x,y);c.fillStyle='#14191d';c.beginPath();c.arc(0,0,r,0,7);c.fill();c.strokeStyle='#2b343c';c.lineWidth=2;c.stroke();
+  c.rotate(a);c.fillStyle=col;for(let i=0;i<7;i++){c.rotate(Math.PI*2/7);c.beginPath();c.moveTo(r*.18,0);c.quadraticCurveTo(r*.6,-r*.32,r*.9,-r*.08);c.quadraticCurveTo(r*.6,r*.05,r*.18,r*.12);c.fill()}
+  c.fillStyle=hub||'#2b343c';c.beginPath();c.arc(0,0,r*.22,0,7);c.fill();c.restore()}
+function board(){
+  const c=cx,e=era(),pcb=['#1e5a3a','#1d5c3c','#1b5637','#111518'][e],edge=['#164a2f','#164a2f','#144429','#0b0e10'][e];
+  rr(24,20,542,480,10);c.fillStyle=edge;c.fill();rr(28,24,534,472,8);c.fillStyle=pcb;c.fill();
+  // дорожки
+  c.strokeStyle=e===3?'rgba(120,140,160,.12)':'rgba(170,220,170,.16)';c.lineWidth=1.4;c.beginPath();
+  for(let i=0;i<14;i++){const y=60+i*30;c.moveTo(CX0+60,CY0-40+i*6);c.lineTo(380,y);c.lineTo(540,y)}
+  for(let i=0;i<10;i++){const x=60+i*44;c.moveTo(CX0-30+i*6,CY0+60);c.lineTo(x,360);c.lineTo(x,480)}c.stroke();
+  // бегущие импульсы, когда проц нагружен
+  if(!calm&&R.load>.05&&R.bsod<=0){c.fillStyle=e===3?'rgba(46,230,255,.8)':'rgba(255,230,120,.85)';const n=Math.round(4+R.load*14);
+    for(let i=0;i<n;i++){const u=(R.t*.7*(1+R.load)+i/n)%1,k=i%14;if(i%2){const y=60+k*30,x0=CX0+60,y0=CY0-40+k*6;let px,py;if(u<.5){px=x0+(380-x0)*u*2;py=y0+(y-y0)*u*2}else{px=380+(540-380)*(u-.5)*2;py=y}c.fillRect(px-1.5,py-1.5,3,3)}
+      else{const j=k%10,x=60+j*44,x0=CX0-30+j*6;let px,py;if(u<.5){px=x0+(x-x0)*u*2;py=CY0+60+(360-CY0-60)*u*2}else{px=x;py=360+120*(u-.5)*2}c.fillRect(px-1.5,py-1.5,3,3)}}}
+  // шелкография
+  txt(['MICRO KIT','AT BOARD','ATX REV 2','ATX PRO'][e],44,484,10,'rgba(255,255,255,.35)','left');
+  // слоты расширения
+  for(let i=0;i<3;i++){const y=380+i*36;c.fillStyle=e===0?'#1b1b1b':e===1?'#20201e':e===2?'#e8e4da':'#2a2f35';rr(64,y,420,10,3);c.fill();if(e===3&&i===0){c.fillStyle='#8a939c';c.fillRect(64,y,420,2)}}
+  // память
+  memory();
+  // питание вокруг сокета
+  if(lv('vrm')){const vt=tier('vrm');c.fillStyle='#3a4148';for(let i=0;i<6;i++){rr(162,150+i*24,18,18,3);c.fill()}for(let i=0;i<5;i++){rr(204+i*24,118,18,18,3);c.fill()}
+    c.fillStyle=lg(0,140,0,300,[TC4[vt],'#2b3036']);rr(140,140,18,164,4);c.fill();c.fillStyle=lg(196,0,330,0,[TC4[vt],'#2b3036']);rr(196,96,134,18,4);c.fill();
+    c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=1;c.beginPath();for(let y=146;y<300;y+=6){c.moveTo(140,y);c.lineTo(158,y)}for(let x=200;x<328;x+=6){c.moveTo(x,96);c.lineTo(x,114)}c.stroke()}
+  if(lv('llc')){c.fillStyle='#1b1d20';rr(138,312,24,16,2);c.fill();txt('LLC',150,320,7,'#9aa1a8')}
+  // BIOS-чип
+  c.fillStyle='#14171a';rr(430,330,34,26,3);c.fill();txt('BIOS',447,343,8,lv('bios')?'#ffd23f':'#7d8a94');if(lv('bios')&&!calm&&Math.sin(R.t*5)>0)circ(458,334,2.5,'#ffd23f');
+  // видеокарта
+  if(lv('gpu')){const gt=tier('gpu',2);c.fillStyle='#1b1f24';rr(56,366,440,44,8);c.fill();c.strokeStyle=TC4[gt];c.lineWidth=2;rr(56,366,440,44,8);c.stroke();
+    for(let i=0;i<3;i++)fan(150+i*120,388,19,R.fan*1.3+i,'#3a434b','#1b1f24');if(gt>=3){c.fillStyle='rgba(46,230,255,.35)';c.fillRect(60,404,432,3)}}
+  // второй сокет
+  if(lv('numa')){c.fillStyle='#2b3036';rr(62,52,72,72,6);c.fill();c.fillStyle='#c8ccd0';rr(70,60,56,56,6);c.fill();c.fillStyle='#8d949b';for(let i=0;i<7;i++)c.fillRect(74,66+i*7,48,3);txt('CPU1',98,128,8,'rgba(255,255,255,.5)')}
+  // сетевая карта
+  if(lv('net')){c.fillStyle='#1b3a2a';rr(392,440,110,22,3);c.fill();for(let i=0;i<4;i++)circ(404+i*12,451,2.5,!calm&&Math.random()<R.load?'#19c37d':'#24413a');
+    c.strokeStyle='#ff8a3c';c.lineWidth=4;c.beginPath();c.moveTo(502,446);c.bezierCurveTo(560,446,560,500,620,506);c.stroke();c.strokeStyle='#2ee6ff';c.beginPath();c.moveTo(502,456);c.bezierCurveTo(550,460,560,510,640,512);c.stroke()}
+  pkg();cooler();
+}
+function memory(){
+  const c=cx,s=S.stage,n=Math.min(4,1+Math.floor(lv('ram')/4)),tt=tier('timings');
+  if(s<=5){for(let i=0;i<Math.min(8,2+n*2);i++){const x=392+(i%2)*40,y=120+Math.floor(i/2)*52;c.fillStyle='#1b1b1b';rr(x,y,28,42,2);c.fill();c.fillStyle='#9aa1a8';for(let k=0;k<6;k++){c.fillRect(x-3,y+4+k*6,3,2);c.fillRect(x+28,y+4+k*6,3,2)}txt('RAM',x+14,y+21,7,'rgba(255,255,255,.5)')}return}
+  for(let i=0;i<4;i++){const x=392+i*22;c.fillStyle='#14171a';rr(x,110,12,240,3);c.fill()
+    if(i<n){if(s<=9){c.fillStyle='#1d6b3e';rr(x-2,120,16,210,2);c.fill();c.fillStyle='#14171a';for(let k=0;k<6;k++)c.fillRect(x,130+k*32,12,22)}
+      else{c.fillStyle=s>=14?['#3a4148','#6b7a88','#2f62c9','#c4241b','#d4a63c'][tt]:'#1d6b3e';rr(x-2,116,16,228,3);c.fill();
+        if(s>=19&&!calm){const h=(R.t*60+i*40)%360;c.fillStyle=`hsl(${h},90%,60%)`;c.fillRect(x-2,112,16,6)}else if(s<14){c.fillStyle='#14171a';for(let k=0;k<8;k++)c.fillRect(x,124+k*27,12,18)}}}}
+}
+function pkg(){
+  const c=cx,s=st(),pk=s.pk,x=CX0,y=CY0,lbl=s.n.replace(/^(Intel|AMD|MOS|Zilog|Motorola) /,'').replace('Core ','').slice(0,10);
+  if(pk.startsWith('dip')){const h=pk==='dip16'?60:pk==='dip64'?150:110,w=pk==='dip16'?26:pk==='dip64'?36:32,n=pk==='dip16'?8:pk==='dip64'?32:20;
+    c.fillStyle='#14171a';rr(x-w/2,y-h/2,w,h,3);c.fill();c.fillStyle='#c9ced3';for(let i=0;i<n;i++){const py=y-h/2+4+i*(h-8)/n;c.fillRect(x-w/2-5,py,5,2.5);c.fillRect(x+w/2,py,5,2.5)}
+    c.save();c.translate(x,y);c.rotate(-Math.PI/2);txt(lbl,0,0,9,'rgba(255,255,255,.75)');c.restore();circ(x,y-h/2+6,2.5,'#2b3036');return}
+  if(pk==='plcc'){c.fillStyle='#202427';rr(x-36,y-36,72,72,4);c.fill();c.fillStyle='#14171a';c.beginPath();c.moveTo(x-36,y-24);c.lineTo(x-24,y-36);c.lineTo(x-36,y-36);c.fill();txt(lbl,x,y,10,'rgba(255,255,255,.75)');return}
+  if(pk==='slot'){c.fillStyle='#14171a';rr(x-80,y-16,160,32,4);c.fill();c.fillStyle='#2b3036';rr(x-74,y-12,148,24,3);c.fill();txt(lbl,x,y,11,'rgba(255,255,255,.8)');return}
+  if(pk==='pga'){c.fillStyle='#d8d2c4';rr(x-44,y-44,88,88,5);c.fill();c.fillStyle='#b8b0a0';rr(x-40,y-40,80,80,4);c.fill();c.fillStyle=lg(x-18,y-18,x+18,y+18,['#e8c76a','#a8823a']);rr(x-18,y-18,36,36,3);c.fill();txt(lbl,x,y+30,8,'#4a4438');return}
+  const big=pk==='tr',W=big?118:92,H=big?138:92;c.fillStyle=big?'#8a5a2a':'#1f6b3a';rr(x-W/2,y-H/2,W,H,5);c.fill();
+  c.fillStyle=lg(x-W/2,y-H/2,x+W/2,y+H/2,['#eef1f4','#b9c0c7','#dfe3e7']);rr(x-W/2+8,y-H/2+8,W-16,H-16,8);c.fill();
+  if(lv('lapping')){c.fillStyle='rgba(255,255,255,.35)';rr(x-W/2+14,y-H/2+12,W-28,10,4);c.fill()}
+  txt(lbl,x,y,big?12:11,'#5d646b');if(pk==='am'){c.fillStyle='#d4a63c';c.beginPath();c.moveTo(x-W/2+10,y+H/2-10);c.lineTo(x-W/2+20,y+H/2-10);c.lineTo(x-W/2+10,y+H/2-20);c.fill()}
+}
+function frost(r,a){const g=cx.createRadialGradient(CX0,CY0,10,CX0,CY0,r);g.addColorStop(0,`rgba(230,245,255,${a})`);g.addColorStop(1,'rgba(230,245,255,0)');cx.fillStyle=g;cx.beginPath();cx.arc(CX0,CY0,r,0,7);cx.fill()}
+function fogPuff(x,y,k){if(calm)return;if(R.fog.length<70&&Math.random()<k)R.fog.push({x:x+rnd(-40,40),y:y+rnd(-10,10),vx:rnd(-14,14),vy:rnd(10,28),r:rnd(8,16),a:rnd(.1,.22),l:rnd(1.2,2.4)})}
+function radiator(){const c=cx;c.fillStyle='#1b1f24';rr(60,30,320,38,6);c.fill();c.strokeStyle='#2b343c';c.lineWidth=1;c.beginPath();for(let x=66;x<376;x+=5){c.moveTo(x,32);c.lineTo(x,66)}c.stroke();for(let i=0;i<3;i++)fan(116+i*104,49,16,R.fan+i,'#3a434b')}
+function cooler(){
+  const c=cx,ct=coolTier(),x=CX0,y=CY0,a=R.fan;
+  if(ct>=8)frost(170,ct===9?.5:.35);else if(ct>=6)frost(110,.25);
+  if(ct===0)return;
+  const dip=st().pk.startsWith('dip');
+  if(dip&&ct<=2){c.fillStyle=lg(x-17,0,x+17,0,['#9aa1a8','#d9dde1','#9aa1a8']);rr(x-17,y-20,34,40,3);c.fill();c.strokeStyle='rgba(0,0,0,.3)';c.beginPath();for(let i=0;i<5;i++){c.moveTo(x-14+i*7,y-20);c.lineTo(x-14+i*7,y+20)}c.stroke();if(ct===2)fan(x,y,18,a,'#4a5560');return}
+  if(ct===1){c.fillStyle=lg(x-30,0,x+30,0,['#9aa1a8','#d9dde1','#9aa1a8']);rr(x-30,y-30,60,60,4);c.fill();c.strokeStyle='rgba(0,0,0,.3)';c.beginPath();for(let i=0;i<8;i++){c.moveTo(x-28+i*8,y-30);c.lineTo(x-28+i*8,y+30)}c.stroke();return}
+  if(ct===2){c.fillStyle='#c9ced3';rr(x-38,y-38,76,76,6);c.fill();fan(x,y,34,a,'#4a5560');return}
+  if(ct===3){c.fillStyle=lg(x-62,0,x+62,0,['#8d949b','#e9eef2','#8d949b']);rr(x-62,y-32,124,64,4);c.fill();c.strokeStyle='rgba(0,0,0,.25)';c.beginPath();for(let i=0;i<26;i++){c.moveTo(x-60+i*4.6,y-32);c.lineTo(x-60+i*4.6,y+32)}c.stroke();
+    for(let i=0;i<4;i++)circ(x-30+i*20,y,5,'#c87533');c.fillStyle='#1b1f24';rr(x+62,y-58,20,116,4);c.fill();c.strokeStyle='#3a434b';c.lineWidth=2;c.beginPath();for(let i=0;i<9;i++){const yy=y-50+i*12+(a*30%12);c.moveTo(x+64,yy);c.lineTo(x+80,yy+4)}c.stroke();return}
+  if(ct===4){radiator();c.strokeStyle='#14171a';c.lineWidth=9;c.beginPath();c.moveTo(x-12,y-36);c.bezierCurveTo(x-20,y-110,150,90,150,68);c.moveTo(x+12,y-36);c.bezierCurveTo(x+20,y-120,300,100,300,68);c.stroke();
+    c.fillStyle='#1b1f24';c.beginPath();c.arc(x,y,42,0,7);c.fill();c.lineWidth=5;c.strokeStyle=`hsl(${(R.t*80)%360},90%,60%)`;c.beginPath();c.arc(x,y,36,0,7);c.stroke();txt('AIO',x,y,12,'#cfd6dc');return}
+  if(ct===5){radiator();c.fillStyle='rgba(180,220,255,.15)';rr(486,60,48,160,20);c.fill();c.fillStyle='rgba(46,230,255,.55)';rr(488,60+160*(1-.7),44,160*.7,18);c.fill();c.strokeStyle='rgba(200,230,255,.5)';c.lineWidth=2;rr(486,60,48,160,20);c.stroke();
+    c.strokeStyle='rgba(46,230,255,.75)';c.lineWidth=8;c.beginPath();c.moveTo(x+40,y-20);c.lineTo(440,y-20);c.lineTo(440,200);c.lineTo(486,200);c.moveTo(x-40,y);c.lineTo(110,y);c.lineTo(110,68);c.stroke();
+    if(!calm){c.save();c.setLineDash([6,10]);c.lineDashOffset=-R.t*60;c.strokeStyle='rgba(255,255,255,.6)';c.lineWidth=2;c.beginPath();c.moveTo(x+40,y-20);c.lineTo(440,y-20);c.lineTo(440,200);c.lineTo(486,200);c.stroke();c.restore()}
+    c.fillStyle='rgba(200,230,255,.35)';rr(x-42,y-42,84,84,8);c.fill();c.fillStyle='rgba(46,230,255,.55)';c.beginPath();c.arc(x,y,24+3*Math.sin(R.t*4),0,7);c.fill();c.strokeStyle='#c9ced3';c.lineWidth=3;rr(x-42,y-42,84,84,8);c.stroke();return}
+  if(ct===6){c.strokeStyle='#14171a';c.lineWidth=16;c.beginPath();c.moveTo(x+40,y-10);c.bezierCurveTo(500,y-10,560,360,790,372);c.moveTo(x+40,y+14);c.bezierCurveTo(480,y+40,540,400,790,396);c.stroke();
+    c.fillStyle='#2b3036';rr(x-44,y-44,88,88,8);c.fill();c.fillStyle='rgba(230,245,255,.5)';for(let i=0;i<14;i++)c.fillRect(x-40+(i*29)%80,y-40+(i*17)%80,3,3);txt('5°C',x,y,13,'#2ee6ff');return}
+  const pr=ct===7?46:52;c.fillStyle=lg(x-pr,0,x+pr,0,['#a0582a','#e09a5a','#a0582a']);c.beginPath();c.arc(x,y,pr,0,7);c.fill();
+  if(ct>=8){c.strokeStyle='#14171a';c.lineWidth=12;c.beginPath();c.arc(x,y,pr+6,0,7);c.stroke()}
+  c.fillStyle=ct===7?'#3a2a20':'#0e1418';c.beginPath();c.arc(x,y,pr-10,0,7);c.fill();
+  if(ct===7){c.fillStyle='#e9eef2';for(let i=0;i<9;i++){const ang=i*2.4,rr2=(i%3)*10+6;c.fillRect(x+Math.cos(ang)*rr2-4,y+Math.sin(ang)*rr2-4,9,8)}}
+  else{c.fillStyle=ct===9?'rgba(120,180,255,.45)':'rgba(220,240,255,.35)';c.beginPath();c.arc(x,y,pr-14,0,7);c.fill()}
+  txt(ct===7?'CO₂':ct===8?'LN₂':'LHe',x,y+pr+14,11,'#e9eef2');
+  fogPuff(x,y+pr*.6,ct===7?.25:.45);
+}
+function side(){
+  const c=cx,s=S.stage,ct=s<=25?coolTier():0;
+  if(s<=25&&lv('psu')){const pt=Math.min(4,Math.floor(lv('psu')/3));c.fillStyle='#1b1f24';rr(604,332,168,90,8);c.fill();c.strokeStyle=['#8a6a3a','#9aa1a8','#c9ced3','#d4a63c','#e9eef2'][pt];c.lineWidth=2;rr(604,332,168,90,8);c.stroke();
+    fan(650,377,30,R.fan*.8,'#3a434b');txt(['BRONZE','SILVER','GOLD','PLATINUM','TITANIUM'][pt],728,360,9,'#cfd6dc');txt(fmt(300+lv('psu')*150)+' W',728,384,12,'#e8f0f2')}
+  if(ct===6){c.fillStyle='#2b3036';rr(790,340,96,90,8);c.fill();c.fillStyle='#0b0f12';rr(800,350,76,26,4);c.fill();txt('5.0°C',838,363,13,'#2ee6ff');for(let i=0;i<4;i++){c.fillStyle='#3a434b';c.fillRect(800,386+i*9,76,4)}}
+  if(ct>=8){c.fillStyle=lg(810,0,880,0,['#8d949b','#e9eef2','#8d949b']);rr(812,300,66,180,24);c.fill();c.fillStyle='#5d646b';rr(832,290,26,14,4);c.fill();txt(ct===9?'He':'N₂',845,390,16,'#2b3036');fogPuff(845,300,.1)}
+  if(ct===7){c.fillStyle='#e8eef2';rr(790,436,96,52,6);c.fill();txt('CO₂',838,462,12,'#5d646b')}
+}
+function monitor(){
+  const c=cx,x=592,y=14,w=292,h=250,sx=x+10,sy=y+10,sw=w-20,sh=h-34;
+  c.fillStyle='#2b3036';c.fillRect(728,y+h,24,30);c.beginPath();c.ellipse(740,y+h+32,52,8,0,0,7);c.fill();
+  c.fillStyle='#14171a';rr(x,y,w,h,10);c.fill();c.fillStyle=R.bsod>0?'#1446b8':'#061017';rr(sx,sy,sw,sh,4);c.fill();
+  if(R.bsod>0){txt(t('bsodS'),sx+sw/2,sy+70,16,'#fff','center','Unbounded',800);txt(t('bsodR',Math.ceil(R.bsod)),sx+sw/2,sy+110,13,'#dfe8ff');txt('0x0000OC',sx+sw/2,sy+140,11,'rgba(255,255,255,.6)');return}
+  const s=st();txt(chipName(S.stage),sx+10,sy+14,12,'#cfe9dc','left','Unbounded',600);txt(turboOn()?'TURBO':s.y?String(s.y):'',sx+sw-10,sy+14,11,turboOn()?'#2ee6ff':'#7d8a94','right',turboOn()?'Unbounded':'JetBrains Mono',800);
+  if(BM.on){bmScreen(sx,sy,sw,sh);return}
+  if(REC.on||REC.show>0){recScreen(sx,sy,sw,sh);return}
+  const f=clk();txt(f?fmtF(f):fmtP(perf()),sx+10,sy+44,22,R.thr?'#ff4d4d':'#2ee6ff','left');
+  txt(f?fmtP(perf()):'',sx+sw-10,sy+44,11,'#9aa8b3','right');
+  const T=R.T;txt(Math.round(T)+'°C',sx+10,sy+70,14,T>90?'#ff4d4d':T>70?'#ff7a3c':T<0?'#2ee6ff':'#cfe9dc','left');
+  c.fillStyle='#0f1a22';rr(sx+70,sy+64,sw-80,10,4);c.fill();c.fillStyle=lg(sx+70,0,sx+sw-10,0,['#19c37d','#ffd23f','#ff4d4d']);rr(sx+70,sy+64,(sw-80)*R.load,10,4);c.fill();
+  // ядра
+  const n=Math.min(64,Math.max(1,s.c||64)),cols=Math.ceil(Math.sqrt(n*3.2)),rows=Math.ceil(n/cols),gw=sw-20,gh=rows<=2?28:sh-150,cw=gw/cols,ch=Math.min(26,gh/rows);
+  for(let i=0;i<n;i++){const cx2=sx+10+(i%cols)*cw,cy2=sy+86+Math.floor(i/cols)*ch,l=c01(R.load*(0.75+.25*Math.sin(R.t*3+i*1.7)));
+    c.fillStyle='#0f1a22';c.fillRect(cx2+1,cy2+1,cw-2,ch-2);c.fillStyle=T>90?'#ff4d4d':l>.8?'#ffd23f':'#19c37d';c.fillRect(cx2+1,cy2+1+(ch-2)*(1-l),cw-2,(ch-2)*l)}
+  if((s.c||0)>64)txt('×'+fmt(Math.round(s.c/64)),sx+sw-12,sy+86+rows*ch+8,10,'#7d8a94','right');
+  // график нагрузки
+  const gy=sy+sh-40;c.strokeStyle='#19c37d';c.lineWidth=1.5;c.beginPath();R.hist.forEach((v,i)=>{const px=sx+10+i*(sw-20)/59,py=gy+18-v*18;i?c.lineTo(px,py):c.moveTo(px,py)});c.stroke();
+  // программы
+  const sw2=PARTS.filter(p=>p.sw&&lv(p.id));sw2.forEach((p,i)=>{const bx=sx+10+i*40;c.fillStyle='#0f2a1e';rr(bx,sy+sh-16,36,13,3);c.fill();txt(p.sw,bx+18,sy+sh-9,8,'#19c37d')});
+
+}
+function rack(){const c=cx;
+  for(const [x0,w0,dim] of [[60,240,.55],[320,240,1]]){c.fillStyle='#14171a';rr(x0,24,w0,470,8);c.fill();c.strokeStyle='#2b343c';c.lineWidth=2;rr(x0,24,w0,470,8);c.stroke();
+    for(let i=0;i<20;i++){const yy=34+i*22.5;c.fillStyle=i%5===0?'#20262c':'#1b2026';c.fillRect(x0+10,yy,w0-20,20);
+      for(let k=0;k<4;k++)circ(x0+20+k*9,yy+10,2.4,!calm&&Math.random()<R.load*dim?(k%2?'#19c37d':'#2ee6ff'):'#24313a');
+      c.strokeStyle='#2b343c';c.lineWidth=1;c.beginPath();for(let k=0;k<12;k++){c.moveTo(x0+70+k*12,yy+3);c.lineTo(x0+70+k*12,yy+17)}c.stroke()}}
+  const ct=coolTier();if(ct>=7)for(let i=0;i<3;i++)fogPuff(80+i*160,480,.3);
+}
+function superc(){const c=cx,vx=300,vy=200;c.fillStyle=lg(0,20,0,500,['#0b1116','#121a20']);c.fillRect(24,20,542,480);
+  c.strokeStyle='rgba(46,230,255,.12)';c.lineWidth=1;c.beginPath();for(let i=-8;i<=8;i++){c.moveTo(vx,vy);c.lineTo(vx+i*80,500)}for(let k=1;k<9;k++){const yy=vy+(500-vy)*(k/9)**1.6;c.moveTo(24,yy);c.lineTo(566,yy)}c.stroke();
+  for(const sg of [-1,1])for(let k=0;k<7;k++){const d=1-k/8,x=vx+sg*(40+220*d),w=60*d,h=300*d,yy=vy-h*.35;c.fillStyle='#161c22';c.fillRect(sg<0?x-w:x,yy,w,h);
+    for(let j=0;j<10;j++)if(!calm&&Math.random()<R.load*.6)circ((sg<0?x-w:x)+rnd(4,w-4),yy+rnd(6,h-6),Math.max(1,2.5*d),j%2?'#19c37d':'#2ee6ff')}
+  txt('TOP500 #1',vx,44,14,'#2ee6ff','center','Unbounded',800);
+}
+function matr(){const c=cx,x=300,y=262;c.fillStyle='#03050a';c.fillRect(24,20,542,480);for(let i=0;i<90;i++){c.fillStyle='rgba(255,255,255,.5)';c.fillRect(30+(i*137)%530,26+(i*71)%468,1.5,1.5)}
+  const g=c.createRadialGradient(x,y,0,x,y,70);g.addColorStop(0,'#fffbe6');g.addColorStop(.3,'#ffd23f');g.addColorStop(1,'rgba(255,160,40,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,70,0,7);c.fill();
+  for(let k=0;k<4;k++){const r=95+k*48;c.strokeStyle=`rgba(46,230,255,${.55-k*.1})`;c.lineWidth=5-k;c.setLineDash([30,14+k*6]);c.lineDashOffset=(calm?0:R.t*(20-k*4))*(k%2?1:-1);c.beginPath();c.arc(x,y,r,0,7);c.stroke();c.setLineDash([])}
+}
+function comp(){const c=cx,x=300,y=262,a=calm?.6:R.t*.4,n=5,s=34,pts=[];for(let i=0;i<n;i++)for(let j=0;j<n;j++)for(let k=0;k<n;k++){let X=(i-2)*s,Y=(j-2)*s,Z=(k-2)*s;const X2=X*Math.cos(a)-Z*Math.sin(a),Z2=X*Math.sin(a)+Z*Math.cos(a),Y2=Y*Math.cos(a*.6)-Z2*Math.sin(a*.6),Z3=Y*Math.sin(a*.6)+Z2*Math.cos(a*.6),p=300/(300+Z3);pts.push([x+X2*p,y+Y2*p,p,i,j,k])}
+  c.fillStyle='#04060a';c.fillRect(24,20,542,480);c.strokeStyle='rgba(46,230,255,.18)';c.lineWidth=1;c.beginPath();for(const P of pts){for(const Q2 of pts){if(Math.abs(P[3]-Q2[3])+Math.abs(P[4]-Q2[4])+Math.abs(P[5]-Q2[5])===1&&P[3]+P[4]+P[5]<Q2[3]+Q2[4]+Q2[5]){c.moveTo(P[0],P[1]);c.lineTo(Q2[0],Q2[1])}}}c.stroke();
+  for(const P of pts){const on=!calm&&Math.random()<R.load*.3;circ(P[0],P[1],2.2*P[2],on?'#fff':'rgba(46,230,255,.8)')}
+  txt('1,36·10⁵⁰ bit/s/kg',x,480,12,'#2ee6ff');
+}
+function draw(dt){
+  const c=cx;c.setTransform(SC,0,0,SC,0,0);c.fillStyle=lg(0,0,0,520,['#11171c','#0b0f12']);c.fillRect(0,0,900,520);c.fillStyle='#1a2026';c.fillRect(0,500,900,20);
+  const s=S.stage;if(s<=25)board();else if(s===26)rack();else if(s===27)superc();else if(s===28)matr();else comp();
+  side();monitor();
+  // туман
+  for(let i=R.fog.length-1;i>=0;i--){const f=R.fog[i];f.l-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.r+=12*dt;if(f.l<=0){R.fog.splice(i,1);continue}const al=Math.min(f.a,f.l*.3);c.fillStyle=`rgba(230,240,248,${al.toFixed(3)})`;c.beginPath();c.arc(f.x,f.y,f.r,0,7);c.fill()}
+  // клики и всплывающие суммы
+  for(let i=R.click.length-1;i>=0;i--){const k=R.click[i];k.l-=dt;if(k.l<=0){R.click.splice(i,1);continue}c.strokeStyle=`rgba(46,230,255,${(k.l*2).toFixed(3)})`;c.lineWidth=2;c.beginPath();c.arc(k.x,k.y,(0.5-k.l)*90+6,0,7);c.stroke()}
+  for(let i=R.float.length-1;i>=0;i--){const f=R.float[i];f.l-=dt;f.y-=36*dt;if(f.l<=0){R.float.splice(i,1);continue}c.globalAlpha=Math.min(1,f.l*1.5);txt(f.s,f.x,f.y,f.size||16,f.col||'#ffd23f','center','Unbounded',800);c.globalAlpha=1}
+  if(R.flash>0){c.fillStyle=`rgba(255,255,255,${(R.flash*.25).toFixed(3)})`;c.fillRect(0,0,900,520);R.flash=Math.max(0,R.flash-dt*2)}
+}
+function floatTxt(x,y,s,col,size){if(R.float.length<30)R.float.push({x,y,s,col,size,l:1.1})}
+/* ---------- звук ---------- */
+let AC=null,NZ=null;
+function audio(){if(!S.snd)return null;if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();const b=AC.createBuffer(1,AC.sampleRate,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const src=AC.createBufferSource();src.buffer=b;src.loop=true;const f=AC.createBiquadFilter();f.type='bandpass';f.Q.value=.7;const g=AC.createGain();g.gain.value=0;src.connect(f);f.connect(g);g.connect(AC.destination);src.start();NZ={f,g}}catch(e){AC=null}}
+  if(AC&&AC.state==='suspended')AC.resume();return AC}
+function beep(f,d=.08,v=.08,type='sine'){const a=audio();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,a.currentTime);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+d);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+d+.02)}
+const pop=f=>beep(f||700,.07,.05);
+function sndTick(){if(!AC||!NZ)return;const on=S.snd&&R.bsod<=0;NZ.g.gain.setTargetAtTime(on?.012+.05*R.load:0,AC.currentTime,.1);NZ.f.frequency.setTargetAtTime(500+2500*R.load,AC.currentTime,.1)}
+/* ---------- тосты ---------- */
+function toast(s){const box=$('#toasts'),d=document.createElement('div');d.className='toast';d.textContent=s;box.prepend(d);while(box.children.length>4)box.lastChild.remove();setTimeout(()=>d.remove(),3200)}
+/* ---------- расчёт π: дуэль ---------- */
+const PI='3.14159265358979323846264338327950288419716939937510582097494459230781640628620899862803482534211706798214808651328230664709384460955058223172535940812848111745028410270193852110555964462294895493038196';
+const BM={on:false};
+const oppTime=l=>{const s=st();return [60,60*s.st/(s.st+.5*(s.mx-s.st)),60*s.st/s.mx*.97][l]};
+const myTime=()=>60*st().st/(perf()*[.92,1,1.08][S.prof]);
+const oppPrize=l=>base()*[12,35,100][l];
+function duel(l){
+  if(BM.on||R.bsod>0||REC.on||Date.now()<(S.rcd[l]||0))return;
+  const me=myTime(),op=oppTime(l),pr=S.prof;let p=pr===2?.06+Math.max(0,R.T-70)/120:pr===1?Math.max(0,R.T-92)/60:0;
+  Object.assign(BM,{on:true,l,t:0,dur:4.5,me,op,pr,crash:Math.random()<p?rnd(.3,.85):-1});$('#slip').hidden=true;pop(500);
+}
+function bmTick(dt){if(!BM.on)return;BM.t+=dt;const slow=Math.max(BM.me,BM.op),fm=BM.t/BM.dur*slow/BM.me;
+  if(BM.crash>=0&&fm>=BM.crash){BM.on=false;R.bsod=rebootT();S.cnt.bsod=(S.cnt.bsod||0)+1;beep(220,.4,.08,'square');bmSlip('crash');checkAch();return}
+  if(BM.t>=BM.dur){BM.on=false;bmSlip(BM.me<BM.op?'win':'lose')}}
+function bmSlip(r){const l=BM.l,s=S.stage;let pz=0;
+  if(r==='win'){pz=oppPrize(l);earn(pz,true);S.rcd[l]=Date.now()+60000;S.cnt.win=(S.cnt.win||0)+1;if(l===2)S.cnt.champ=1;pop(1100)}
+  if(r!=='crash')S.pi[s]=Math.min(S.pi[s]||Infinity,BM.me);
+  $('#slh').textContent=r==='win'?t('win'):r==='lose'?t('lose'):t('crash');$('#slh').className=r==='win'?'win':'lose';
+  $('#slt').innerHTML=r==='crash'?`<tr><td>${t('slCrash')}</td><td></td></tr>`:`<tr><td>${t('slYou')}</td><td>${fmtT(BM.me)}</td></tr><tr><td>${t('slOpp')}: ${t('opp')[l]}</td><td>${fmtT(BM.op)}</td></tr><tr><td>${t('slProf')}</td><td>${t('pf'+BM.pr)}</td></tr>`;
+  $('#slp').textContent=pz?t('slPrize',fmt(pz)):'';$('#slAgain').textContent=t('again');$('#slOk').textContent=t('ok');$('#slip').hidden=false;checkAch();renderTest(true);save()}
+function bmScreen(sx,sy,sw,sh){const c=cx,slow=Math.max(BM.me,BM.op),u=c01(BM.t/BM.dur),fm=c01(u*slow/BM.me),fo=c01(u*slow/BM.op);
+  txt(t('piRun'),sx+10,sy+40,13,'#cfe9dc','left');const nd=Math.floor(fm*190);c.save();c.beginPath();c.rect(sx+8,sy+54,sw-16,60);c.clip();
+  const line=PI.slice(0,nd+2);for(let r=0;r<3;r++)txt(line.slice(r*30,r*30+30),sx+10,sy+64+r*18,13,'#19c37d','left');c.restore();
+  const bar=(y,f,lb,col,tm)=>{txt(lb,sx+10,y,11,'#9aa8b3','left');c.fillStyle='#0f1a22';rr(sx+90,y-6,sw-170,12,5);c.fill();c.fillStyle=col;rr(sx+90,y-6,(sw-170)*f,12,5);c.fill();txt(f>=1?fmtT(tm):Math.round(f*100)+'%',sx+sw-10,y,11,'#cfe9dc','right')};
+  bar(sy+138,fm,t('slYou'),'#2ee6ff',BM.me);bar(sy+162,fo,t('opp')[BM.l].split(' ')[0],'#ff7a3c',BM.op)}
+/* ---------- рекорд частоты ---------- */
+const REC={on:false,f:0,fc:0,H:1,acc:0,x:0,show:0,res:''};
+const recOk=()=>S.stage<=26&&st().f0>0;
+const headroom=()=>1.02+.035*coolTier();
+function recStart(){if(!recOk()||R.bsod>0||BM.on)return;Object.assign(REC,{on:true,fc:clkN(),f:clkN(),H:headroom(),acc:0,x:0,show:0,res:''});pop(400)}
+function recTick(dt){if(REC.show>0)REC.show-=dt;if(!REC.on)return;REC.acc+=dt;
+  while(REC.acc>=.16&&REC.on){REC.acc-=.16;REC.f*=1.006;REC.x=(REC.f/REC.fc-1)/(REC.H-1);const p=REC.x<=1?.01+.3*REC.x**3:.3+(REC.x-1)*1.5;beep(300+REC.x*900,.04,.03,'square');
+    if(Math.random()<p){REC.on=false;REC.res='crash';REC.show=2.5;R.bsod=rebootT();S.cnt.bsod=(S.cnt.bsod||0)+1;toast(t('recCrash'));beep(180,.5,.08,'square');checkAch()}}}
+function recStop(){if(!REC.on)return;REC.on=false;REC.show=2.5;const s=S.stage,f=REC.f;
+  if(f>(S.fr[s]||0)+.001){const pz=base()*30*(1+3*(f/REC.fc-1));earn(pz,true);S.fr[s]=f;S.frMax=Math.max(S.frMax||0,f);REC.res='new';toast(t('recNew',fmtF(f),fmt(pz)));pop(1300)}
+  else{REC.res='same';toast(t('recSame',fmtF(f)))}checkAch();save()}
+function recScreen(sx,sy,sw,sh){const c=cx;txt(fmtF(REC.f||clkN()),sx+sw/2,sy+70,30,REC.res==='crash'?'#ff4d4d':'#2ee6ff');
+  c.fillStyle='#0f1a22';rr(sx+20,sy+110,sw-40,14,6);c.fill();c.fillStyle=lg(sx+20,0,sx+sw-20,0,['#19c37d','#ffd23f','#ff4d4d']);rr(sx+20,sy+110,(sw-40)*c01(REC.x),14,6);c.fill();
+  txt(REC.res==='new'?'VALID ✓':REC.res==='crash'?'CRASH':REC.res==='same'?'VALID':'×'+fx(REC.f/REC.fc,3),sx+sw/2,sy+150,14,REC.res==='crash'?'#ff4d4d':'#19c37d','center','Unbounded',800)}
+/* ---------- магазин ---------- */
+const rowEls={};
+function rowHtml(p,lock){const tx=t('p')[p.id];return `<div class="row${lock?' lock':''}" data-row="${p.id}"><svg viewBox="0 0 32 32" aria-hidden="true">${ICON[p.id]}</svg><div><b>${tx[0]}</b><span class="lv" data-lv></span><small>${tx[1]}</small><small class="ef" data-ef>${lock?t('lockAt',chipName(p.u)):''}</small></div>${lock?'':`<button class="buy" data-buy="${p.id}"><span data-pr></span><small data-n></small></button>`}</div>`}
+function build(){
+  const box=$('#rows'),oc=PARTS.filter(p=>p.k==='oc'),co=PARTS.filter(p=>p.k!=='oc');let h='';
+  const grp=(title,list)=>{const open=list.filter(p=>p.u<=S.stage),next=list.find(p=>p.u>S.stage);h+=`<p class="grp">${title}</p><div class="rows">`+open.map(p=>rowHtml(p)).join('')+(next?rowHtml(next,true):'')+'</div>'};
+  grp(t('grpOc'),oc);grp(t('grpCool'),co);h+=`<p class="grp">${t('grpAuto')}</p><div class="rows">`+AUTO.map(p=>rowHtml(p)).join('')+'</div>';
+  box.innerHTML=h;for(const k in rowEls)delete rowEls[k];
+  box.querySelectorAll('[data-row]').forEach(el=>{const id=el.dataset.row;rowEls[id]={el,lv:el.querySelector('[data-lv]'),ef:el.querySelector('[data-ef]'),b:el.querySelector('[data-buy]'),pr:el.querySelector('[data-pr]'),n:el.querySelector('[data-n]')}});
+  document.querySelectorAll('[data-n]').forEach(b=>{if(b.closest('.bar'))b.setAttribute('aria-pressed',String(+b.dataset.n===S.buy))});
+  renderTab(true);refresh();
+}
+function eff(p){const l=lv(p.id),s=st();
+  if(p.k==='oc'){if(endless()&&l>=ncap(p))return t('effEnd',fx(1+RHO*p.w,4));const w=ncap(p)-lstart(p);if(w<=0)return '';
+    if(s.f0)return t('effClk',fmtF((s.f1-s.f0)*p.w/(wSum()*w)));return t('effPerf',fmtP((s.mx-s.st)*p.w/(wSum()*w)))}
+  if(p.k==='cool')return t('effCool',Math.round(p.cw*100),p.tc+'°C');
+  if(p.k==='turbo')return t('effTurbo',5+3*Math.max(1,l));
+  switch(p.id){case 'bg':return l?t('effBg',Math.round((.05+.045*l)*100)):t('effBg0');case 'stress':return lv('bg')?t('effStress',fx(1+.25*l)):t('effStress0');case 'thermo':return t('effThermo',l);
+    case 'admin':return t('effAdmin',fx(rebootT(),1),Math.round(offFrac()*100),offH());case 'aturbo':return l>=5?t('effAt5'):l?t('effAt',[45,45,35,25,15][Math.min(4,l)]):t('effAt0');case 'buyer':return l?t('effBuyer',fx(4/l,1)):t('effBuyer0')}return ''}
+function refresh(){
+  for(const p of allParts()){const e=rowEls[p.id];if(!e||!e.b)continue;const l=lv(p.id),c=capOf(p),r=room(p),n=wantN(p);
+    e.lv.textContent=`${t('lv')} ${l}/${c===Infinity?'∞':c}`;e.ef.textContent=eff(p);
+    if(r<=0){e.pr.textContent=t('maxed');e.n.textContent='';e.b.disabled=true;e.el.classList.add('max')}
+    else{const cost=costRaw(p,Math.max(1,n));e.pr.textContent='$'+fmt(cost);e.n.textContent=n>1?'×'+n:'';e.b.disabled=locked(p)||S.money<cost;e.el.classList.remove('max')}}
+  // смена чипа
+  const s=st();if(S.stage<LAST){$('#swh').textContent=t('swH',chipName(S.stage+1));const m=maxedCount(),a=partsAll().length;$('#swp').textContent=m===a?t('swOk'):t('swNeed',m,a);$('#swb').hidden=false;$('#swc2').textContent='$'+fmt(s.sw);$('#swb').disabled=!canSwap()}
+  else{$('#swh').textContent=chipName(S.stage);$('#swp').textContent=t('swLast');$('#swb').hidden=true}
+  const g=repGain();$('#rbc').hidden=!(S.top>=5||S.rep>0);$('#rbp').textContent=t('rbP',g,fmt(1e6*(g+1)**3));$('#rbg').textContent=g?'+'+g:'';$('#rbb').disabled=g<1;
+  $('#autoB').setAttribute('aria-pressed',String(!!S.autoOn));$('#autoB').hidden=!lv('buyer');
+  // бейджи
+  const ch=cheapest();$('#bBuild').textContent=ch&&S.money>=costRaw(ch,1)?'●':'';const now=Date.now();$('#bTest').textContent=[0,1,2].some(l=>now>=(S.rcd[l]||0)&&myTime()<oppTime(l))?'●':'';
+  $('#bCol').textContent=garN()||'';$('#bAch').textContent=achN()||'';
+  $('#sRep').textContent=S.rep?`${S.rep} (×${fx(repM())})`:'0';$('#sCol').textContent=`${garN()}/30`;$('#sAch').textContent=`${achN()}/${ACH.length}`;$('#sClicks').textContent=fmt(S.clicks);
+  const tr=s.tr?fmtTr(s.tr):'',pr=fmtNm(s.nm),cores=s.c>1?`${fmt(s.c)} ${t('units').cores}${s.th>s.c?' / '+fmt(s.th)+' '+t('units').thr:''}`:'';
+  $('#facts').innerHTML=`<b>${chipName(S.stage)}</b> · ${[s.y||'',tr,pr,cores].filter(Boolean).join(' · ')}. ${t('facts')[S.stage]}`;
+  renderTab(false);
+}
+/* ---------- вкладки ---------- */
+function setTab(k){S.tab=k;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===k)));for(const x of ['build','test','col','ach'])$('#tp-'+x).hidden=x!==k;renderTab(true)}
+function renderTab(force){if(S.tab==='test')renderTest(force);else if(S.tab==='col')renderCol(force);else if(S.tab==='ach')renderAch(force)}
+function renderTest(force){
+  document.querySelectorAll('[data-pf]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.pf===S.prof)));
+  const box=$('#duel'),now=Date.now(),me=myTime(),sig=[S.stage,S.prof,LG,Math.round(Math.log(me)*40),...S.rcd.map(x=>Math.max(0,Math.ceil((x-now)/1000))),BM.on,R.bsod>0].join('|');
+  if(force||box.dataset.sig!==sig){box.dataset.sig=sig;
+    box.innerHTML=[0,1,2].map(l=>{const op=oppTime(l),cd=Math.max(0,Math.ceil(((S.rcd[l]||0)-now)/1000)),ok=me<op;
+      return `<div class="opp"><div><b>${t('opp')[l]}</b><small>${t('oppT',fmtT(op))} · <span class="${ok?'ok':'no'}">${t('youT',fmtT(me))}</span></small><small>${t('prize',fmt(oppPrize(l)))}</small></div><button class="buy" data-duel="${l}" ${cd||BM.on||R.bsod>0?'disabled':''}><span>${cd?t('rest',cd):t('race')}</span></button></div>`}).join('')}
+  const ok=recOk();$('#recB').disabled=!ok||R.bsod>0||BM.on;$('#recp').textContent=ok?t('recP',S.fr[S.stage]?fmtF(S.fr[S.stage]):'—',Math.round((headroom()-1)*100)):t('recNo');
+  $('#recBig').textContent=REC.on||REC.show>0?fmtF(REC.f):(S.fr[S.stage]?fmtF(S.fr[S.stage]):ok?fmtF(clkN()):'—');$('#recRisk').style.width=(REC.on||REC.show>0?c01(REC.x)*100:0)+'%';
+}
+function renderCol(force){const box=$('#cgrid'),sig=(S.gar||[]).join('')+'|'+S.stage+'|'+LG+'|'+JSON.stringify(S.fr).length+JSON.stringify(S.pi).length;$('#colsum').textContent=t('colH',garN(),garN()*3);
+  if(!force&&box.dataset.sig===sig)return;box.dataset.sig=sig;
+  box.innerHTML=ST.map((s,i)=>{const own=S.gar[i],cur=i===S.stage,seen=own||cur||i<=S.top;return `<div class="chip${cur?' cur':''}${seen?'':' lock'}"><b>${seen?chipName(i):'???'}</b><small>${s.y||''}</small>${seen?`<small>${cur?t('colCur'):''}${S.fr[i]?' '+t('colRec',fmtF(S.fr[i])):''}</small>${S.pi[i]?`<small>${t('colPi',fmtT(S.pi[i]))}</small>`:''}`:`<small>${t('colLock')}</small>`}</div>`}).join('')}
+function renderAch(force){const box=$('#alist'),sig=achN()+'|'+LG;$('#achsum').textContent=t('achH',achN(),ACH.length,achN()*2);if(!force&&box.dataset.sig===sig)return;box.dataset.sig=sig;
+  box.innerHTML=ACH.map(a=>`<div class="ach${S.ach[achId(a)]?' got':''}"><b>${t('achN')[a[0]](a[1])}</b><small>${t('achD')[a[0]](a[1])}</small></div>`).join('')}
+/* ---------- язык ---------- */
+function applyLang(){LG=S.lang||((navigator.language||'en').slice(0,2)==='ru'?'ru':(navigator.language||'').slice(0,2)==='pl'?'pl':'en');document.documentElement.lang=LG;document.title=t('docTitle');
+  document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t(el.dataset.t)});document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===LG)));
+  $('#snd').textContent=S.snd?t('sndOn'):t('sndOff');$('#hint').textContent=t('hint');cv.setAttribute('aria-label',t('title'));build()}
+/* ---------- нагрузка ---------- */
+function clickLoad(px,py){if(R.bsod>0)return;R.load=Math.min(1,R.load+.12);S.clicks++;const v=base()*.25*stressM()*(turboOn()?3:1);earn(v);
+  if(px!==undefined){R.click.push({x:px,y:py,l:.5});floatTxt(px,py-10,'+$'+fmt(v))}beep(1500+R.load*800,.025,.02,'square');$('#hint').hidden=true}
+function turboPress(){if(!lv('turbo')||R.tOn>0||R.tCd>0||R.bsod>0||turboOn())return;R.tOn=5+3*lv('turbo');beep(500,.25,.06,'sawtooth');toast(t('turbo')+' ×3')}
+const turboCdT=()=>[45,45,35,25,15][Math.min(4,lv('aturbo'))];
+/* ---------- цикл ---------- */
+let last=performance.now(),acc2=0,acc5=0,acc10=0,histAcc=0;
+function sim(dt){
+  if(R.tOn>0){R.tOn-=dt;if(R.tOn<=0)R.tCd=turboCdT()}else if(R.tCd>0)R.tCd-=dt;
+  if(lv('aturbo')&&lv('turbo')&&R.tOn<=0&&R.tCd<=0&&R.bsod<=0&&lv('aturbo')<5)R.tOn=5+3*lv('turbo');
+  if(R.bsod>0){R.bsod-=dt;R.load=0;R.thr=false;if(R.bsod<=0){R.T=Math.min(R.T,Tc()+5)}}
+  else{const floor=lv('bg')?.05+.045*lv('bg'):0;if(R.hold)R.load=Math.min(1,R.load+2.2*dt);else R.load+=(floor-R.load)*Math.min(1,.7*dt);
+    if(lv('thermo'))R.load=Math.min(R.load,loadCap());}
+  R.T+=(Teq(R.load)-R.T)*Math.min(1,dt/2.2);if(R.T<(S.cnt.cold??99))S.cnt.cold=Math.round(R.T);
+  if(!lv('thermo')&&R.bsod<=0){if(!R.thr&&R.T>95){R.thr=true;toast(t('throt'));beep(240,.2,.05,'square')}else if(R.thr&&R.T<88)R.thr=false}else R.thr=false;
+  if(R.T>100&&R.bsod<=0&&Math.random()<(.03+(R.T-100)*.004)*dt){R.bsod=rebootT();S.cnt.bsod=(S.cnt.bsod||0)+1;toast(t('bsodT'));beep(200,.6,.08,'square');checkAch()}
+  earn(incomeNow()*dt);rbTick(dt);
+  histAcc+=dt;if(histAcc>=.25){histAcc=0;R.hist.push(R.load);if(R.hist.length>60)R.hist.shift()}
+  if(!calm)R.fan+=dt*(4+26*Math.max(R.load,.15));
+  if(lv('buyer')&&S.autoOn){R.aacc+=dt;if(R.aacc>=4/lv('buyer')){R.aacc=0;const p=cheapest();if(p&&S.money>=costRaw(p,1)){buy(p,1,true)}}}
+  bmTick(dt);recTick(dt);
+}
+function hud(){const T=R.T,f=clk(),q=Q();
+  $('#money').textContent='$'+fmt(S.money);$('#rate').textContent=t('perSec','$'+fmt(realRate()))+(turboOn()?t('turboX'):'');
+  $('#vClk').textContent=f?fmtF(f):'—';$('#bClk').style.width=(q*100)+'%';
+  $('#vTmp').textContent=Math.round(T)+' °C';$('#bTmp').style.width=c01((T+50)/150)*100+'%';const g=$('#gTmp');g.classList.toggle('crit',T>92);g.classList.toggle('hot',T>70&&T<=92);g.classList.toggle('cold',T<0);
+  $('#vLd').textContent=Math.round(R.load*100)+'%';$('#bLd').style.width=R.load*100+'%';$('#vPf').textContent=fmtP(perf());$('#bPf').style.width=(q*100)+'%';
+  const tb=$('#turbo'),on=turboOn();tb.disabled=!lv('turbo')||R.bsod>0;tb.classList.toggle('on',on);$('#turboS').textContent=!lv('turbo')?t('turboNo'):lv('aturbo')>=5?t('turboInf'):R.tOn>0?t('turboOn',Math.ceil(R.tOn)):R.tCd>0?t('turboCd',Math.ceil(R.tCd)):t('turboRdy');
+  $('#gas').classList.toggle('on',R.hold)}
+function loop(now){const dt=Math.min(.1,(now-last)/1000);last=now;R.t+=dt;sim(dt);draw(dt);hud();sndTick();
+  acc2+=dt;if(acc2>=.2){acc2=0;refresh()}acc5+=dt;if(acc5>=1){acc5=0;checkAch()}acc10+=dt;if(acc10>=10){acc10=0;save()}requestAnimationFrame(loop)}
+/* ---------- ввод ---------- */
+const fig=$('#fig');
+function figXY(e){const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width*900,(e.clientY-r.top)/r.height*520]}
+fig.addEventListener('pointerdown',e=>{if(e.target.closest('button,.slip'))return;const [x,y]=figXY(e);clickLoad(x,y);R.hold=true;audio()});
+for(const ev of ['pointerup','pointerleave','pointercancel'])fig.addEventListener(ev,()=>{R.hold=false});
+const gas=$('#gas');gas.addEventListener('pointerdown',e=>{e.preventDefault();clickLoad(CX0+rnd(-60,60),CY0+rnd(-60,60));R.hold=true;audio()});
+for(const ev of ['pointerup','pointerleave','pointercancel'])gas.addEventListener(ev,()=>{R.hold=false});
+gas.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clickLoad(CX0,CY0)}});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.code==='Space'){e.preventDefault();if(!e.repeat)clickLoad(CX0+rnd(-60,60),CY0+rnd(-60,60));R.hold=true}if((e.key==='t'||e.key==='T'||e.key==='е'||e.key==='Е')&&!e.repeat)turboPress()});
+document.addEventListener('keyup',e=>{if(e.code==='Space')R.hold=false});
+$('#turbo').addEventListener('click',turboPress);
+document.querySelector('.shop').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;audio();
+  if(b.dataset.tab)setTab(b.dataset.tab);
+  else if(b.dataset.buy){const p=allParts().find(x=>x.id===b.dataset.buy);if(p&&buy(p)){refresh();if(p.id==='turbo'||p.id==='bg'||p.id==='buyer')build()}}
+  else if(b.dataset.n!==undefined&&b.closest('.bar')){S.buy=+b.dataset.n;build()}
+  else if(b.id==='bulk')bulkRun();
+  else if(b.id==='autoB'){S.autoOn=!S.autoOn;refresh()}
+  else if(b.id==='swb')swap();
+  else if(b.id==='rbb'){if(repGain()<1)return;if(performance.now()-(R.rbA||0)<3000){R.rbA=0;rebuild()}else{R.rbA=performance.now();toast(t('rbConfirm'))}}
+  else if(b.dataset.pf!==undefined){S.prof=+b.dataset.pf;renderTest(true)}
+  else if(b.dataset.duel!==undefined)duel(+b.dataset.duel);
+  else if(b.dataset.lang){S.lang=b.dataset.lang;applyLang();save()}
+  else if(b.id==='snd'){S.snd=!S.snd;$('#snd').textContent=S.snd?t('sndOn'):t('sndOff');if(S.snd)audio();save()}
+  else if(b.id==='reset'){if(performance.now()-(R.rsA||0)<3000){try{localStorage.removeItem(KEY)}catch(e){}S=fresh();S.lang=LG;Object.assign(R,{load:0,T:30,tOn:0,tCd:0,bsod:0});applyLang();setTab('build');save()}else{R.rsA=performance.now();toast(t('resetQ'))}}
+});
+const recB=$('#recB');recB.addEventListener('pointerdown',e=>{e.preventDefault();recStart()});for(const ev of ['pointerup','pointerleave','pointercancel'])recB.addEventListener(ev,recStop);
+recB.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();recStart()}});recB.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')recStop()});
+$('#slAgain').addEventListener('click',()=>{$('#slip').hidden=true;duel(BM.l)});$('#slOk').addEventListener('click',()=>{$('#slip').hidden=true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});window.addEventListener('beforeunload',save);
+new ResizeObserver(resize).observe(cv);
+/* ---------- старт ---------- */
+function start(){S=load();applyLang();setTab(S.tab||'build');resize();R.T=Tc();
+  const away=(Date.now()-(S.t||Date.now()))/1000;if(away>60){const sec=Math.min(away,offH()*3600),g=base()*sec*offFrac()*Math.max(.3,lv('bg')?.05+.045*lv('bg'):0);if(g>0){earn(g,true);toast(t('offT',fmt(g),dur(sec)))}}
+  checkAch();requestAnimationFrame(t0=>{last=t0;requestAnimationFrame(loop)})}
+start();
+}
+</script>
+</body>
+</html>
