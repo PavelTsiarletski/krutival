@@ -4,6 +4,8 @@ Browser idle clicker about tuning an engine and the car around it. A single `ind
 
 Play: https://paveltsiarletski.github.io/krutival/
 
+Also in this repo: **Разгони проц / Overclock It / Podkręć procka**, an idle game about overclocking, in [`razgon/`](razgon/). Play: https://paveltsiarletski.github.io/krutival/razgon/
+
 ![Crank It](cover.png)
 
 You start with a 2.5 hp chainsaw engine on a bicycle, rev it by clicking (or Space), bolt on parts, swap engines all the way up to an 11,000 hp Top Fuel dragster, a W44 streamliner and 109,000 hp ship diesels, and then into science fiction: fusion, antimatter and finally a W64 warp core where tuning never ends.

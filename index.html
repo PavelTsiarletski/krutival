@@ -292,6 +292,7 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .ghost[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
 .lang button{height:42px}
 .note{margin:0;font-size:13px;color:var(--mute)}
+.olink{color:var(--yel);font-weight:700}
 @media(max-width:900px){
   html,body{height:auto}
   body{display:block}
@@ -352,6 +353,7 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
   <section class="tabp" id="tp-ach" hidden><p class="gsum" id="achsum"></p><div class="agrid" id="agrid"></div></section>
   <div class="foot"><div class="mode lang" id="lang"><button data-l="en" aria-pressed="false">EN</button><button data-l="ru" aria-pressed="false">RU</button><button data-l="pl" aria-pressed="false">PL</button></div><button class="ghost" id="snd" aria-pressed="false"></button><button class="ghost" id="rst" data-t="reset"></button></div>
   <p class="note" data-t="note"></p>
+  <p class="note"><span data-t="otherG"></span> <a class="olink" href="https://paveltsiarletski.github.io/krutival/razgon/" data-t="otherL"></a></p>
 </aside>
 </main>
 
@@ -645,6 +647,7 @@ ru:{
   effRev:p=>`Обороты за клик +${p}%`,effRev0:'Штатный, тяжёлый',effAls:x=>`Бонус на отсечке ×${x}`,effAls0:'Без антилага отсечка даёт ×2',effMech:(p,h)=>`Офлайн: ${p}% дохода, до ${h} ч`,
   swapP:(t,c,s0,mx,rl,news,pr,kr)=>`${t}: ${c}, сток ${s0} л.с., потолок ${mx} л.с., отсечка ${rl} об/мин. Л.с. на нём стоят дороже: ×${kr} денег за л.с.`+(news?` Откроется: ${news}.`:'')+(pr?` Запчасти к нему дороже ×${pr}.`:''),
   capHint:'Л.с. растут от стока до потолка мотора',
+  otherG:'Ещё игра:',otherL:'Разгони проц — от калькулятора 1971 года до суперкомпьютера',
   note:'Прогресс сохраняется в этом браузере. Пока вкладка закрыта, мотор зарабатывает часть дохода, механик в гараже это улучшает.',
   dynoDelta:d=>`<b>+${d} л.с.</b> за последнюю покупку · пунктир — как было, точки — сток, сверху — потолок мотора`,
   dyno:'Диностенд',dynoPeak:(h,r)=>`пик ${h} л.с. на ${r} об/мин`,dynoIdle:'Купи запчасть на мощность, и кривая подрастёт',
@@ -727,6 +730,7 @@ en:{
   effRev:p=>`Rpm per click +${p}%`,effRev0:'Stock, heavy',effAls:x=>`Limiter bonus ×${x}`,effAls0:'Without anti-lag the limiter gives ×2',effMech:(p,h)=>`Offline: ${p}% of income, up to ${h}h`,
   swapP:(t,c,s0,mx,rl,news,pr,kr)=>`${t}: ${c}, ${s0} hp stock, ${mx} hp ceiling, redline ${rl} rpm. Its hp is worth more: ×${kr} money per hp.`+(news?` Unlocks: ${news}.`:'')+(pr?` Parts for it cost ×${pr}.`:''),
   capHint:'Hp grows from stock to the engine’s ceiling',
+  otherG:'Another game:',otherL:'Overclock It — from a 1971 calculator chip to a supercomputer',
   note:'Progress is saved in this browser. While the tab is closed, the engine earns part of its income; the garage mechanic improves that.',
   dynoDelta:d=>`<b>+${d} hp</b> from the last upgrade · dashed is before, dotted is stock, the top line is the engine’s ceiling`,
   dyno:'Dyno',dynoPeak:(h,r)=>`peak ${h} hp at ${r} rpm`,dynoIdle:'Buy a power part and the curve goes up',
@@ -809,6 +813,7 @@ pl:{
   effRev:p=>`Obroty na klik +${p}%`,effRev0:'Seryjne, ciężkie',effAls:x=>`Bonus odcięcia ×${x}`,effAls0:'Bez antilagu odcięcie daje ×2',effMech:(p,h)=>`Offline: ${p}% dochodu, do ${h} godz.`,
   swapP:(t,c,s0,mx,rl,news,pr,kr)=>`${t}: ${c}, seryjnie ${s0} KM, sufit ${mx} KM, odcięcie ${rl} obr/min. Jego KM są więcej warte: ×${kr} pieniędzy za KM.`+(news?` Odblokuje: ${news}.`:'')+(pr?` Części do niego kosztują ×${pr}.`:''),
   capHint:'KM rosną od seryjnych do sufitu silnika',
+  otherG:'Inna gra:',otherL:'Podkręć procka — od chipa kalkulatora z 1971 do superkomputera',
   note:'Postęp zapisuje się w tej przeglądarce. Gdy karta jest zamknięta, silnik zarabia część dochodu; mechanik w garażu to poprawia.',
   dynoDelta:d=>`<b>+${d} KM</b> z ostatniego ulepszenia · przerywana to stan przed, kropki to seria, góra to sufit silnika`,
   dyno:'Hamownia',dynoPeak:(h,r)=>`szczyt ${h} KM przy ${r} obr/min`,dynoIdle:'Kup część na moc, a krzywa pójdzie w górę',
