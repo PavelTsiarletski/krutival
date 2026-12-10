@@ -547,7 +547,7 @@ const HWT=[
 const CORD=['ccpu','cgpu','cram','cvrm','cssd'],HLIM={cgpu:90,cram:85,cvrm:110,cssd:75};
 /*}HW*/
 
-const AUTO=[{id:'bg',b:150,g:1.55,max:20},{id:'stress',b:1000,g:1.6,max:30},{id:'thermo',b:1.5e5,g:1,max:1},{id:'admin',b:2e4,g:20,max:5},{id:'aturbo',b:2e9,g:5000,max:5},{id:'buyer',b:5e4,g:40,max:4}];
+const AUTO=[{id:'bg',b:150,g:1.55,max:20},{id:'stress',b:1000,g:1.6,max:30},{id:'thermo',b:1.5e5,g:1,max:1},{id:'admin',b:2e4,g:20,max:5},{id:'aturbo',b:2e9,g:5000,max:5},{id:'buyer',b:5e4,g:40,max:6}];
 const ICON={
  mult:'<path d="M6 26L26 6M8 8l4 4M20 20l4 4"/><circle cx="9" cy="23" r="3"/><circle cx="23" cy="9" r="3"/>',
  vcore:'<path d="M17 3L7 18h8l-2 11 12-17h-9z"/>',
@@ -616,7 +616,7 @@ ru:{loc:'ru-RU',dec:',',title:'Разгони проц',tag:'idle-кликер �
   effClk:m=>`+${m} к частоте за уровень`,effPerf:p=>`+${p} к скорости за уровень`,effEnd:p=>`×${p} к скорости за уровень`,
   effCool:(p,t)=>`охлаждение +${p}% · хладагент ${t}`,effTurbo:s=>`турбо ×3 на ${s} с, перезарядка 45 с`,
   effBg:p=>`нагрузка в простое ${p}%`,effBg0:'Процессор сам себя нагружает',effStress:m=>`доход ×${m}, пока нагрузка от 90%`,effStress0:'Нужны фоновые задачи',effThermo:l=>l?'Держит температуру ниже 92 °C':'Сам сбрасывает нагрузку перед перегревом',
-  effAdmin:(s,p,h)=>`перезагрузка ${s} с · офлайн ${p}% до ${h} ч`,effAt0:'Сам включает турбо',effAt:s=>`сам включает турбо, перезарядка ${s} с`,effAt5:'турбо не выключается',effBuyer0:'Сам покупает самый дешёвый апгрейд',effBuyer:s=>`покупка раз в ${s} с, пока включено «Авто»`,
+  effAdmin:(s,p,h)=>`перезагрузка ${s} с · офлайн ${p}% до ${h} ч`,effAt0:'Сам включает турбо',effAt:s=>`сам включает турбо, перезарядка ${s} с`,effAt5:'турбо не выключается',effBuyer0:'Сам покупает самый дешёвый апгрейд',effBuyer:s=>`покупка раз в ${s} с, пока включено «Авто»`,effBuyerN:(s,n)=>`покупка каждые ${s} с — ${n} в секунду, пока включено «Авто»`,
   perSec:x=>`${x} / сек`,turboX:' · турбо ×3',offT:(m,h)=>`Пока тебя не было ${h}, стенд заработал $${m}`,
   units:{khz:'кГц',mhz:'МГц',ghz:'ГГц',ops:'оп/с',sec:'с',ms:'мс',us:'мкс',ns:'нс',min:'мин',h:'ч',d:'д',um:'мкм',nm:'нм',tr:'транзисторов',cores:'ядер',thr:'потоков'},
   big:['','тыс','млн','млрд','трлн','квдрлн','квнтлн','скстлн','сптлн','октлн','нонлн','дцлн','ундцлн','дуодцлн','трдцлн','квтдцлн','квндцлн','скдцлн'],
@@ -671,7 +671,7 @@ en:{loc:'en-US',dec:'.',title:'Overclock It',tag:'an idle overclocking clicker',
   effClk:m=>`+${m} clock per level`,effPerf:p=>`+${p} speed per level`,effEnd:p=>`×${p} speed per level`,
   effCool:(p,t)=>`cooling +${p}% · coolant ${t}`,effTurbo:s=>`turbo ×3 for ${s}s, 45s cooldown`,
   effBg:p=>`idle load ${p}%`,effBg0:'The CPU loads itself',effStress:m=>`income ×${m} while load is 90%+`,effStress0:'Needs background tasks',effThermo:l=>l?'Keeps the temperature under 92 °C':'Backs off the load before overheating',
-  effAdmin:(s,p,h)=>`reboot ${s}s · offline ${p}% up to ${h}h`,effAt0:'Turns turbo on by itself',effAt:s=>`turns turbo on by itself, ${s}s cooldown`,effAt5:'turbo never switches off',effBuyer0:'Buys the cheapest upgrade by himself',effBuyer:s=>`buys every ${s}s while Auto is on`,
+  effAdmin:(s,p,h)=>`reboot ${s}s · offline ${p}% up to ${h}h`,effAt0:'Turns turbo on by itself',effAt:s=>`turns turbo on by itself, ${s}s cooldown`,effAt5:'turbo never switches off',effBuyer0:'Buys the cheapest upgrade by himself',effBuyer:s=>`buys every ${s}s while Auto is on`,effBuyerN:(s,n)=>`buys every ${s}s, ${n} per second, while Auto is on`,
   perSec:x=>`${x} / sec`,turboX:' · turbo ×3',offT:(m,h)=>`While you were away for ${h}, the bench earned $${m}`,
   units:{khz:'kHz',mhz:'MHz',ghz:'GHz',ops:'ops/s',sec:'s',ms:'ms',us:'µs',ns:'ns',min:'min',h:'h',d:'d',um:'µm',nm:'nm',tr:'transistors',cores:'cores',thr:'threads'},
   big:['','K','M','B','T','Qa','Qi','Sx','Sp','Oc','No','Dc','Ud','Dd','Td','Qad','Qid','Sxd'],
@@ -726,7 +726,7 @@ pl:{loc:'pl-PL',dec:',',title:'Podkręć procka',tag:'klikacz idle o podkręcani
   effClk:m=>`+${m} taktowania za poziom`,effPerf:p=>`+${p} szybkości za poziom`,effEnd:p=>`×${p} szybkości za poziom`,
   effCool:(p,t)=>`chłodzenie +${p}% · czynnik ${t}`,effTurbo:s=>`turbo ×3 przez ${s} s, odnowienie 45 s`,
   effBg:p=>`obciążenie w spoczynku ${p}%`,effBg0:'Procesor sam się obciąża',effStress:m=>`dochód ×${m}, gdy obciążenie od 90%`,effStress0:'Potrzebne zadania w tle',effThermo:l=>l?'Trzyma temperaturę poniżej 92 °C':'Sam zdejmuje obciążenie przed przegrzaniem',
-  effAdmin:(s,p,h)=>`restart ${s} s · offline ${p}% do ${h} h`,effAt0:'Sam włącza turbo',effAt:s=>`sam włącza turbo, odnowienie ${s} s`,effAt5:'turbo nigdy się nie wyłącza',effBuyer0:'Sam kupuje najtańsze ulepszenie',effBuyer:s=>`kupuje co ${s} s, gdy włączone Auto`,
+  effAdmin:(s,p,h)=>`restart ${s} s · offline ${p}% do ${h} h`,effAt0:'Sam włącza turbo',effAt:s=>`sam włącza turbo, odnowienie ${s} s`,effAt5:'turbo nigdy się nie wyłącza',effBuyer0:'Sam kupuje najtańsze ulepszenie',effBuyer:s=>`kupuje co ${s} s, gdy włączone Auto`,effBuyerN:(s,n)=>`kupuje co ${s} s, ${n} na sekundę, gdy włączone Auto`,
   perSec:x=>`${x} / s`,turboX:' · turbo ×3',offT:(m,h)=>`Gdy cię nie było przez ${h}, stanowisko zarobiło $${m}`,
   units:{khz:'kHz',mhz:'MHz',ghz:'GHz',ops:'op/s',sec:'s',ms:'ms',us:'µs',ns:'ns',min:'min',h:'h',d:'d',um:'µm',nm:'nm',tr:'tranzystorów',cores:'rdzeni',thr:'wątków'},
   big:['','tys.','mln','mld','bln','bld','tln','tld','kwd','kwdl','kwnt','kwntl','sks','sksl','spt','sptl','okt','oktl'],
@@ -1027,6 +1027,7 @@ const wallW=()=>inW()/psuEff()+monN()*hmod('mon')[4]+hmod('net')[4]+hmod('kb')[4
 const gridCap=()=>hmod('grid')[4]*(1+.5*tp('gline'));
 const ovlP=()=>inW()/psuCap(),ovlG=()=>wallW()/gridCap(),ovl=()=>Math.max(ovlP(),ovlG());
 const pwrM=()=>{const r=ovl();return r>1?Math.max(.5,1/r):1};
+const buyIv=()=>4/2**Math.max(0,lv('buyer')-1);
 const hwM=()=>gpuM()*cM('ram')*(isHot('cram')?.6:1)*cM('mb')*cM('ssd')*(isHot('cssd')?.6:1)*caseM()*netM()*(1+monBonus())*psuM()*pwrM()*(1+.01*hwColN());
 /* ручной разгон: шаг 2%, потолка нет — тепло и потребление растут как куб частоты */
 const OCMIN=-20;
@@ -1503,7 +1504,7 @@ function eff(p){const l=lv(p.id),s=st();
   if(p.k==='cool')return t('effCool',Math.round(p.cw*100),p.tc+'°C');
   if(p.k==='turbo')return t('effTurbo',5+3*Math.max(1,l));
   switch(p.id){case 'bg':return l?t('effBg',Math.round((.05+.045*l)*100)):t('effBg0');case 'stress':return lv('bg')?t('effStress',fx(1+.25*l)):t('effStress0');case 'thermo':return t('effThermo',l);
-    case 'admin':return t('effAdmin',fx(rebootT(),1),Math.round(offFrac()*100),offH());case 'aturbo':return l>=5?t('effAt5'):l?t('effAt',[45,45,35,25,15][Math.min(4,l)]):t('effAt0');case 'buyer':return l?t('effBuyer',fx(4/l,1)):t('effBuyer0')}return ''}
+    case 'admin':return t('effAdmin',fx(rebootT(),1),Math.round(offFrac()*100),offH());case 'aturbo':return l>=5?t('effAt5'):l?t('effAt',[45,45,35,25,15][Math.min(4,l)]):t('effAt0');case 'buyer':{const iv=buyIv();return l?iv<1?t('effBuyerN',fx(iv,3),Math.round(1/iv)):t('effBuyer',fx(iv,0)):t('effBuyer0')}}return ''}
 function refresh(){
   for(const p of allParts()){const e=rowEls[p.id];if(!e||!e.b)continue;const l=lv(p.id),c=capOf(p),r=room(p),n=wantN(p);
     e.lv.textContent=`${t('lv')} ${l}/${c===Infinity?'∞':c}`;e.ef.textContent=eff(p);
@@ -1632,7 +1633,7 @@ function sim(dt){
   if(R.hotOn.cram&&R.bsod<=0&&Math.random()<.01*dt){R.bsod=rebootT();S.cnt.bsod=(S.cnt.bsod||0)+1;toast(t('bsodT'));beep(200,.6,.08,'square');checkAch()}
   histAcc+=dt;if(histAcc>=.25){histAcc=0;R.hist.push(R.load);if(R.hist.length>60)R.hist.shift()}
   if(!calm)R.fan+=dt*(4+26*Math.max(R.load,.15));
-  if(lv('buyer')&&S.autoOn){R.aacc+=dt;if(R.aacc>=4/lv('buyer')){R.aacc=0;const p=pickNext('all');if(p&&S.money>=icost(p)){ibuy(p,true);if(isM(p)){hwSigs.hw='';hwSigs.cool=''}}}}
+  if(lv('buyer')&&S.autoOn){R.aacc+=dt;const iv=buyIv();for(let k=0;k<8&&R.aacc>=iv;k++){R.aacc-=iv;const p=pickNext('all');if(!p||S.money<icost(p)||!ibuy(p,true)){R.aacc=0;break}if(isM(p)){hwSigs.hw='';hwSigs.cool=''}}if(R.aacc>iv)R.aacc=iv}
   bmTick(dt);recTick(dt);
 }
 function hud(){const T=R.T,f=clk(),q=Q();
