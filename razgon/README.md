@@ -31,6 +31,20 @@ You start with an Intel 4004 from a 1971 calculator at 740 kHz, load it by click
 - The power supply feeds everything in the case, the mains feeds the PSU and the monitors. If either can't keep up, income halves and the system may crash
 - All of it is drawn on the bench: the board, memory sticks, the card in its slot, the case around it, the drive, PSU, wall socket, keyboard and the monitor wall
 
+**Silicon lottery**
+- Every new chip rolls its silicon quality: dud, average, good, golden or platinum. Better silicon overclocks further and runs cooler. Re-roll for a growing price, or with free tickets from contracts
+
+**Viruses**
+- Every few minutes malware gets in and steals a share of income: Creeper, Rabbit, Elk Cloner, Brain, the Morris worm, Michelangelo, CIH, ILOVEYOU, Blaster, Conficker, Stuxnet, WannaCry, a crypto miner and a couple of future ones, each in the environment of its era
+- Open the task manager and kill the right process. The virus hides under a plausible name, killing a system process blue-screens the machine, a wrong guess lets it grow. Every kill pays a bounty and tells the story of that virus. The screen shows the real messages, like the WannaCry ransom note
+- An antivirus helper highlights the suspect, kills it on its own and later blocks half of the attacks
+
+**Compute contracts**
+- Take jobs from a board: payroll, weather forecasts, chess, rendering, prime hunting, SETI, protein folding, genomes, AI training, climate and universe simulations. Each needs recent enough hardware, halves your income while it runs and pays a lump sum on time, sometimes with bonus tickets or a boost
+
+**Overclockers' league**
+- 15-minute seasons against fictional overclockers in clock, pi, memory and 3D categories. Points by place, prizes, promotion and relegation through five tiers
+
 **Heat and crashes**
 - Temperature depends on load, overclock and cooling. Above 95 °C the chip throttles, above 100 °C it can blue-screen and reboot
 
@@ -44,7 +58,7 @@ You start with an Intel 4004 from a 1971 calculator at 740 kHz, load it by click
 **Progression**
 - Collection: every chip you pass gives +3% income, every hardware model +1%
 - New build: start over for XP, +5% income each
-- 75 awards, each +2% income
+- 89 awards, each +2% income
 - Pacing tuned by simulation to about 10 seconds per purchase
 
 Progress is saved in `localStorage`.

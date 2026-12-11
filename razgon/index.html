@@ -140,6 +140,19 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--cy);outline-offset:
 .pwr.tmp{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
 @media (max-width:600px){.tabs button{padding:10px 8px;font-size:14.5px}.meter{padding:5px 6px}.meter b{font-size:10.5px;white-space:normal}.meter small{font-size:10.5px}}
 @media (max-width:600px){.ctrl{grid-template-columns:1fr 1fr}.gas{grid-column:1/-1}}
+.sil h3{margin:0;font-size:16px}.sil p{margin:2px 0 0;font-size:12.5px;color:var(--mute)}
+.gr{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:800;vertical-align:1px}
+.gr.g0{background:#3a1c1c;color:#ff8a80}.gr.g1{background:#24313a;color:#9aa8b3}.gr.g2{background:#12382a;color:#19c37d}.gr.g3{background:#3a2f0c;color:#ffd23f}.gr.g4{background:#1f2f3f;color:#bfe8ff;box-shadow:0 0 8px rgba(191,232,255,.5)}
+.vbtn{position:absolute;left:10px;bottom:10px;z-index:3;background:#b3261e;color:#fff;border:0;border-radius:999px;padding:7px 14px;font-weight:800;font-size:13.5px;animation:vpulse 1s infinite}
+@keyframes vpulse{50%{box-shadow:0 0 0 6px rgba(179,38,30,.35)}}
+#tm{position:fixed;z-index:60}.slip .tmc{width:min(96vw,560px);max-height:90vh;overflow:auto}.tmc table{font-size:13px}.tmc th{text-align:left;color:var(--mute);font-weight:700;padding:2px 4px}.tmc td{padding:3px 4px;font-family:"JetBrains Mono",monospace;word-break:break-all}.tmc td:last-child{text-align:right}
+.tmc tr.sus td{color:#ff8a80}.tmc .ghost{height:30px;padding:0 10px;font-size:12.5px}.slip p{margin:0;font-size:13.5px;line-height:1.4}
+.job{grid-template-columns:minmax(0,1fr) auto}.job h3{margin:0;font-size:16px}.job p{margin:4px 0;font-size:13px;color:var(--mute)}.job .pz{color:var(--yel);font-weight:800}.job .risk u{background:var(--yel)}
+.jobo b svg{width:18px;height:18px;vertical-align:-3px;margin-right:6px;fill:none;stroke:var(--cy);stroke-width:2}
+.lg{background:var(--pan2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.lg h3{margin:0 0 4px;font-size:16px}.lg p{margin:2px 0;font-size:12.5px;color:var(--mute)}.lg .pz{color:var(--yel);font-weight:800}
+.lgt{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0}.lgt th,.lgt td{padding:3px 4px;text-align:right;border-bottom:1px solid var(--line)}.lgt th:nth-child(2),.lgt td:nth-child(2){text-align:left}
+.gr.lg0{background:#3a2614;color:#e0a066}.gr.lg1{background:#2a3036;color:#d9dde1}.gr.lg2{background:#3a2f0c;color:#ffd23f}.gr.lg3{background:#1f2f3f;color:#bfe8ff}.gr.lg4{background:#2f1240;color:#e9a6ff;box-shadow:0 0 8px rgba(233,166,255,.5)}
+.lgt td{font-family:"JetBrains Mono",monospace}.lgt tr.me td{color:var(--acc);font-weight:800}
 @media (max-width:900px){
   body{display:block}
   .wrap{display:block}
@@ -163,6 +176,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--cy);outline-offset:
       <canvas id="cv" role="img"></canvas>
       <div class="toasts" id="toasts" aria-live="polite"></div>
       <p class="hint" id="hint"></p>
+      <button class="vbtn" id="vbtn" hidden><span data-t="virBtn"></span></button><div class="slip" id="tm" hidden><div class="card tmc"><h3 id="tmh"></h3><p id="tmp"></p><table id="tmt"></table><div class="row2"><button class="buy" id="tmPay" hidden></button><button class="ghost" id="tmClose" data-t="ok"></button></div></div></div>
       <div class="slip" id="slip" hidden><div class="card"><h3 id="slh"></h3><table id="slt"></table><p class="pz" id="slp"></p><div class="row2"><button class="buy" id="slAgain"></button><button class="ghost" id="slOk"></button></div></div></div>
     </figure>
     <div class="hud">
@@ -181,11 +195,13 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--cy);outline-offset:
       <button role="tab" data-tab="hw" aria-selected="false"><span data-t="tabHw"></span><b id="bHw"></b></button>
       <button role="tab" data-tab="cool" aria-selected="false"><span data-t="tabCool"></span><b id="bCool"></b></button>
       <button role="tab" data-tab="test" aria-selected="false"><span data-t="tabTest"></span><b id="bTest"></b></button>
+      <button role="tab" data-tab="job" aria-selected="false"><span data-t="tabJob"></span><b id="bJob"></b></button>
       <button role="tab" data-tab="col" aria-selected="false"><span data-t="tabCol"></span><b id="bCol"></b></button>
       <button role="tab" data-tab="ach" aria-selected="false"><span data-t="tabAch"></span><b id="bAch"></b></button>
     </div>
     <section class="tabp" id="tp-build">
       <div class="card next" id="swc"><div><h3 id="swh"></h3><p id="swp"></p></div><button class="buy" id="swb"><span data-t="swBtn"></span><small id="swc2"></small></button></div>
+      <div class="card sil" id="sil"><div><h3 id="silh"></h3><p id="silp"></p></div><button class="buy" id="silb"><span data-t="silB"></span><small id="silc"></small></button></div>
       <div class="bar"><span class="lbl" data-t="buyN"></span><button class="ghost" data-n="1">×1</button><button class="ghost" data-n="10">×10</button><button class="ghost" data-n="0" data-t="max"></button><button class="ghost" id="bulk" data-t="bulk"></button><button class="ghost" id="autoB" data-t="autoB"></button></div>
       <div id="rows"></div>
       <div class="card rb" id="rbc"><div><h3 data-t="rbH"></h3><p id="rbp"></p></div><button class="buy" id="rbb"><span data-t="rbBtn"></span><small id="rbg"></small></button></div>
@@ -209,7 +225,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--cy);outline-offset:
       <div class="bar prof" id="prof"><span class="lbl" data-t="prof"></span><button class="ghost" data-pf="0" data-t="pf0"></button><button class="ghost" data-pf="1" data-t="pf1"></button><button class="ghost" data-pf="2" data-t="pf2"></button></div>
       <div class="duel" id="duel"></div>
       <div class="recc" id="recc"><h3 data-t="recH"></h3><p id="recp"></p><div class="big" id="recBig">—</div><div class="risk"><u id="recRisk"></u></div><div class="recb"><button class="ghost" id="recDn" data-t="recDn"></button><button class="hold" id="recUp" data-t="recUp"></button><button class="ghost" id="recV" data-t="recVal"></button></div></div>
+      <div class="lg" id="lg"></div>
     </section>
+    <section class="tabp" id="tp-job" hidden><div id="jobs" class="tabp"></div></section>
     <section class="tabp" id="tp-col" hidden><p class="gsum" id="colsum"></p><div class="cgrid" id="cgrid"></div><div id="hwcol" class="tabp"></div></section>
     <section class="tabp" id="tp-ach" hidden><p class="gsum" id="achsum"></p><div class="alist" id="alist"></div></section>
     <div class="foot">
@@ -547,7 +565,7 @@ const HWT=[
 const CORD=['ccpu','cgpu','cram','cvrm','cssd'],HLIM={cgpu:90,cram:85,cvrm:110,cssd:75};
 /*}HW*/
 
-const AUTO=[{id:'bg',b:150,g:1.55,max:20},{id:'stress',b:1000,g:1.6,max:30},{id:'thermo',b:1.5e5,g:1,max:1},{id:'admin',b:2e4,g:20,max:5},{id:'aturbo',b:2e9,g:5000,max:5},{id:'buyer',b:5e4,g:40,max:6}];
+const AUTO=[{id:'bg',b:150,g:1.55,max:20},{id:'stress',b:1000,g:1.6,max:30},{id:'thermo',b:1.5e5,g:1,max:1},{id:'admin',b:2e4,g:20,max:5},{id:'aturbo',b:2e9,g:5000,max:5},{id:'buyer',b:5e4,g:40,max:6},{id:'av',b:3000,g:25,max:5}];
 const ICON={
  mult:'<path d="M6 26L26 6M8 8l4 4M20 20l4 4"/><circle cx="9" cy="23" r="3"/><circle cx="23" cy="9" r="3"/>',
  vcore:'<path d="M17 3L7 18h8l-2 11 12-17h-9z"/>',
@@ -595,6 +613,7 @@ Object.assign(ICON,{
  pbo:'<path d="M4 26c6 0 8-16 14-16s6 8 10 8"/><path d="M4 6v20h24"/>',
  hw_ram:ICON.ram,hw_gpu:ICON.gpu,hw_psu:ICON.psu,
  hw_ccpu:ICON.tower,hw_cgpu:ICON.fan,hw_cram:ICON.chiller,hw_cvrm:ICON.vrm,hw_cssd:'<rect x="4" y="14" width="24" height="10" rx="2"/><path d="M8 9v5M12 9v5M16 9v5M20 9v5M24 9v5"/>',
+ av:'<path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z"/><path d="M11 16l4 4 7-8"/>',
  hw_kb:'<rect x="3" y="9" width="26" height="14" rx="2"/><path d="M7 13h2M11 13h2M15 13h2M19 13h2M23 13h2M7 17h2M11 17h10M23 17h2"/>',
  hw_mon:'<rect x="3" y="5" width="26" height="17" rx="2"/><path d="M12 27h8M16 22v5"/>',
  hw_case:'<rect x="8" y="3" width="16" height="26" rx="2"/><circle cx="16" cy="11" r="4"/><path d="M12 22h8M12 25h8"/>',
@@ -888,11 +907,96 @@ Object.assign(L.pl.tp,{cpaste:['Interfejs termiczny','Od pasty po ciekły metal'
   vpad:['Termopady','MOSFET-y dociśnięte do radiatora'],vflow:['Nawiew na VRM','Powietrze prosto nad fazami'],gpad:['Termopady','Pamięć i zasilanie karty oddają ciepło'],gflow:['Krzywa wentylatorów','Obroty rosną z temperaturą'],glm:['Ciekły metal na GPU','Rdzeń oddaje ciepło prawie bez strat'],
   rpad:['Termopady','Kości dociśnięte do radiatora'],rflow:['Nawiew','Powietrze wzdłuż modułów'],spad:['Termopad','Kontroler się nie grzeje'],sflow:['Nawiew na M.2','Zimne powietrze prosto na SSD']});
 
+/* ---------- тексты: кремний, вирусы, заказы, лига ---------- */
+Object.assign(L.ru,{tabJob:'Заказы',free:'бесплатно',
+  spG:['Дохлый','Обычный','Хороший','Золотой','Платиновый'],silH:sp=>`Кремний: SP ${sp}`,silP:(f,h,b)=>`Разгонный потенциал ×${f} · нагрев ×${h} · лучший на этом чипе SP ${b}`,silTok:n=>`бесплатных замен: ${n}`,silB:'Взять другой экземпляр',
+  spT:(sp,g)=>`Новый экземпляр: SP ${sp}, ${g}`,
+  virBtn:'Вирус! Диспетчер задач',tmH:'Диспетчер задач',tmP:p=>`Что-то жрёт проц и уводит ${p}% дохода. Ищи процесс с большой нагрузкой и без подписи. Убьёшь системный — словишь синий экран`,
+  tmC:['Процесс','ЦП','Издатель'],tmK:'Завершить',virT:'Вирус! Открой диспетчер задач',virKill:(n,m)=>`Вирус ${n} убит. Награда $${m}`,avKill:(n,m)=>`Антивирус убил ${n}. +$${m}`,
+  virCrit:n=>`Ты завершил ${n}. Система упала`,virWrong:n=>`${n} — не то. Процесс перезапустился, вирус окреп`,virGone:n=>`${n} ушёл сам и прихватил деньги`,avBlock:n=>`Антивирус отбил атаку: ${n}`,
+  virPay:m=>`Заплатить выкуп $${m}`,virPaid:'Выкуп заплачен. Файлы вернули… в этот раз',virDone:(n,y,f)=>`<b>${n}</b>${y?' · '+y:''}. ${f}`,
+  virN:{creeper:'Creeper',rabbit:'Rabbit',elk:'Elk Cloner',brain:'Brain',morris:'Червь Морриса',michel:'Michelangelo',cih:'CIH (Чернобыль)',love:'ILOVEYOU',blaster:'Blaster',conficker:'Conficker',stuxnet:'Stuxnet',wanna:'WannaCry',miner:'Криптомайнер',neuro:'Нейрочервь',sing:'Сингулярный вирус'},
+  virF:{creeper:'Экспериментальная программа на ARPANET. Против неё написали Reaper, прадедушку антивирусов',rabbit:'Плодила свои копии, пока машина не захлёбывалась',elk:'Ходил на дискетах Apple II и на каждой 50-й загрузке показывал стишок',
+    brain:'Первый вирус для IBM PC. Жил в загрузочном секторе дискет, написали его братья из Лахора',morris:'Прятался под процессом sh и положил заметную часть тогдашнего интернета',michel:'Должен был затирать диски 6 марта, в день рождения Микеланджело',
+    cih:'Стирал Flash BIOS, и компьютер больше не включался',love:'Приходил письмом с вложением LOVE-LETTER-FOR-YOU.TXT.vbs и заразил десятки миллионов компьютеров',blaster:'Через дыру в Windows XP отправлял машины в бесконечную перезагрузку',
+    conficker:'Прикидывался системной службой и собрал ботнет из миллионов машин',stuxnet:'Через промышленные контроллеры Siemens ломал центрифуги',wanna:'Шифровальщик: требовал выкуп в биткоинах и ударил даже по больницам',
+    miner:'Тихо майнит криптовалюту на чужом железе под видом системной службы',neuro:'Самообучающийся агент: переписывает себя быстрее, чем его ловят',sing:'Вирус, который считает себя вычислителем. Возможно, он прав'},
+  jobN:{pay:'Расчёт зарплаты для завода',weather:'Прогноз погоды на неделю',chess:'Перебор шахматных партий',render:'Рендер мультфильма',gimps:'Поиск простых Мерсенна (GIMPS)',seti:'SETI@home: сигналы из космоса',fold:'Folding@home: сворачивание белков',
+    genome:'Сборка генома',ai:'Обучение нейросети',climate:'Модель климата на век',universe:'Симуляция Вселенной',mind:'Эмуляция сознания'},
+  jobSum:(r,n)=>`Рейтинг у заказчиков: ${r} · выполнено заказов: ${n}. Пока идёт заказ, половина мощности уходит на него`,jobBoostOn:m=>`доход ×1,5 ещё ${m} мин`,
+  jobIdle:'Сейчас заказов в работе нет. Бери любой: проц поделится мощностью, а награда покроет простой с запасом',jobRun:(p,e,l)=>`Готово ${p}% · осталось ~${e} · до срока ${l}`,jobRw:m=>`Награда ~$${m}`,
+  jobB_tok:'бонус: бесплатная замена чипа',jobB_boost:'бонус: доход ×1,5 на 5 минут',jobMeta:(d,l)=>`~${d} при половине мощности · срок ${l}`,jobNeed:n=>`Нужно: ${n} или новее`,jobNeedCpu:'Нужен только проц',
+  jobTake:'Взять',jobCancel:'Отказаться',jobGo:n=>`Заказ взят: ${n}`,jobDone:(n,m)=>`Заказ сдан: ${n}. +$${m}`,jobFail:n=>`Сорван срок: ${n}. Рейтинг упал`,jobCan:'Отказался от заказа. Рейтинг упал',
+  lgH:'Лига оверклокеров',lgT:['Бронза','Серебро','Золото','Платина','Легенда'],lgC:['Частота','π','Память','3D'],lgPts:'Очки',lgYou:'Ты',
+  lgP:tm=>`Сезон закончится через ${tm}. Первые два поднимаются в лигу выше, последние два вылетают. Чем выше лига, тем сильнее соперники и жирнее призы, а новые чипы удачнее`,
+  lgHow:'Частота — твой рекорд на этом чипе к мировому. π — твоё лучшее время к чемпиону. Память и 3D — насколько твоё железо опережает эпоху чипа',
+  lgLast:(p,m)=>`Прошлый сезон: ${p}-е место, +$${m}`,lgEnd:(p,m)=>`Сезон окончен: ${p}-е место. +$${m}`,lgUp:n=>`Повышение: ${n}`,lgDown:n=>`Вылет в ${n}`});
+Object.assign(L.ru.achN,{sp:v=>v>=110?'Платиновый кремний':'Золотой экземпляр',spd:()=>'Кремниевый лох',rolls:()=>'Лудоман',vk:v=>v>=50?'Охотник на вирусы':v>=10?'Антивирус в голове':'Первая зачистка',wanna:()=>'Не заплатил',jobs:v=>v>=50?'Вычислительный центр':v>=10?'Подрядчик':'Первый заказ',lgs:()=>'Первый сезон',lgw:()=>'Чемпион сезона',lgt:()=>'Легенда лиги'});
+Object.assign(L.ru.achD,{sp:v=>`Вытащи чип с SP ${v} или выше`,spd:()=>'Получи дохлый чип',rolls:v=>`Поменяй чип ${v} раз`,vk:v=>`Убей ${v} вирусов`,wanna:()=>'Убей WannaCry, не заплатив выкуп',jobs:v=>`Сдай ${v} заказов`,lgs:()=>'Доиграй сезон лиги',lgw:()=>'Займи первое место в сезоне',lgt:()=>'Дойди до лиги «Легенда»'});
+Object.assign(L.ru.p,{av:['Антивирус','Ловит вирусы за тебя','Антивирус установлен.']});
+Object.assign(L.ru,{effAv0:'Пока ловишь вирусы сам',effAv:l=>['','подсвечивает вирусы в диспетчере','сам убивает вирус через 40 с','сам убивает через 20 с','сам убивает через 5 с','отбивает половину атак, остальное убивает за 2 с'][l]});
+
+Object.assign(L.en,{tabJob:'Jobs',free:'free',
+  spG:['Dud','Average','Good','Golden','Platinum'],silH:sp=>`Silicon: SP ${sp}`,silP:(f,h,b)=>`Overclock potential ×${f} · heat ×${h} · best on this chip SP ${b}`,silTok:n=>`free swaps: ${n}`,silB:'Get another sample',
+  spT:(sp,g)=>`New sample: SP ${sp}, ${g}`,
+  virBtn:'Virus! Task Manager',tmH:'Task Manager',tmP:p=>`Something is eating the CPU and stealing ${p}% of income. Look for a busy process with no signature. Kill a system one and you get a blue screen`,
+  tmC:['Process','CPU','Publisher'],tmK:'End task',virT:'Virus! Open the Task Manager',virKill:(n,m)=>`${n} killed. Bounty $${m}`,avKill:(n,m)=>`Antivirus killed ${n}. +$${m}`,
+  virCrit:n=>`You ended ${n}. The system crashed`,virWrong:n=>`${n} isn’t it. It restarted and the virus got stronger`,virGone:n=>`${n} left on its own and took money with it`,avBlock:n=>`Antivirus blocked an attack: ${n}`,
+  virPay:m=>`Pay the ransom $${m}`,virPaid:'Ransom paid. You got your files back… this time',virDone:(n,y,f)=>`<b>${n}</b>${y?' · '+y:''}. ${f}`,
+  virN:{creeper:'Creeper',rabbit:'Rabbit',elk:'Elk Cloner',brain:'Brain',morris:'Morris worm',michel:'Michelangelo',cih:'CIH (Chernobyl)',love:'ILOVEYOU',blaster:'Blaster',conficker:'Conficker',stuxnet:'Stuxnet',wanna:'WannaCry',miner:'Cryptominer',neuro:'Neural worm',sing:'Singularity virus'},
+  virF:{creeper:'An experimental program on ARPANET. Reaper, the great-grandfather of antivirus software, was written to hunt it',rabbit:'Copied itself until the machine choked',elk:'Spread on Apple II floppies and showed a poem on every 50th boot',
+    brain:'The first IBM PC virus. It lived in the floppy boot sector and was written by two brothers from Lahore',morris:'Hid as an sh process and took down a sizable part of the internet of its day',michel:'Was set to wipe disks on 6 March, Michelangelo’s birthday',
+    cih:'Wiped the Flash BIOS so the PC never booted again',love:'Arrived as an email with LOVE-LETTER-FOR-YOU.TXT.vbs attached and infected tens of millions of computers',blaster:'Used a Windows XP hole to send machines into endless reboots',
+    conficker:'Posed as a system service and built a botnet of millions of machines',stuxnet:'Wrecked centrifuges through Siemens industrial controllers',wanna:'Ransomware that demanded bitcoin and hit even hospitals',
+    miner:'Quietly mines crypto on someone else’s hardware, posing as a system service',neuro:'A self-learning agent that rewrites itself faster than you can catch it',sing:'A virus that thinks it’s the computer. Maybe it’s right'},
+  jobN:{pay:'Factory payroll',weather:'A week of weather forecasts',chess:'Chess game search',render:'Rendering a cartoon',gimps:'Mersenne prime hunt (GIMPS)',seti:'SETI@home: signals from space',fold:'Folding@home: protein folding',
+    genome:'Genome assembly',ai:'Training a neural net',climate:'A century-long climate model',universe:'Universe simulation',mind:'Mind emulation'},
+  jobSum:(r,n)=>`Client rating: ${r} · jobs done: ${n}. While a job runs, half of your compute goes to it`,jobBoostOn:m=>`income ×1.5 for ${m} more min`,
+  jobIdle:'No job running. Take any: the CPU shares its power and the reward more than covers it',jobRun:(p,e,l)=>`${p}% done · ~${e} left · deadline in ${l}`,jobRw:m=>`Reward ~$${m}`,
+  jobB_tok:'bonus: a free chip swap',jobB_boost:'bonus: income ×1.5 for 5 minutes',jobMeta:(d,l)=>`~${d} at half power · deadline ${l}`,jobNeed:n=>`Needs: ${n} or newer`,jobNeedCpu:'CPU only',
+  jobTake:'Take',jobCancel:'Drop',jobGo:n=>`Job taken: ${n}`,jobDone:(n,m)=>`Job delivered: ${n}. +$${m}`,jobFail:n=>`Missed the deadline: ${n}. Rating down`,jobCan:'Job dropped. Rating down',
+  lgH:'Overclocker league',lgT:['Bronze','Silver','Gold','Platinum','Legend'],lgC:['Clock','π','Memory','3D'],lgPts:'Pts',lgYou:'You',
+  lgP:tm=>`The season ends in ${tm}. The top two move up a league, the bottom two drop. Higher leagues have tougher rivals, fatter prizes and luckier chips`,
+  lgHow:'Clock is your record on this chip against the world record. π is your best time against the champion. Memory and 3D show how far your hardware is ahead of the chip’s era',
+  lgLast:(p,m)=>`Last season: place ${p}, +$${m}`,lgEnd:(p,m)=>`Season over: place ${p}. +$${m}`,lgUp:n=>`Promoted: ${n}`,lgDown:n=>`Relegated to ${n}`});
+Object.assign(L.en.achN,{sp:v=>v>=110?'Platinum silicon':'Golden sample',spd:()=>'Silicon sucker',rolls:()=>'Gambler',vk:v=>v>=50?'Virus hunter':v>=10?'Human antivirus':'First cleanup',wanna:()=>'Didn’t pay',jobs:v=>v>=50?'Computing centre':v>=10?'Contractor':'First job',lgs:()=>'First season',lgw:()=>'Season champion',lgt:()=>'League legend'});
+Object.assign(L.en.achD,{sp:v=>`Pull a chip with SP ${v} or more`,spd:()=>'Get a dud chip',rolls:v=>`Swap your chip ${v} times`,vk:v=>`Kill ${v} viruses`,wanna:()=>'Kill WannaCry without paying',jobs:v=>`Deliver ${v} jobs`,lgs:()=>'Finish a league season',lgw:()=>'Win a season',lgt:()=>'Reach the Legend league'});
+Object.assign(L.en.p,{av:['Antivirus','Catches viruses for you','Antivirus installed.']});
+Object.assign(L.en,{effAv0:'For now you catch viruses yourself',effAv:l=>['','highlights viruses in the Task Manager','kills a virus by itself after 40s','kills after 20s','kills after 5s','blocks half of the attacks and kills the rest in 2s'][l]});
+
+Object.assign(L.pl,{tabJob:'Zlecenia',free:'za darmo',
+  spG:['Trup','Przeciętny','Dobry','Złoty','Platynowy'],silH:sp=>`Krzem: SP ${sp}`,silP:(f,h,b)=>`Potencjał podkręcania ×${f} · ciepło ×${h} · najlepszy na tym chipie SP ${b}`,silTok:n=>`darmowych wymian: ${n}`,silB:'Weź inny egzemplarz',
+  spT:(sp,g)=>`Nowy egzemplarz: SP ${sp}, ${g}`,
+  virBtn:'Wirus! Menedżer zadań',tmH:'Menedżer zadań',tmP:p=>`Coś zjada procesor i kradnie ${p}% dochodu. Szukaj procesu z dużym obciążeniem i bez podpisu. Zabijesz systemowy — niebieski ekran`,
+  tmC:['Proces','CPU','Wydawca'],tmK:'Zakończ',virT:'Wirus! Otwórz menedżer zadań',virKill:(n,m)=>`${n} zabity. Nagroda $${m}`,avKill:(n,m)=>`Antywirus zabił ${n}. +$${m}`,
+  virCrit:n=>`Zakończyłeś ${n}. System padł`,virWrong:n=>`${n} to nie to. Proces się zrestartował, a wirus urósł`,virGone:n=>`${n} odszedł sam i zabrał pieniądze`,avBlock:n=>`Antywirus odparł atak: ${n}`,
+  virPay:m=>`Zapłać okup $${m}`,virPaid:'Okup zapłacony. Pliki wróciły… tym razem',virDone:(n,y,f)=>`<b>${n}</b>${y?' · '+y:''}. ${f}`,
+  virN:{creeper:'Creeper',rabbit:'Rabbit',elk:'Elk Cloner',brain:'Brain',morris:'Robak Morrisa',michel:'Michelangelo',cih:'CIH (Czarnobyl)',love:'ILOVEYOU',blaster:'Blaster',conficker:'Conficker',stuxnet:'Stuxnet',wanna:'WannaCry',miner:'Koparka kryptowalut',neuro:'Neurorobak',sing:'Wirus osobliwości'},
+  virF:{creeper:'Eksperymentalny program w ARPANET. Do walki z nim napisano Reapera, pradziadka antywirusów',rabbit:'Kopiował się, aż maszyna się dławiła',elk:'Krążył na dyskietkach Apple II i przy co 50. uruchomieniu pokazywał wierszyk',
+    brain:'Pierwszy wirus na IBM PC. Siedział w sektorze rozruchowym dyskietek, napisali go bracia z Lahore',morris:'Ukrywał się jako proces sh i położył sporą część ówczesnego internetu',michel:'Miał kasować dyski 6 marca, w urodziny Michała Anioła',
+    cih:'Kasował Flash BIOS i komputer już się nie włączał',love:'Przychodził mailem z załącznikiem LOVE-LETTER-FOR-YOU.TXT.vbs i zainfekował dziesiątki milionów komputerów',blaster:'Przez dziurę w Windows XP wysyłał maszyny w niekończący się restart',
+    conficker:'Udawał usługę systemową i zbudował botnet z milionów maszyn',stuxnet:'Niszczył wirówki przez sterowniki przemysłowe Siemensa',wanna:'Ransomware żądający okupu w bitcoinach, uderzył nawet w szpitale',
+    miner:'Po cichu kopie kryptowalutę na cudzym sprzęcie, udając usługę systemową',neuro:'Samouczący się agent: przepisuje się szybciej, niż go złapiesz',sing:'Wirus, który uważa się za komputer. Może ma rację'},
+  jobN:{pay:'Lista płac dla fabryki',weather:'Prognoza pogody na tydzień',chess:'Przeszukiwanie partii szachowych',render:'Rendering filmu animowanego',gimps:'Szukanie liczb Mersenne’a (GIMPS)',seti:'SETI@home: sygnały z kosmosu',fold:'Folding@home: zwijanie białek',
+    genome:'Składanie genomu',ai:'Trening sieci neuronowej',climate:'Model klimatu na stulecie',universe:'Symulacja Wszechświata',mind:'Emulacja umysłu'},
+  jobSum:(r,n)=>`Ocena u klientów: ${r} · zrobionych zleceń: ${n}. Gdy trwa zlecenie, połowa mocy idzie na nie`,jobBoostOn:m=>`dochód ×1,5 jeszcze ${m} min`,
+  jobIdle:'Teraz nic nie liczysz. Weź dowolne: procesor podzieli się mocą, a nagroda z nawiązką to pokryje',jobRun:(p,e,l)=>`Gotowe ${p}% · zostało ~${e} · do terminu ${l}`,jobRw:m=>`Nagroda ~$${m}`,
+  jobB_tok:'bonus: darmowa wymiana chipa',jobB_boost:'bonus: dochód ×1,5 na 5 minut',jobMeta:(d,l)=>`~${d} przy połowie mocy · termin ${l}`,jobNeed:n=>`Wymaga: ${n} lub nowszy`,jobNeedCpu:'Wystarczy procesor',
+  jobTake:'Biorę',jobCancel:'Rezygnuję',jobGo:n=>`Zlecenie przyjęte: ${n}`,jobDone:(n,m)=>`Zlecenie oddane: ${n}. +$${m}`,jobFail:n=>`Termin minął: ${n}. Ocena spadła`,jobCan:'Rezygnacja ze zlecenia. Ocena spadła',
+  lgH:'Liga overclockerów',lgT:['Brąz','Srebro','Złoto','Platyna','Legenda'],lgC:['Takt','π','Pamięć','3D'],lgPts:'Pkt',lgYou:'Ty',
+  lgP:tm=>`Sezon kończy się za ${tm}. Dwóch pierwszych awansuje, dwóch ostatnich spada. Wyższa liga to mocniejsi rywale, grubsze nagrody i lepsze chipy`,
+  lgHow:'Takt to twój rekord na tym chipie względem rekordu świata. π to twój najlepszy czas względem mistrza. Pamięć i 3D pokazują, jak bardzo twój sprzęt wyprzedza epokę chipa',
+  lgLast:(p,m)=>`Poprzedni sezon: ${p}. miejsce, +$${m}`,lgEnd:(p,m)=>`Koniec sezonu: ${p}. miejsce. +$${m}`,lgUp:n=>`Awans: ${n}`,lgDown:n=>`Spadek do ${n}`});
+Object.assign(L.pl.achN,{sp:v=>v>=110?'Platynowy krzem':'Złoty egzemplarz',spd:()=>'Krzemowy pech',rolls:()=>'Hazardzista',vk:v=>v>=50?'Łowca wirusów':v>=10?'Antywirus w głowie':'Pierwsze sprzątanie',wanna:()=>'Nie zapłacił',jobs:v=>v>=50?'Centrum obliczeniowe':v>=10?'Podwykonawca':'Pierwsze zlecenie',lgs:()=>'Pierwszy sezon',lgw:()=>'Mistrz sezonu',lgt:()=>'Legenda ligi'});
+Object.assign(L.pl.achD,{sp:v=>`Wylosuj chip z SP ${v} lub wyżej`,spd:()=>'Wylosuj chip-trupa',rolls:v=>`Wymień chip ${v} razy`,vk:v=>`Zabij ${v} wirusów`,wanna:()=>'Zabij WannaCry bez płacenia',jobs:v=>`Oddaj ${v} zleceń`,lgs:()=>'Dokończ sezon ligi',lgw:()=>'Wygraj sezon',lgt:()=>'Dojdź do ligi Legenda'});
+Object.assign(L.pl.p,{av:['Antywirus','Łapie wirusy za ciebie','Antywirus zainstalowany.']});
+Object.assign(L.pl,{effAv0:'Na razie łapiesz wirusy sam',effAv:l=>['','podświetla wirusy w menedżerze','sam zabija wirusa po 40 s','sam zabija po 20 s','sam zabija po 5 s','odpiera połowę ataków, resztę zabija w 2 s'][l]});
+
 /* ---------- состояние ---------- */
 const KEY='razgon-v1';
-const fresh=()=>({v:1,money:0,run:0,life:0,stage:0,top:0,lv:{},rep:0,gar:[],ach:{},cnt:{},fr:{},frMax:0,pi:{},rcd:[0,0,0],prof:1,lang:'',snd:false,buy:1,autoOn:true,tab:'build',clicks:0,hw:Object.fromEntries(HWD.map(c=>[c.id,0])),hwTop:{},hwTab:'all',coolTab:'all',moc:0,t:Date.now()});
+const fresh=()=>({v:1,money:0,run:0,life:0,stage:0,top:0,lv:{},rep:0,gar:[],ach:{},cnt:{},fr:{},frMax:0,pi:{},rcd:[0,0,0],prof:1,lang:'',snd:false,buy:1,autoOn:true,tab:'build',clicks:0,hw:Object.fromEntries(HWD.map(c=>[c.id,0])),hwTop:{},hwTab:'all',coolTab:'all',moc:0,sp:{},spBest:{},spR:0,spTok:0,job:null,jobOff:[],jobRep:0,jobRt:0,boostT:0,lg:null,t:Date.now()});
 let S=fresh();
-const R={ovlOn:false,gpuoOn:false,ovlLast:-99,hotOn:{},hotLast:{},t:0,load:0,hold:false,T:30,tOn:0,tCd:0,bsod:0,fan:0,flash:0,thr:false,thrT:0,aacc:0,hist:[],pulse:0,click:[],float:[],fog:[],tick:0};
+const R={vir:null,virT:150,lgAcc:0,ovlOn:false,gpuoOn:false,ovlLast:-99,hotOn:{},hotLast:{},t:0,load:0,hold:false,T:30,tOn:0,tCd:0,bsod:0,fan:0,flash:0,thr:false,thrT:0,aacc:0,hist:[],pulse:0,click:[],float:[],fog:[],tick:0};
 let LG='en';
 const $=s=>document.querySelector(s);
 const t=(k,...a)=>{const v=(L[LG]&&L[LG][k]!==undefined)?L[LG][k]:L.en[k];return typeof v==='function'?v(...a):v};
@@ -933,16 +1037,16 @@ const Q=()=>ocOpen().reduce((a,p)=>a+p.w*prog(p),0)/wSum();
 const RHO=.0023;
 const xtra=p=>endless()?Math.max(0,lv(p.id)-ncap(p)):0;
 const pM=()=>endless()?Math.exp(ocOpen().reduce((a,p)=>a+xtra(p)*Math.log(1+RHO*p.w),0)):1;
-const clkN=()=>{const s=st();return s.f0?(s.f0+(s.f1-s.f0)*Q())*ocF():0};
+const clkN=()=>{const s=st();return s.f0?(s.f0+(s.f1-s.f0)*Q()*spF())*ocF():0};
 const clk=()=>clkN()*(R.thr?.5:1);
-const perfN=()=>{const s=st();return (s.st+(s.mx-s.st)*Q())*pM()*ocF()};
+const perfN=()=>{const s=st();return (s.st+(s.mx-s.st)*Q()*spF())*pM()*ocF()};
 const perf=()=>perfN()*(R.thr?.5:1)*(isHot('cvrm')?.7:1);
 /* охлаждение: ступень лучшего кулера, сила всех кулеров, температура хладагента */
 const coolTier=()=>Math.min(9,hm('ccpu'));
 const coolC=()=>hmod('ccpu')[4]*(1+1.5*hq('ccpu'))*caseCool();
 const Tc=()=>hmod('ccpu')[5];
 const turboOn=()=>R.tOn>0||lv('aturbo')>=5&&lv('turbo')>0;
-const heat=()=>(18+4.4*S.stage)*(1+1.2*Q())**1.6*(turboOn()?1.6:1)*(lv('reverse')?1/(1+.15*lv('reverse')):1)*ocF()**3;
+const heat=()=>(18+4.4*S.stage)*(1+1.2*Q())**1.6*(turboOn()?1.6:1)*(lv('reverse')?1/(1+.15*lv('reverse')):1)*ocF()**3*spH()*virHeat();
 const Teq=l=>Math.min(125,Tc()+l*heat()/coolC());
 const loadCap=()=>Math.max(0,(92-Tc())*coolC()/heat());
 /* множители дохода */
@@ -953,11 +1057,118 @@ const achM=()=>1+.02*achN();
 const repM=()=>1+.05*S.rep;
 const stressM=()=>R.load>=.895?1+.25*lv('stress'):1;
 const base=()=>perf()*st().K*repM()*colM()*achM()*hwM();
-const incomeNow=()=>R.bsod>0?0:base()*R.load*stressM()*(turboOn()?3:1);
+const incomeNow=()=>R.bsod>0?0:base()*R.load*stressM()*(turboOn()?3:1)*jobDiv()*boostM()*(1-virSteal());
 const offFrac=()=>.25+.1*lv('admin')+.25*tp('gups');
 const offH=()=>8+4*lv('admin')+Math.round(1.5*hm('net'));
 const rebootT=()=>Math.max(1,Math.max(1.5,8-1.3*lv('admin'))/(1+.12*hm('ssd')+.5*hq('ssd')));
 const repGain=()=>Math.floor(Math.cbrt(S.run/1e6));
+/* ---------- кремниевая лотерея: у каждого экземпляра свой SP ---------- */
+const spNow=()=>((S.sp||{})[S.stage])??88;
+const spGrade=sp=>sp>=110?4:sp>=100?3:sp>=90?2:sp>=75?1:0;
+const spF=()=>1+(spNow()-88)*.012;
+const spH=()=>Math.max(.7,1-(spNow()-88)*.006);
+function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+const spLuck=()=>2*((S.lg&&S.lg.tier)||0)+(lv('bin')>0?4:0);
+function spRoll(){const sp=Math.round(Math.max(60,Math.min(125,88+11*gauss()+spLuck())));S.sp[S.stage]=sp;S.spBest[S.stage]=Math.max(S.spBest[S.stage]||0,sp);
+  S.cnt.spMax=Math.max(S.cnt.spMax||0,sp);if(sp<75)S.cnt.spDud=1;return sp}
+const spCost=()=>S.spTok>0?0:(S.stage<LAST?SWS[S.stage]:SWS[LAST-1]*20)*.12*1.6**(S.spR||0);
+function spReroll(){const c=spCost();if(S.money<c||R.bsod>0||BM.on||REC.on)return;if(S.spTok>0)S.spTok--;else S.money-=c;S.spR=(S.spR||0)+1;S.cnt.rolls=(S.cnt.rolls||0)+1;
+  const sp=spRoll();toast(t('spT',sp,t('spG')[spGrade(sp)]));beep(sp>=100?900:sp<75?180:500,.18,.06,'square');R.flash=.5;checkAch();refresh()}
+function silRefresh(){const sp=spNow(),g=spGrade(sp);$('#silh').innerHTML=t('silH',sp)+` <span class="gr g${g}">${t('spG')[g]}</span>`;
+  $('#silp').textContent=t('silP',fx(spF(),2),fx(spH(),2),S.spBest[S.stage]||sp)+(S.spTok?' · '+t('silTok',S.spTok):'');const c=spCost();$('#silc').textContent=c?'$'+fmt(c):t('free');$('#silb').disabled=S.money<c||R.bsod>0||BM.on||REC.on}
+/* ---------- вирусы: настоящие по эпохам, прячутся среди процессов ---------- */
+const VIR=[['creeper',1971,0,'CREEPER','steal'],['rabbit',1974,1,'RABBIT','fork'],['elk',1982,4,'ELK.CLONER','steal'],['brain',1986,6,'(c)BRAIN','steal'],['morris',1988,7,'sh','heat'],
+  ['michel',1991,8,'MICHELANGELO','steal'],['cih',1998,10,'SETUP.EXE','heat'],['love',2000,11,'wscript.exe','steal'],['blaster',2003,12,'msblast.exe','heat'],['conficker',2008,15,'svchost.exe','steal'],
+  ['stuxnet',2010,17,'mrxnet.sys','heat'],['wanna',2017,20,'@WanaDecryptor@.exe','ransom'],['miner',2018,21,'svch0st.exe','steal'],['neuro',0,26,'agent-7.py','steal'],['sing',0,28,'∞','fork']];
+const PENV=s=>s<=4?{l:['init','sh','getty','cron','ed','pi'],crit:['init'],pub:'Bell Labs',dec:'ed'}:s<=10?{l:['COMMAND.COM','SMARTDRV.EXE','MOUSE.COM','KEYB.COM','NC.EXE','PI.EXE'],crit:['COMMAND.COM'],pub:'Microsoft',dec:'NC.EXE'}
+  :s<=25?{l:['System','csrss.exe','winlogon.exe','svchost.exe','explorer.exe','audiodg.exe','updater.exe','pi.exe'],crit:['System','csrss.exe','winlogon.exe'],pub:'Microsoft',dec:'updater.exe'}:{l:['systemd','slurmd','sshd','lustre','mpirun','pi-mpi'],crit:['systemd','slurmd'],pub:'Linux',dec:'lustre'};
+const virName=v=>{const n=t('virN')[v[0]];return n||v[0]};
+const virOn=()=>!!(R.vir&&!R.vir.dead);
+const virSteal=()=>virOn()?Math.min(R.vir.v[4]==='ransom'?.9:.7,.15+R.vir.t/100):0;
+const virHeat=()=>virOn()&&R.vir.v[4]==='heat'?1.4:1;
+const AVD=[0,0,40,20,5,2];
+function virSpawn(){const s=S.stage,pool=VIR.filter(v=>v[2]<=s),v=pool[Math.max(0,pool.length-1-Math.floor(Math.random()*Math.min(4,pool.length)))];
+  if(lv('av')>=5&&Math.random()<.5){S.cnt.vblock=(S.cnt.vblock||0)+1;toast(t('avBlock',virName(v)));return}
+  const E=PENV(s),pr=E.l.map(n=>({n,pub:n===E.dec?'—':/^pi/i.test(n)?'razgon':E.pub,crit:E.crit.includes(n),cpu:Math.random()*4,v:0}));
+  const k=v[4]==='fork'?3:1;for(let i=0;i<k;i++)pr.splice(1+Math.floor(Math.random()*pr.length),0,{n:v[3],pub:'—',crit:false,cpu:20+Math.random()*25,v:1});
+  R.vir={v,t:0,pr,fork:0,dead:false};S.cnt.vseen=(S.cnt.vseen||0)+1;toast(t('virT'));beep(150,.45,.08,'sawtooth');tmRender(true)}
+function virTick(dt){
+  if(!R.vir){if(S.top>=1&&R.bsod<=0){R.virT-=dt;if(R.virT<=0){R.virT=rnd(180,420);virSpawn()}}return}
+  const V=R.vir;if(V.dead){V.show=(V.show||0)+dt;if(V.show>8&&$('#tm').hidden){R.vir=null;tmRender(true)}return}V.t+=dt;
+  if(V.v[4]==='fork'){V.fork+=dt;if(V.fork>=8&&V.pr.filter(p=>p.v).length<6){V.fork=0;V.pr.splice(1+Math.floor(Math.random()*V.pr.length),0,{n:V.v[3],pub:'—',crit:false,cpu:20+Math.random()*25,v:1});tmRender(true)}}
+  const al=lv('av');if(al>=2&&V.t>=AVD[al]){virDone(true);return}
+  if(V.t>=180){toast(t('virGone',virName(V.v)));R.vir=null;tmRender(true)}}
+function virDone(auto){const V=R.vir;if(!V||V.dead)return;const rw=base()*(auto?5:Math.max(10,40-V.t/3));earn(rw,true);S.cnt.vkill=(S.cnt.vkill||0)+1;if(V.v[0]==='wanna')S.cnt.wanna=1;
+  V.dead=true;V.rw=rw;V.auto=auto;V.show=0;toast(t(auto?'avKill':'virKill',virName(V.v),fmt(rw)));pop(1000);checkAch();tmRender(true)}
+function virKill(i){const V=R.vir;if(!V||V.dead)return;const p=V.pr[i];if(!p)return;
+  if(p.v){V.pr.splice(i,1);beep(700,.08,.05,'square');if(!V.pr.some(x=>x.v))virDone(false);else tmRender(true);return}
+  if(p.crit){R.bsod=rebootT()*1.5;S.cnt.bsod=(S.cnt.bsod||0)+1;toast(t('virCrit',p.n));beep(200,.6,.08,'square');$('#tm').hidden=true;checkAch();return}
+  V.t+=10;p.cpu=Math.random()*3;toast(t('virWrong',p.n));beep(260,.12,.05,'square');tmRender(true)}
+function virPay(){const V=R.vir;if(!V||V.dead||V.v[4]!=='ransom')return;S.money*=.95;toast(t('virPaid'));R.vir=null;tmRender(true)}
+function tmRender(force){const box=$('#tm'),V=R.vir,b=$('#vbtn');b.hidden=!virOn();if(!V){box.hidden=true;return}if(box.hidden&&!force)return;
+  $('#tmh').textContent=t('tmH');
+  if(V.dead){$('#tmp').innerHTML=t('virDone',virName(V.v),V.v[1],t('virF')[V.v[0]]||'');$('#tmt').innerHTML='';$('#tmPay').hidden=true;return}
+  $('#tmp').textContent=t('tmP',Math.round(virSteal()*100));const av=lv('av')>=1;
+  $('#tmt').innerHTML=`<tr><th>${t('tmC')[0]}</th><th>${t('tmC')[1]}</th><th>${t('tmC')[2]}</th><th></th></tr>`+V.pr.map((p,i)=>{const cpu=/^pi/i.test(p.n)?Math.round(R.load*55):Math.round(p.cpu+(p.v?Math.random()*8:Math.random()*2));
+    return `<tr class="${av&&p.v?'sus':''}"><td>${p.n}</td><td>${cpu}%</td><td>${p.pub==='—'?'—':p.pub+' ✓'}</td><td><button class="ghost" data-kill="${i}">${t('tmK')}</button></td></tr>`}).join('');
+  const pay=$('#tmPay');pay.hidden=V.v[4]!=='ransom';if(!pay.hidden)pay.textContent=t('virPay',fmt(S.money*.05))}
+/* ---------- заказы на вычисления ---------- */
+const JOBS=[['pay',0,10,'cpu'],['weather',0,29,'cpu'],['chess',3,15,'cpu'],['render',9,25,'gpu'],['gimps',9,29,'cpu'],['seti',10,22,'cpu'],['fold',11,29,'gpu'],['genome',13,29,'ram'],['ai',17,29,'gpu'],['climate',20,29,'ram'],['universe',26,29,'gpu'],['mind',27,29,'ram']];
+const needM=(id,s)=>{let m=0;HC[id].m.forEach((x,i)=>{if(x[3]<=s-3)m=i});return m};
+const jobName=j=>t('jobN')[j]||j;
+function jobOffer(){const s=S.stage,pool=JOBS.filter(j=>j[1]<=s&&s<=j[2]),j=pool[Math.floor(Math.random()*pool.length)],dur=Math.round(rnd(60,240)/10)*10;
+  const need=j[3]==='gpu'?needM('gpu',s):j[3]==='ram'?needM('ram',s):0,r=Math.random();
+  return {j:j[0],k:j[3],need,dur,work:perfN()*.5*dur,dl:Math.round(dur*1.8),bonus:r<.15?'tok':r<.3?'boost':'',s}}
+function jobFill(){if(!Array.isArray(S.jobOff))S.jobOff=[];S.jobOff=S.jobOff.filter(o=>o.s===S.stage);while(S.jobOff.length<3)S.jobOff.push(jobOffer())}
+const jobOk=o=>o.k==='gpu'?hm('gpu')>=o.need:o.k==='ram'?hm('ram')>=o.need:true;
+const jobRew=o=>base()*o.dur*1.6*(1+.05*Math.max(0,S.jobRep||0));
+const jobBoost=()=>{const o=S.job;if(!o)return 1;return 1+.15*Math.max(0,(o.k==='gpu'?hm('gpu'):o.k==='ram'?hm('ram'):0)-o.need)};
+const jobRate=()=>S.job?perf()*.5*jobBoost()/S.job.work:0;
+const jobDiv=()=>S.job?.5:1;
+const boostM=()=>S.boostT>0?1.5:1;
+function jobTake(i){if(S.job)return;const o=S.jobOff[i];if(!o||!jobOk(o))return;S.job=Object.assign({},o,{p:0,el:0});S.jobOff.splice(i,1);jobFill();pop(600);toast(t('jobGo',jobName(o.j)));renderJobs(true)}
+function jobCancel(){if(!S.job)return;S.jobRep=(S.jobRep||0)-1;toast(t('jobCan'));S.job=null;renderJobs(true)}
+function jobTick(dt){if(S.boostT>0)S.boostT=Math.max(0,S.boostT-dt);S.jobRt=(S.jobRt||0)+dt;if(S.jobRt>300){S.jobRt=0;S.jobOff=[];jobFill();if(S.tab==='job')renderJobs(true)}
+  const o=S.job;if(!o||R.bsod>0)return;o.el+=dt;o.p+=jobRate()*dt;
+  if(o.p>=1){const rw=jobRew(o);earn(rw,true);S.jobRep=(S.jobRep||0)+1;S.cnt.jobs=(S.cnt.jobs||0)+1;if(o.bonus==='tok')S.spTok=(S.spTok||0)+1;if(o.bonus==='boost')S.boostT=(S.boostT||0)+300;
+    toast(t('jobDone',jobName(o.j),fmt(rw)));pop(1100);S.job=null;checkAch();renderJobs(true)}
+  else if(o.el>o.dl){S.jobRep=(S.jobRep||0)-1;toast(t('jobFail',jobName(o.j)));beep(220,.3,.06,'square');S.job=null;renderJobs(true)}}
+const JIC={cpu:ICON.mult,gpu:ICON.hw_gpu,ram:ICON.hw_ram};
+function renderJobs(force){const box=$('#jobs');if(!box||S.tab!=='job'&&!force)return;const o=S.job,sig=[LG,S.stage,o?o.j+Math.round(o.p*200)+'|'+Math.round(o.el):'-',S.jobOff.map(x=>x.j+x.dur).join(),S.money>0,Math.round(Math.log10(base()+1)*4),S.boostT>0].join('|');
+  if(!force&&box.dataset.sig===sig)return;box.dataset.sig=sig;
+  let h=`<p class="gsum">${t('jobSum',S.jobRep||0,S.cnt.jobs||0)}${S.boostT>0?' · '+t('jobBoostOn',Math.ceil(S.boostT/60)):''}</p>`;
+  if(o){const left=Math.max(0,o.dl-o.el),eta=(1-o.p)/Math.max(1e-12,jobRate());h+=`<div class="card job on"><div><h3>${jobName(o.j)}</h3><p>${t('jobRun',Math.round(o.p*100),dur(eta),dur(left))}</p><div class="risk"><u style="width:${c01(o.p)*100}%"></u></div><p class="pz">${t('jobRw',fmt(jobRew(o)))}${o.bonus?' · '+t('jobB_'+o.bonus):''}</p></div><button class="ghost" id="jobX">${t('jobCancel')}</button></div>`}
+  else h+=`<p class="gsum">${t('jobIdle')}</p>`;
+  h+=S.jobOff.map((x,i)=>{const ok=jobOk(x),req=x.k==='cpu'?t('jobNeedCpu'):t('jobNeed',hwName(x.k,x.need));
+    return `<div class="opp jobo"><div><b><svg viewBox="0 0 32 32" aria-hidden="true">${JIC[x.k]}</svg>${jobName(x.j)}</b><small>${t('jobMeta',dur(x.dur),dur(x.dl))}</small><small class="${ok?'ok':'no'}">${req}</small><small>${t('jobRw',fmt(jobRew(x)))}${x.bonus?' · '+t('jobB_'+x.bonus):''}</small></div><button class="buy" data-job="${i}" ${o||!ok?'disabled':''}><span>${t('jobTake')}</span></button></div>`}).join('');
+  box.innerHTML=h}
+function jobBadge(){if(S.job&&S.job.dl-S.job.el<20)return '!';return !S.job&&S.jobOff.some(jobOk)?'●':''}
+/* ---------- лига оверклокеров: сезоны по 15 минут ---------- */
+const SEAS=15*60e3,LGS=[.85,1,1.12,1.25,1.4],RIV=['ColdBoot','VoltViper','Frostbyte','Kelvin_Zero','NitroNerd','PhaseShift','SiliconSam'];
+function lgNew(tier){return {tier,start:Date.now(),end:Date.now()+SEAS,r:RIV.map(n=>({n,sc:[0,1,2,3].map(()=>rnd(70,115)*LGS[tier])})),last:null}}
+function myCat(){const s=st(),f=S.fr[S.stage];const c1=s.f0?(f?100*f/s.f1:0):100*perf()/s.mx,c2=S.pi[S.stage]?100*oppTime(2)/S.pi[S.stage]:0;
+  const c3=100*(1+.5*hq('ram'))/1.5*1.2**(eraOf('ram',hm('ram'))-S.stage+1)*(isHot('cram')?.6:1);
+  const c4=100*(1+.5*hq('gpu'))/1.5*1.2**(eraOf('gpu',hm('gpu'))-S.stage+1)*(isHot('cgpu')?.5:1)/Math.max(1,gpuU());return [c1,c2,c3,c4].map(v=>Math.round(Math.min(999,v)))}
+function lgTable(){const L=S.lg,pr=c01((Date.now()-L.start)/SEAS),rows=L.r.map(x=>({n:x.n,sc:x.sc.map(v=>Math.round(v*(1+.1*pr)))}));rows.push({n:t('lgYou'),me:1,sc:myCat()});
+  const PTS=[10,8,6,5,4,3,2,1];rows.forEach(r=>r.pt=0);for(let c=0;c<4;c++)rows.slice().sort((a,b)=>b.sc[c]-a.sc[c]||(b.me?1:0)-(a.me?1:0)).forEach((r,i)=>r.pt+=PTS[i]);
+  return rows.sort((a,b)=>b.pt-a.pt||(b.me?1:0)-(a.me?1:0))}
+function lgTick(){if(!S.lg||!S.lg.r)S.lg=lgNew(0);if(Date.now()<S.lg.end)return;const rows=lgTable(),place=rows.findIndex(r=>r.me)+1,tier=S.lg.tier;
+  const prize=base()*[600,400,250,150,100,60,30,15][place-1]*(1+tier);earn(prize,true);const nt=place<=2?Math.min(4,tier+1):place>=7?Math.max(0,tier-1):tier;
+  S.cnt.lgs=(S.cnt.lgs||0)+1;if(place===1)S.cnt.lgw=(S.cnt.lgw||0)+1;S.cnt.lgt=Math.max(S.cnt.lgt||0,nt);
+  S.lg=lgNew(nt);S.lg.last={place,prize,from:tier,to:nt};toast(t('lgEnd',place,fmt(prize)));if(nt!==tier)toast(t(nt>tier?'lgUp':'lgDown',t('lgT')[nt]));pop(1000);checkAch()}
+function renderLg(force){const box=$('#lg');if(!box||!S.lg)return;const left=Math.max(0,S.lg.end-Date.now()),rows=lgTable(),sig=[LG,S.lg.tier,Math.ceil(left/1000),rows.map(r=>r.pt+'.'+r.sc.join('.')).join()].join('|');if(!force&&box.dataset.sig===sig)return;box.dataset.sig=sig;
+  const mm=Math.floor(left/60000),ss=String(Math.floor(left/1000)%60).padStart(2,'0'),L=S.lg.last;
+  box.innerHTML=`<h3>${t('lgH')} · <span class="gr lg${S.lg.tier}">${t('lgT')[S.lg.tier]}</span></h3><p>${t('lgP',mm+':'+ss)}</p><table class="lgt"><tr><th>#</th><th></th>${t('lgC').map(c=>`<th>${c}</th>`).join('')}<th>${t('lgPts')}</th></tr>`+
+    rows.map((r,i)=>`<tr class="${r.me?'me':''}"><td>${i+1}</td><td>${r.n}</td>${r.sc.map(v=>`<td>${v}</td>`).join('')}<td><b>${r.pt}</b></td></tr>`).join('')+`</table><p class="note">${t('lgHow')}</p>`+
+    (L?`<p class="pz">${t('lgLast',L.place,fmt(L.prize))}${L.to!==L.from?' · '+t(L.to>L.from?'lgUp':'lgDown',t('lgT')[L.to]):''}</p>`:'')}
+/* ---------- экран монитора: вирус и заказ ---------- */
+function virScreen(sx,sy,sw,sh){if(!virOn())return;const c=cx,id=R.vir.v[0];c.fillStyle=id==='wanna'?'rgba(140,10,10,.86)':'rgba(120,0,0,.28)';c.fillRect(sx,sy,sw,sh);
+  if(!calm&&Math.random()<.35){c.fillStyle='rgba(255,60,60,.5)';c.fillRect(sx,sy+Math.random()*sh,sw,2+Math.random()*4)}
+  const msg={creeper:"I'M THE CREEPER: CATCH ME IF YOU CAN",brain:'Welcome to the Dungeon',love:'ILOVEYOU ♥',wanna:'Ooops, your files have been encrypted!',rabbit:'RABBIT RABBIT RABBIT',sing:'∞ ∞ ∞'}[id]||'!! '+R.vir.v[3]+' !!';
+  txt(msg,sx+sw/2,sy+sh/2,Math.max(7,Math.min(13,sw*1.55/msg.length)),'#ffd6d6','center','JetBrains Mono',800)}
+function jobLine(sx,sy,sw,sh){if(!S.job)return;const c=cx,y=sy+sh-30;c.fillStyle='#0f1a22';rr(sx+10,y-5,sw-20,10,4);c.fill();c.fillStyle='#ffd23f';rr(sx+10,y-5,(sw-20)*c01(S.job.p),10,4);c.fill();
+  txt(jobName(S.job.j)+' '+Math.round(S.job.p*100)+'%',sx+sw/2,y,8,'#14171a','center','JetBrains Mono',800)}
+
 /* ---------- железо: модели, апгрейды, питание, мониторы ---------- */
 const HC=Object.fromEntries(HWD.map(c=>[c.id,c])),HTI=Object.fromEntries(HWT.map(t=>[t.id,t])),TBY={};for(const t of HWT)(TBY[t.c]=TBY[t.c]||[]).push(t);
 const HWORD=['gpu','mon','ram','mb','ssd','case','kb','net','psu','grid'],GRPIDS={hw:HWORD,cool:CORD,all:HWORD.concat(CORD)};
@@ -1086,11 +1297,11 @@ function bulkRun(){let n=0;for(let i=0;i<2000;i++){const p=cheapest();if(!p||S.m
 const partsAll=()=>PARTS.filter(p=>p.u<=S.stage);
 const maxedCount=()=>partsAll().filter(p=>lv(p.id)>=ncap(p)).length;
 const canSwap=()=>S.stage<LAST&&maxedCount()===partsAll().length&&S.money>=st().sw;
-function swap(){if(!canSwap())return;S.money-=st().sw;S.gar[S.stage]=1;S.stage++;S.top=Math.max(S.top,S.stage);R.T=Tc();R.flash=1;
-  toast(t('swT',chipName(S.stage)));pop(990);build();checkAch();save()}
+function swap(){if(!canSwap())return;S.money-=st().sw;S.gar[S.stage]=1;S.stage++;S.top=Math.max(S.top,S.stage);S.spR=0;const sp=spRoll();S.jobOff=[];jobFill();R.T=Tc();R.flash=1;
+  toast(t('swT',chipName(S.stage)));toast(t('spT',sp,t('spG')[spGrade(sp)]));pop(990);build();checkAch();save()}
 function rebuild(){const g=repGain();if(g<1)return;
-  const keep={rep:S.rep+g,life:S.life,gar:S.gar,ach:S.ach,cnt:S.cnt,fr:S.fr,frMax:S.frMax,pi:S.pi,top:S.top,hwTop:S.hwTop,hwTab:S.hwTab,coolTab:S.coolTab,lang:S.lang,snd:S.snd,buy:S.buy,autoOn:S.autoOn,prof:S.prof,clicks:S.clicks,tab:S.tab};
-  S=Object.assign(fresh(),keep);S.cnt.rb=(S.cnt.rb||0)+1;Object.assign(R,{load:0,T:30,tOn:0,tCd:0,bsod:0,thr:false});
+  const keep={rep:S.rep+g,life:S.life,gar:S.gar,ach:S.ach,cnt:S.cnt,fr:S.fr,frMax:S.frMax,pi:S.pi,top:S.top,hwTop:S.hwTop,hwTab:S.hwTab,coolTab:S.coolTab,spBest:S.spBest,spTok:S.spTok,jobRep:S.jobRep,lg:S.lg,lang:S.lang,snd:S.snd,buy:S.buy,autoOn:S.autoOn,prof:S.prof,clicks:S.clicks,tab:S.tab};
+  S=Object.assign(fresh(),keep);spRoll();jobFill();S.cnt.rb=(S.cnt.rb||0)+1;R.vir=null;Object.assign(R,{load:0,T:30,tOn:0,tCd:0,bsod:0,thr:false});
   toast(t('rbT',g));R.flash=1;build();checkAch();save()}
 /* ---------- сохранение ---------- */
 function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -1098,7 +1309,7 @@ function load(){let s=null;try{s=JSON.parse(localStorage.getItem(KEY)||'null')}c
   const f=fresh();if(!s)return f;Object.assign(f,s);for(const k of ['lv','ach','cnt','fr','pi'])f[k]=Object.assign({},s[k]||{});
   const REN={ram:'xtal',timings:'wait',psu:'fpu',gpu:'pbo'};for(const k in REN)if(f.lv[k]!=null){if(f.lv[REN[k]]==null)f.lv[REN[k]]=f.lv[k];delete f.lv[k]}
   f.hw=Object.assign(Object.fromEntries(HWD.map(c=>[c.id,0])),s.hw||{});for(const c of HWD)f.hw[c.id]=Math.min(c.m.length-1,Math.max(0,f.hw[c.id]|0));
-  f.hwTop=Object.assign({},s.hwTop||{});for(const c of HWD)f.hwTop[c.id]=Math.max(f.hwTop[c.id]|0,f.hw[c.id]);f.moc=Math.max(-20,f.moc|0);if(!f.hwTab)f.hwTab='all';if(!f.coolTab)f.coolTab='all';
+  f.hwTop=Object.assign({},s.hwTop||{});for(const c of HWD)f.hwTop[c.id]=Math.max(f.hwTop[c.id]|0,f.hw[c.id]);f.moc=Math.max(-20,f.moc|0);if(!f.hwTab)f.hwTab='all';if(!f.coolTab)f.coolTab='all';f.sp=f.sp||{};f.spBest=f.spBest||{};if(!Array.isArray(f.jobOff))f.jobOff=[];
   {let ct=0;['paste','fan','tower','aio','loop','chiller','dice','ln2','lhe'].forEach((k,i)=>{if((f.lv[k]||0)>0)ct=i+1;delete f.lv[k]});if(ct>f.hw.ccpu){f.hw.ccpu=ct;f.hwTop.ccpu=Math.max(f.hwTop.ccpu||0,ct)}}
   f.stage=Math.min(LAST,Math.max(0,f.stage|0));f.top=Math.max(f.top||0,f.stage);if(!Array.isArray(f.rcd))f.rcd=[0,0,0];return f}
 /* ---------- деньги ---------- */
@@ -1112,14 +1323,16 @@ const ACH=[['st',1],['st',3],['st',5],['st',8],['st',10],['st',12],['st',14],['s
   ['clk',100],['clk',1000],['clk',10000],['win',1],['win',10],['win',50],['champ',1],['ghz',1000],['ghz',3000],['ghz',5000],['ghz',8000],['wr',1],
   ['bsod',1],['bsod',25],['cold',-150],['cold',-250],['rb',1],['rb',5],['bg',1],['stress',1],['aturbo',1],['col',10],['col',29],
   ['hw','kb:2'],['hw','net:3'],['hw','mb:5'],['hw','gpu:7'],['hw','ssd:8'],['hw','psu:8'],['hw','gpu:10'],['hw','ram:11'],['hw','case:12'],['hw','gpu:15'],['hw','grid:3'],['hw','grid:10'],['hw','gpu:21'],
-  ['mon',3],['mon',6],['mres',10],['mres',13],['ovl',1],['gpuo',1],['moc',10],['moc',20],['moc',50],['moc',100],['hwall',5],['hwall',10],['hw','cgpu:6'],['hw','cgpu:7'],['hw','ccpu:11']];
+  ['mon',3],['mon',6],['mres',10],['mres',13],['ovl',1],['gpuo',1],['moc',10],['moc',20],['moc',50],['moc',100],['hwall',5],['hwall',10],['hw','cgpu:6'],['hw','cgpu:7'],['hw','ccpu:11'],
+  ['sp',100],['sp',110],['spd',1],['rolls',10],['vk',1],['vk',10],['vk',50],['wanna',1],['jobs',1],['jobs',10],['jobs',50],['lgs',1],['lgw',1],['lgt',4]];
 const achId=a=>a[0]+'_'+a[1];
 function achTest(a){const [k,v]=a,C=S.cnt;switch(k){
   case 'st':return S.top>=v;case 'perf':return perfN()>=v;case 'life':return S.life>=v;case 'clk':return S.clicks>=v;case 'win':return (C.win||0)>=v;case 'champ':return !!C.champ;
   case 'ghz':return S.frMax>=v;case 'wr':return S.frMax>9206;case 'bsod':return (C.bsod||0)>=v;case 'cold':return (C.cold||99)<=v;case 'rb':return (C.rb||0)>=v;
   case 'bg':return lv('bg')>=20;case 'stress':return lv('stress')>=30;case 'aturbo':return lv('aturbo')>=5;case 'col':return garN()>=v;
   case 'hw':{const [c,m]=String(v).split(':');return ((S.hwTop||{})[c]||0)>=+m}case 'mon':return (C.mon||1)>=v;case 'mres':return ((S.hwTop||{}).mon||0)>=v;case 'ovl':return !!C.ovl;case 'gpuo':return !!C.gpuo;
-  case 'moc':return (C.moc||0)>=v;case 'hwall':return HWORD.every(id=>((S.hwTop||{})[id]||0)>=v)}return false}
+  case 'moc':return (C.moc||0)>=v;case 'hwall':return HWORD.every(id=>((S.hwTop||{})[id]||0)>=v);
+  case 'sp':return (C.spMax||0)>=v;case 'spd':return !!C.spDud;case 'rolls':return (C.rolls||0)>=v;case 'vk':return (C.vkill||0)>=v;case 'wanna':return !!C.wanna;case 'jobs':return (C.jobs||0)>=v;case 'lgs':return (C.lgs||0)>=v;case 'lgw':return (C.lgw||0)>=v;case 'lgt':return (C.lgt||0)>=v}return false}
 function checkAch(){for(const a of ACH){const id=achId(a);if(S.ach[id])continue;if(achTest(a)){S.ach[id]=1;toast(t('achT',t('achN')[a[0]](a[1])));pop(1200)}}}
 /* ---------- рисунок: стенд, кулер, память, монитор ---------- */
 const cv=$('#cv'),cx=cv.getContext('2d');let SC=1,DPR=1;
@@ -1359,7 +1572,7 @@ function monitor(noStand){
 }
 function monContent(sx,sy,sw,sh){const c=cx;
   if(R.bsod>0){txt(t('bsodS'),sx+sw/2,sy+70,16,'#fff','center','Unbounded',800);txt(t('bsodR',Math.ceil(R.bsod)),sx+sw/2,sy+110,13,'#dfe8ff');txt('0x0000OC',sx+sw/2,sy+140,11,'rgba(255,255,255,.6)');return}
-  const s=st();txt(chipName(S.stage),sx+10,sy+14,12,'#cfe9dc','left','Unbounded',600);txt(turboOn()?'TURBO':s.y?String(s.y):'',sx+sw-10,sy+14,11,turboOn()?'#2ee6ff':'#7d8a94','right',turboOn()?'Unbounded':'JetBrains Mono',800);
+  const s=st();txt(chipName(S.stage),sx+10,sy+14,12,'#cfe9dc','left','Unbounded',600);txt('SP '+spNow(),sx+sw-10,sy+27,9,['#ff8a80','#9aa8b3','#19c37d','#ffd23f','#bfe8ff'][spGrade(spNow())],'right');txt(turboOn()?'TURBO':s.y?String(s.y):'',sx+sw-10,sy+14,11,turboOn()?'#2ee6ff':'#7d8a94','right',turboOn()?'Unbounded':'JetBrains Mono',800);
   if(BM.on){bmScreen(sx,sy,sw,sh);return}
   if(REC.on||REC.show>0||REC.val>0){recScreen(sx,sy,sw,sh);return}
   const f=clk();txt(f?fmtF(f):fmtP(perf()),sx+10,sy+44,22,R.thr?'#ff4d4d':'#2ee6ff','left');
@@ -1371,7 +1584,7 @@ function monContent(sx,sy,sw,sh){const c=cx;
     c.fillStyle='#0f1a22';c.fillRect(cx2+1,cy2+1,cw-2,ch-2);c.fillStyle=T>90?'#ff4d4d':l>.8?'#ffd23f':'#19c37d';c.fillRect(cx2+1,cy2+1+(ch-2)*(1-l),cw-2,(ch-2)*l)}
   if((s.c||0)>64)txt('×'+fmt(Math.round(s.c/64)),sx+sw-12,sy+86+rows*ch+8,10,'#7d8a94','right');
   const gy=sy+sh-40;c.strokeStyle='#19c37d';c.lineWidth=1.5;c.beginPath();R.hist.forEach((v,i)=>{const px=sx+10+i*(sw-20)/59,py=gy+18-v*18;i?c.lineTo(px,py):c.moveTo(px,py)});c.stroke();
-  const sw2=PARTS.filter(p=>p.sw&&lv(p.id));sw2.forEach((p,i)=>{const bx=sx+10+i*40;c.fillStyle='#0f2a1e';rr(bx,sy+sh-16,36,13,3);c.fill();txt(p.sw,bx+18,sy+sh-9,8,'#19c37d')});
+  const sw2=PARTS.filter(p=>p.sw&&lv(p.id));sw2.forEach((p,i)=>{const bx=sx+10+i*40;c.fillStyle='#0f2a1e';rr(bx,sy+sh-16,36,13,3);c.fill();txt(p.sw,bx+18,sy+sh-9,8,'#19c37d')});jobLine(sx,sy,sw,sh);virScreen(sx,sy,sw,sh);
 }
 const CODE=['for(i=0;i<n;i++)','  acc+=a[i]*b[i];','mov eax,[esi]','jnz .loop','#pragma omp simd','vfmadd231ps','if(T>95) throttle();','return perf*K;','while(1){load++}','push rbp'];
 function miniMon(i,x,y,w,h){const c=cx,u=gpuU(),hz=hzNow();bezel(x,y,w,h);const sx=x+5,sy=y+5,sw=w-10,sh=h-(hm('mon')<=6?14:10);
@@ -1477,7 +1690,7 @@ function bmScreen(sx,sy,sw,sh){const c=cx,slow=Math.max(BM.me,BM.op),u=c01(BM.t/
 /* ---------- рекорд частоты ---------- */
 const REC={on:false,f:0,fc:0,H:1,acc:0,x:0,show:0,res:'',val:0};
 const recOk=()=>S.stage<=26&&st().f0>0;
-const headroom=()=>1.02+.035*coolTier()+.004*hm('mb')+.04*hq('mb');
+const headroom=()=>1.02+.035*coolTier()+.004*hm('mb')+.04*hq('mb')+(spNow()-88)*.001;
 function recStart(){if(!recOk()||R.bsod>0||BM.on)return;Object.assign(REC,{on:true,fc:clkN(),f:clkN(),H:headroom(),acc:0,x:0,show:0,res:''});pop(400)}
 function recTick(dt){if(REC.show>0)REC.show-=dt;recValTick(dt)}
 function recStop(){if(!REC.on)return;REC.on=false;REC.show=2.5;const s=S.stage,f=REC.f;
@@ -1504,7 +1717,7 @@ function eff(p){const l=lv(p.id),s=st();
   if(p.k==='cool')return t('effCool',Math.round(p.cw*100),p.tc+'°C');
   if(p.k==='turbo')return t('effTurbo',5+3*Math.max(1,l));
   switch(p.id){case 'bg':return l?t('effBg',Math.round((.05+.045*l)*100)):t('effBg0');case 'stress':return lv('bg')?t('effStress',fx(1+.25*l)):t('effStress0');case 'thermo':return t('effThermo',l);
-    case 'admin':return t('effAdmin',fx(rebootT(),1),Math.round(offFrac()*100),offH());case 'aturbo':return l>=5?t('effAt5'):l?t('effAt',[45,45,35,25,15][Math.min(4,l)]):t('effAt0');case 'buyer':{const iv=buyIv();return l?iv<1?t('effBuyerN',fx(iv,3),Math.round(1/iv)):t('effBuyer',fx(iv,0)):t('effBuyer0')}}return ''}
+    case 'admin':return t('effAdmin',fx(rebootT(),1),Math.round(offFrac()*100),offH());case 'aturbo':return l>=5?t('effAt5'):l?t('effAt',[45,45,35,25,15][Math.min(4,l)]):t('effAt0');case 'av':return l?t('effAv',l):t('effAv0');case 'buyer':{const iv=buyIv();return l?iv<1?t('effBuyerN',fx(iv,3),Math.round(1/iv)):t('effBuyer',fx(iv,0)):t('effBuyer0')}}return ''}
 function refresh(){
   for(const p of allParts()){const e=rowEls[p.id];if(!e||!e.b)continue;const l=lv(p.id),c=capOf(p),r=room(p),n=wantN(p);
     e.lv.textContent=`${t('lv')} ${l}/${c===Infinity?'∞':c}`;e.ef.textContent=eff(p);
@@ -1516,7 +1729,7 @@ function refresh(){
   const g=repGain();$('#rbc').hidden=!(S.top>=5||S.rep>0);$('#rbp').textContent=t('rbP',g,fmt(1e6*(g+1)**3));$('#rbg').textContent=g?'+'+g:'';$('#rbb').disabled=g<1;
   $('#autoB').setAttribute('aria-pressed',String(!!S.autoOn));$('#autoB').hidden=!lv('buyer');
   // бейджи
-  const ch=cheapest();$('#bBuild').textContent=ch&&S.money>=icost(ch)?'●':'';$('#bHw').textContent=hwBadge('hw');$('#bCool').textContent=hwBadge('cool');const now=Date.now();$('#bTest').textContent=[0,1,2].some(l=>now>=(S.rcd[l]||0)&&myTime()<oppTime(l))?'●':'';
+  const ch=cheapest();$('#bBuild').textContent=ch&&S.money>=icost(ch)?'●':'';silRefresh();$('#bJob').textContent=jobBadge();$('#vbtn').hidden=!virOn();if(!$('#tm').hidden)tmRender();$('#bHw').textContent=hwBadge('hw');$('#bCool').textContent=hwBadge('cool');const now=Date.now();$('#bTest').textContent=[0,1,2].some(l=>now>=(S.rcd[l]||0)&&myTime()<oppTime(l))?'●':'';
   $('#bCol').textContent=garN()||'';$('#bAch').textContent=achN()||'';
   $('#sRep').textContent=S.rep?`${S.rep} (×${fx(repM())})`:'0';$('#sCol').textContent=`${garN()}/30`;$('#sAch').textContent=`${achN()}/${ACH.length}`;$('#sClicks').textContent=fmt(S.clicks);$('#sPwr').textContent=hwOpen(HC.psu)?fmtW(inW())+' / '+fmtW(psuCap())+(ovl()>1?' ⚠':''):'—';
   const tr=s.tr?fmtTr(s.tr):'',pr=fmtNm(s.nm),cores=s.c>1?`${fmt(s.c)} ${t('units').cores}${s.th>s.c?' / '+fmt(s.th)+' '+t('units').thr:''}`:'';
@@ -1524,8 +1737,8 @@ function refresh(){
   renderTab(false);
 }
 /* ---------- вкладки ---------- */
-function setTab(k){S.tab=k;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===k)));for(const x of ['build','hw','cool','test','col','ach'])$('#tp-'+x).hidden=x!==k;renderTab(true)}
-function renderTab(force){if(S.tab==='hw'||S.tab==='cool')hwRefresh(S.tab,force);else if(S.tab==='test')renderTest(force);else if(S.tab==='col')renderCol(force);else if(S.tab==='ach')renderAch(force)}
+function setTab(k){S.tab=k;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===k)));for(const x of ['build','hw','cool','test','job','col','ach'])$('#tp-'+x).hidden=x!==k;renderTab(true)}
+function renderTab(force){if(S.tab==='hw'||S.tab==='cool')hwRefresh(S.tab,force);else if(S.tab==='test'){renderTest(force);renderLg(force)}else if(S.tab==='job')renderJobs(force);else if(S.tab==='col')renderCol(force);else if(S.tab==='ach')renderAch(force)}
 function renderTest(force){
   document.querySelectorAll('[data-pf]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.pf===S.prof)));
   const box=$('#duel'),now=Date.now(),me=myTime(),sig=[S.stage,S.prof,LG,Math.round(Math.log(me)*40),...S.rcd.map(x=>Math.max(0,Math.ceil((x-now)/1000))),BM.on,R.bsod>0].join('|');
@@ -1634,7 +1847,7 @@ function sim(dt){
   histAcc+=dt;if(histAcc>=.25){histAcc=0;R.hist.push(R.load);if(R.hist.length>60)R.hist.shift()}
   if(!calm)R.fan+=dt*(4+26*Math.max(R.load,.15));
   if(lv('buyer')&&S.autoOn){R.aacc+=dt;const iv=buyIv();for(let k=0;k<8&&R.aacc>=iv;k++){R.aacc-=iv;const p=pickNext('all');if(!p||S.money<icost(p)||!ibuy(p,true)){R.aacc=0;break}if(isM(p)){hwSigs.hw='';hwSigs.cool=''}}if(R.aacc>iv)R.aacc=iv}
-  bmTick(dt);recTick(dt);
+  bmTick(dt);recTick(dt);virTick(dt);jobTick(dt);R.lgAcc+=dt;if(R.lgAcc>=1){R.lgAcc=0;lgTick()}
 }
 function hud(){const T=R.T,f=clk(),q=Q();
   $('#money').textContent='$'+fmt(S.money);$('#rate').textContent=t('perSec','$'+fmt(realRate()))+(turboOn()?t('turboX'):'');
@@ -1656,9 +1869,14 @@ gas.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clickL
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.code==='Space'){e.preventDefault();if(!e.repeat)clickLoad(CX0+rnd(-60,60),CY0+rnd(-60,60));R.hold=true}if((e.key==='t'||e.key==='T'||e.key==='е'||e.key==='Е')&&!e.repeat)turboPress();if(e.key==='+'||e.key==='='){e.preventDefault();ocStep(1)}if(e.key==='-'||e.key==='_'){e.preventDefault();ocStep(-1)}});
 document.addEventListener('keyup',e=>{if(e.code==='Space')R.hold=false});
 $('#turbo').addEventListener('click',turboPress);
+$('#vbtn').addEventListener('click',()=>{audio();$('#tm').hidden=false;tmRender(true)});
+$('#tmClose').addEventListener('click',()=>{$('#tm').hidden=true;if(R.vir&&R.vir.dead)R.vir=null;tmRender(true)});
+$('#tmPay').addEventListener('click',virPay);
+$('#tmt').addEventListener('click',e=>{const b=e.target.closest('[data-kill]');if(b){audio();virKill(+b.dataset.kill)}});
 document.querySelector('.shop').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;audio();
   if(b.dataset.tab)setTab(b.dataset.tab);
   else if(b.dataset.buy){const p=allParts().find(x=>x.id===b.dataset.buy);if(p&&buy(p)){refresh();if(p.id==='turbo'||p.id==='bg'||p.id==='buyer')build()}}
+  else if(b.dataset.job!==undefined)jobTake(+b.dataset.job);else if(b.id==='jobX')jobCancel();else if(b.id==='silb')spReroll();
   else if(b.dataset.hwm){const g=CORD.includes(b.dataset.hwm)?'cool':'hw';if(buyModel(b.dataset.hwm))hwRefresh(g,true)}
   else if(b.dataset.hwt){const tt=HTI[b.dataset.hwt];if(tt&&buyT(tt))hwRefresh(CORD.includes(tt.c)?'cool':'hw',false)}
   else if(b.dataset.hwf){const g=b.dataset.g;S[GRP[g].tab]=b.dataset.hwf;hwRefresh(g,true)}
@@ -1680,9 +1898,9 @@ $('#slAgain').addEventListener('click',()=>{$('#slip').hidden=true;duel(BM.l)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});window.addEventListener('beforeunload',save);
 new ResizeObserver(resize).observe(cv);
 /* ---------- старт ---------- */
-function start(){S=load();applyLang();setTab(S.tab||'build');resize();R.T=Tc();
+function start(){S=load();if(S.sp[S.stage]==null)spRoll();jobFill();applyLang();setTab(S.tab||'build');resize();R.T=Tc();
   const away=(Date.now()-(S.t||Date.now()))/1000;if(away>60){const sec=Math.min(away,offH()*3600),g=base()*sec*offFrac()*Math.max(.3,lv('bg')?.05+.045*lv('bg'):0);if(g>0){earn(g,true);toast(t('offT',fmt(g),dur(sec)))}}
-  checkAch();requestAnimationFrame(t0=>{last=t0;requestAnimationFrame(loop)})}
+  lgTick();checkAch();requestAnimationFrame(t0=>{last=t0;requestAnimationFrame(loop)})}
 start();
 }
 </script>
