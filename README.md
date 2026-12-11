@@ -20,6 +20,12 @@ You start with a 2.5 hp chainsaw engine on a bicycle, rev it by clicking (or Spa
 - Sound follows the engine type: V8 burble, diesel clatter, turbo whistle and blow-off, supercharger whine, e-motor hum, a choir of cylinders on the W16/V16/W44
 - Helpers: gas pedal, heavy foot, Thermo Control, garage mechanic, auto-nitrous with endless nitrous at the top level, and a parts buyer who keeps buying the cheapest upgrade (follows the Auto button), and an auto-tuner that writes the ignition map by itself, more precisely with every level, perfect forever at level 5
 
+**Workshop life**
+- Check engine: every few minutes a fault shows up with three real symptoms, and sometimes a hint in the exhaust smoke (white for coolant, blue for oil, black for fuel). Pick the cause out of four: head gasket, valve stem seals, rings, a leaking injector, a dead coil, a boost leak, turbo seals, a rod bearing, detonation, a stuck thermostat, a water pump, a timing chain, lifters, a cracked manifold, a fuel pump, a MAF, a clogged cat, glow plugs, EGR and more, with real OBD codes. Small engines get carb and ignition faults, fantasy engines get plasma and antimatter ones. A right first guess pays well and builds a streak, a wrong one costs a needless teardown, or you pay a shop. Ignore the light and the fault gets worse
+- Client orders: walk-in clients ask for a power target, drag wins, a 0–100 time, a top speed, time on the limiter without boiling over, a dyno tune, revs by hand or nitrous. Two jobs at a time, deadlines, tips for quick work and a workshop reputation that scales every reward
+- Flea market: used parts at 30–80% off from sellers with telling ads. A part can be good, tired (adds wear) or dead (fails after a couple of minutes, takes its levels with it and lights the check engine). Pay for an inspection, haggle (the seller may walk away), and now and then grab a garage find
+- Weather and seasons: a 20-minute season cycle with clear skies, clouds, rain, thunderstorms, snow, fog and heatwaves. Cold dense air adds power and heat takes it away, the ambient temperature changes cooling, rain and snow cut grip for you and your rivals and multiply race prizes. Rain hisses on the hot engine, snow melts around it and drifts on the floor, lightning flashes in a storm
+
 **Engine factory**
 - A factory tab with six assembly lines for classic giants that are too weak for the main track: an R28 aircraft radial, a tank V12, a Deltic 18, a locomotive V16, a mining-truck V20 and a gas V20 genset
 - Lines are opened and upgraded (speed, quality, robots) with blueprints: +1 for every new engine you reach for the first time, plus a share on every rebuild
@@ -46,7 +52,7 @@ You start with a 2.5 hp chainsaw engine on a bicycle, rev it by clicking (or Spa
 
 **Progression**
 - Garage: every car you move on from stays in the collection and adds income
-- 81 awards, each +2% income
+- 92 awards, each +2% income
 - Skill tree for rebuild XP: workshop, racing and business branches (start a rebuild on a later engine, keep helpers, cheaper parts, prize money, automatic shifting, offline income and more)
 - Buy all button (B): the cheapest next levels across every part, helper and chassis upgrade, swap excluded
 - Real income per second, measured over the last 4 seconds
@@ -56,4 +62,4 @@ Prices are tuned by simulation so that with the pedal down a new upgrade is affo
 
 ---
 
-Браузерный idle-кликер про тюнинг мотора и тачки: 39 моторов и машин, от велика с бензопилой через Top Fuel, W44 и судовые дизели до термояда, антиматерии и бесконечного варп-ядра W64. Завод моторов с шестью линиями, космическая лига на восьми планетах с бесконечными боссами, новая эра со звёздами и перками, мастерство моторов, золотой коленвал, настройка карты зажигания и автонастройщик, команда, лаборатория, ангар варп-болида, цех завода, шасси, драг-заезды на 402 м, замеры 0–100 и максималки, гараж-коллекция, достижения, дерево навыков, износ и поломки, гибрид, звук под тип мотора. Языки: английский, русский, польский.
+Браузерный idle-кликер про тюнинг мотора и тачки: 39 моторов и машин, от велика с бензопилой через Top Fuel, W44 и судовые дизели до термояда, антиматерии и бесконечного варп-ядра W64. Завод моторов с шестью линиями, космическая лига на восьми планетах с бесконечными боссами, новая эра со звёздами и перками, мастерство моторов, золотой коленвал, настройка карты зажигания и автонастройщик, команда, лаборатория, ангар варп-болида, цех завода, шасси, драг-заезды на 402 м, замеры 0–100 и максималки, гараж-коллекция, достижения, дерево навыков, износ и поломки, гибрид, звук под тип мотора. Жизнь мастерской: чек двигателя с настоящими симптомами и кодами ошибок, заказы клиентов, барахолка б/у запчастей с торгом и убитыми деталями, погода и сезоны, которые меняют мощность, охлаждение, сцепление и призы. Языки: английский, русский, польский.
